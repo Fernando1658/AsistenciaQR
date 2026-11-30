@@ -22,23 +22,23 @@
           <mxGeometry x="1175" y="400" width="45" height="80" as="geometry" />
         </mxCell>
 
-        <mxCell id="cu_17" value="&lt;b&gt;CU-17&lt;/b&gt;&lt;br&gt;Solicitar Permiso de Cámara&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:10px;&quot;&gt;[HU-09 / RF-19]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#258d19;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="cu_17" value="&lt;b&gt;CU-17&lt;/b&gt;&lt;br&gt;Solicitar Permiso de Cámara&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:10px;&quot;&gt;[HU-18 / RF-19]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#258d19;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="720" y="95" width="270" height="75" as="geometry" />
         </mxCell>
 
-        <mxCell id="cu_18" value="&lt;b&gt;CU-18&lt;/b&gt;&lt;br&gt;Escanear Código QR de Sesión&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:10px;&quot;&gt;[HU-09 / RF-19]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EEF8EC;strokeColor=#258d19;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="cu_18" value="&lt;b&gt;CU-18&lt;/b&gt;&lt;br&gt;Escanear Código QR de Sesión&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:10px;&quot;&gt;[HU-18, HU-19 / RF-19]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EEF8EC;strokeColor=#258d19;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="300" y="210" width="270" height="80" as="geometry" />
         </mxCell>
 
-        <mxCell id="cu_19" value="&lt;b&gt;CU-19&lt;/b&gt;&lt;br&gt;Validar Reglas (Token, Vigencia,&lt;br&gt;Sesión Activa, Grupo, Anti-Duplicado)&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:10px;&quot;&gt;[HU-09, HU-10 / RN-01..RN-06]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#258d19;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="cu_19" value="&lt;b&gt;CU-19&lt;/b&gt;&lt;br&gt;Validar Reglas (Token, Vigencia,&lt;br&gt;Sesión Activa, Grupo, Anti-Duplicado)&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:10px;&quot;&gt;[HU-19..HU-21 / RN-01..RN-06]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#258d19;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="700" y="295" width="320" height="90" as="geometry" />
         </mxCell>
 
-        <mxCell id="cu_20" value="&lt;b&gt;CU-20&lt;/b&gt;&lt;br&gt;Registrar Asistencia y Mostrar&lt;br&gt;Confirmación / Motivo de Rechazo&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:10px;&quot;&gt;[HU-09, HU-10 / RF-20]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EEF8EC;strokeColor=#258d19;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="cu_20" value="&lt;b&gt;CU-20&lt;/b&gt;&lt;br&gt;Registrar Asistencia y Mostrar&lt;br&gt;Confirmación Exitosa&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:10px;&quot;&gt;[HU-19 / RF-20]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EEF8EC;strokeColor=#258d19;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="300" y="450" width="290" height="85" as="geometry" />
         </mxCell>
 
-        <mxCell id="cu_20_err" value="&lt;b&gt;CU-20b (Rechazo Controlado)&lt;/b&gt;&lt;br&gt;Notificar QR Vencido, Duplicado,&lt;br&gt;Sesión Cerrada o Sin Pertenencia&lt;br&gt;&lt;font color=&quot;#991B1B&quot; style=&quot;font-size:10px;&quot;&gt;[HU-10 / RF-04, RN-01..RN-05]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontSize=11;dashed=1;" vertex="1" parent="1">
+        <mxCell id="cu_20_err" value="&lt;b&gt;CU-20b (Rechazo Controlado)&lt;/b&gt;&lt;br&gt;Notificar QR Vencido, Duplicado,&lt;br&gt;Sesión Cerrada o Sin Pertenencia&lt;br&gt;&lt;font color=&quot;#991B1B&quot; style=&quot;font-size:10px;&quot;&gt;[HU-20, HU-21 / RF-04, RN-01..RN-05]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontSize=11;dashed=1;" vertex="1" parent="1">
           <mxGeometry x="720" y="485" width="290" height="85" as="geometry" />
         </mxCell>
 
