@@ -34,7 +34,7 @@ Quedan fuera del alcance del MVP: geolocalización GPS, biometría, exportación
 ### 1.4. Documentos derivados del SRS
 - [`01-problema-y-usuarios.md`](01-problema-y-usuarios.md) — Contexto, perfiles y supuestos.
 - [`02-requisitos-funcionales-y-no-funcionales.md`](02-requisitos-funcionales-y-no-funcionales.md) — Detalle de `RF-01..RF-22`, `RN-01..RN-08` y `RNF-01..RNF-08`.
-- [`03-historias-de-usuario.md`](03-historias-de-usuario.md) — Historias `HU-01..HU-12` con criterios de aceptación.
+- [`03-historias-de-usuario.md`](03-historias-de-usuario.md) — Historias `HU-01..HU-23` con criterios de aceptación.
 - [`04-modelo-entidad-relacion.md`](04-modelo-entidad-relacion.md) — MER y proyección Cloud Firestore.
 - [`05-arquitectura-sistema.md`](05-arquitectura-sistema.md) — Arquitectura MVVM + Firebase + contrato QR.
 - [`06-prototipos-interfaces.md`](06-prototipos-interfaces.md) — Prototipos UI (`P-01..P-08`) con paleta `#1D4ED8` (Docente) y `#258d19` (Aprendiz).
@@ -110,8 +110,8 @@ Sistema cliente-BaaS compuesto por una app móvil Android (Kotlin + Jetpack Comp
 
 | Módulo | RF SRS | Historias de Usuario | Casos de Uso | Reglas de Negocio | Diagrama UML |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **M01 · Autenticación y Acceso** | `RF-01`..`RF-04` | `HU-01`, `HU-02` | `CU-01`..`CU-04` | `RN-06`, `RN-07`, `RN-08` | `CU_01_Autenticacion_y_Acceso.drawio` |
-| **M02 · Grupos y Aprendices** | `RF-05`..`RF-13` | `HU-03`..`HU-06` | `CU-05`..`CU-11` | `RN-04`, `RN-06`, `RN-07` | `CU_02_Gestion_Grupos_y_Aprendices.drawio` |
-| **M03 · Sesiones y QR** | `RF-14`..`RF-18` | `HU-07`, `HU-08` | `CU-12`..`CU-16` | `RN-02`, `RN-03`, `RN-05`, `RN-07` | `CU_03_Sesiones_y_Generacion_QR.drawio` |
-| **M04 · Escaneo y Asistencia** | `RF-19`, `RF-20` | `HU-09`, `HU-10` | `CU-17`..`CU-20` | `RN-01`..`RN-06` | `CU_04_Escaneo_QR_y_Registro_Asistencia.drawio` |
-| **M05 · Historial de Asistencia** | `RF-21`, `RF-22` | `HU-11`, `HU-12` | `CU-21`, `CU-22` | `RN-06` | `CU_05_Consulta_Historial_Asistencia.drawio` |
+| **M01 · Autenticación y Acceso** | `RF-01`..`RF-04` | `HU-01`..`HU-04` | `CU-01`..`CU-04` | `RN-06`, `RN-07`, `RN-08` | `CU_01_Autenticacion_y_Acceso.drawio` |
+| **M02 · Grupos y Aprendices** | `RF-05`..`RF-13` | `HU-05`..`HU-13` | `CU-05`..`CU-11` | `RN-04`, `RN-06`, `RN-07` | `CU_02_Gestion_Grupos_y_Aprendices.drawio` |
+| **M03 · Sesiones y QR** | `RF-14`..`RF-18` | `HU-14`..`HU-17` | `CU-12`..`CU-16` | `RN-02`, `RN-03`, `RN-05`, `RN-07` | `CU_03_Sesiones_y_Generacion_QR.drawio` |
+| **M04 · Escaneo y Asistencia** | `RF-19`, `RF-20` | `HU-18`..`HU-21` | `CU-17`..`CU-20` | `RN-01`..`RN-06` | `CU_04_Escaneo_QR_y_Registro_Asistencia.drawio` |
+| **M05 · Historial de Asistencia** | `RF-21`, `RF-22` | `HU-22`, `HU-23` | `CU-21`, `CU-22` | `RN-06` | `CU_05_Consulta_Historial_Asistencia.drawio` |

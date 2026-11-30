@@ -22,11 +22,11 @@
           <mxGeometry x="1080" y="230" width="45" height="80" as="geometry" />
         </mxCell>
 
-        <mxCell id="cu_21" value="&lt;b&gt;CU-21&lt;/b&gt;&lt;br&gt;Consultar Historial y Conteo por&lt;br&gt;Grupo, Sesión o Aprendiz&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:10px;&quot;&gt;[HU-11 / RF-21]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="cu_21" value="&lt;b&gt;CU-21&lt;/b&gt;&lt;br&gt;Consultar Historial y Conteo por&lt;br&gt;Grupo, Sesión o Aprendiz&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:10px;&quot;&gt;[HU-22 / RF-21]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="450" y="110" width="320" height="90" as="geometry" />
         </mxCell>
 
-        <mxCell id="cu_22" value="&lt;b&gt;CU-22&lt;/b&gt;&lt;br&gt;Consultar Mi Historial Personal&lt;br&gt;de Asistencias&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:10px;&quot;&gt;[HU-12 / RF-22]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EEF8EC;strokeColor=#258d19;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="cu_22" value="&lt;b&gt;CU-22&lt;/b&gt;&lt;br&gt;Consultar Mi Historial Personal&lt;br&gt;de Asistencias&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:10px;&quot;&gt;[HU-23 / RF-22]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EEF8EC;strokeColor=#258d19;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="450" y="325" width="320" height="90" as="geometry" />
         </mxCell>
 
