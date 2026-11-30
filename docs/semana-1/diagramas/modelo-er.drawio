@@ -1,0 +1,168 @@
+<mxfile host="app.diagrams.net" modified="2026-11-30T19:38:00.000Z" agent="AsistenciaQR-Architect" version="24.7.17" type="device">
+  <diagram id="mer-asistencia-qr" name="MER AsistenciaQR">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- USUARIO -->
+        <mxCell id="tbl-usuario" value="USUARIO" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="230" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="u-pk" value="PK  uid : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" vertex="1" parent="tbl-usuario">
+          <mxGeometry y="28" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="u-1" value="    nombreCompleto : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-usuario">
+          <mxGeometry y="52" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="u-2" value="UK  email : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-usuario">
+          <mxGeometry y="76" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="u-3" value="UK  documento : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-usuario">
+          <mxGeometry y="100" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="u-4" value="    rol : DOCENTE_ADMIN | APRENDIZ" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-usuario">
+          <mxGeometry y="124" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="u-5" value="    activo : boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-usuario">
+          <mxGeometry y="148" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="u-6" value="    creadoEn : timestamp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-usuario">
+          <mxGeometry y="172" width="230" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- GRUPO -->
+        <mxCell id="tbl-grupo" value="GRUPO" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="450" y="60" width="230" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="g-pk" value="PK  groupId : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" vertex="1" parent="tbl-grupo">
+          <mxGeometry y="28" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g-1" value="UK  codigoFicha : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-grupo">
+          <mxGeometry y="52" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g-2" value="    nombre : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-grupo">
+          <mxGeometry y="76" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g-3" value="    descripcion : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-grupo">
+          <mxGeometry y="100" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g-4" value="FK  docenteUid : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=2;" vertex="1" parent="tbl-grupo">
+          <mxGeometry y="124" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g-5" value="    activo : boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-grupo">
+          <mxGeometry y="148" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g-6" value="    creadoEn : timestamp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-grupo">
+          <mxGeometry y="172" width="230" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- INSCRIPCION -->
+        <mxCell id="tbl-inscripcion" value="INSCRIPCION" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="60" y="340" width="250" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="i-pk" value="PK  enrollmentId : {groupId}_{uid}" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" vertex="1" parent="tbl-inscripcion">
+          <mxGeometry y="28" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="i-1" value="FK  groupId : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=2;" vertex="1" parent="tbl-inscripcion">
+          <mxGeometry y="52" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="i-2" value="FK  aprendizUid : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=2;" vertex="1" parent="tbl-inscripcion">
+          <mxGeometry y="76" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="i-3" value="    estado : ACTIVA | INACTIVA" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-inscripcion">
+          <mxGeometry y="100" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="i-4" value="    fechaInscripcion : timestamp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-inscripcion">
+          <mxGeometry y="124" width="250" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- SESION_CLASE -->
+        <mxCell id="tbl-sesion" value="SESION_CLASE" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="810" y="60" width="250" height="244" as="geometry" />
+        </mxCell>
+        <mxCell id="s-pk" value="PK  sessionId : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" vertex="1" parent="tbl-sesion">
+          <mxGeometry y="28" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s-1" value="FK  groupId : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=2;" vertex="1" parent="tbl-sesion">
+          <mxGeometry y="52" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s-2" value="FK  docenteUid : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=2;" vertex="1" parent="tbl-sesion">
+          <mxGeometry y="76" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s-3" value="    titulo : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-sesion">
+          <mxGeometry y="100" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s-4" value="    status : ACTIVA | CERRADA" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-sesion">
+          <mxGeometry y="124" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s-5" value="    qrToken : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-sesion">
+          <mxGeometry y="148" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s-6" value="    duracionMinutos : int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-sesion">
+          <mxGeometry y="172" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s-7" value="    qrExpiresAt : timestamp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-sesion">
+          <mxGeometry y="196" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s-8" value="    creadoEn / cerradaEn : timestamp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-sesion">
+          <mxGeometry y="220" width="250" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- ASISTENCIA -->
+        <mxCell id="tbl-asistencia" value="ASISTENCIA" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="450" y="340" width="270" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="a-pk" value="PK  attendanceId : {sessionId}_{uid}" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" vertex="1" parent="tbl-asistencia">
+          <mxGeometry y="28" width="270" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="a-1" value="FK  sessionId : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=2;" vertex="1" parent="tbl-asistencia">
+          <mxGeometry y="52" width="270" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="a-2" value="FK  groupId : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=2;" vertex="1" parent="tbl-asistencia">
+          <mxGeometry y="76" width="270" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="a-3" value="FK  aprendizUid : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=2;" vertex="1" parent="tbl-asistencia">
+          <mxGeometry y="100" width="270" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="a-4" value="    aprendizNombre : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-asistencia">
+          <mxGeometry y="124" width="270" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="a-5" value="    aprendizDocumento : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-asistencia">
+          <mxGeometry y="148" width="270" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="a-6" value="    qrTokenUsado : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-asistencia">
+          <mxGeometry y="172" width="270" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="a-7" value="    estado / registradoEn" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-asistencia">
+          <mxGeometry y="196" width="270" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- Relaciones -->
+        <mxCell id="rel-u-g" value="1:N administra" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="tbl-usuario" target="tbl-grupo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-u-i" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="tbl-usuario" target="tbl-inscripcion">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-g-i" value="1:N contiene" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="tbl-grupo" target="tbl-inscripcion">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-g-s" value="1:N programa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="tbl-grupo" target="tbl-sesion">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-s-a" value="1:N registra" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERmany;startArrow=ERone;" edge="1" parent="1" source="tbl-sesion" target="tbl-asistencia">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-u-a" value="1:N marca" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERmany;startArrow=ERone;exitX=0.5;exitY=1;entryX=0;entryY=0.75;" edge="1" parent="1" source="tbl-usuario" target="tbl-asistencia">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="290" />
+              <mxPoint x="370" y="505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
