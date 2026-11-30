@@ -79,7 +79,7 @@
 
         <!-- SESION_CLASE -->
         <mxCell id="tbl-sesion" value="SESION_CLASE" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
-          <mxGeometry x="810" y="60" width="250" height="244" as="geometry" />
+          <mxGeometry x="810" y="60" width="250" height="292" as="geometry" />
         </mxCell>
         <mxCell id="s-pk" value="PK  sessionId : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" vertex="1" parent="tbl-sesion">
           <mxGeometry y="28" width="250" height="24" as="geometry" />
@@ -93,25 +93,31 @@
         <mxCell id="s-3" value="    titulo : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-sesion">
           <mxGeometry y="100" width="250" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="s-4" value="    status : ACTIVA | CERRADA" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-sesion">
+        <mxCell id="s-3b" value="    descripcion : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-sesion">
           <mxGeometry y="124" width="250" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="s-5" value="    qrToken : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-sesion">
+        <mxCell id="s-4" value="    status : ACTIVA | CERRADA" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-sesion">
           <mxGeometry y="148" width="250" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="s-6" value="    duracionMinutos : int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-sesion">
+        <mxCell id="s-5" value="    qrToken : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-sesion">
           <mxGeometry y="172" width="250" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="s-7" value="    qrExpiresAt : timestamp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-sesion">
+        <mxCell id="s-6" value="    duracionMinutos : int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-sesion">
           <mxGeometry y="196" width="250" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="s-8" value="    creadoEn / cerradaEn : timestamp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-sesion">
+        <mxCell id="s-7" value="    qrExpiresAt : timestamp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-sesion">
           <mxGeometry y="220" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s-8" value="    creadoEn : timestamp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-sesion">
+          <mxGeometry y="244" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s-9" value="    cerradaEn : timestamp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-sesion">
+          <mxGeometry y="268" width="250" height="24" as="geometry" />
         </mxCell>
 
         <!-- ASISTENCIA -->
         <mxCell id="tbl-asistencia" value="ASISTENCIA" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
-          <mxGeometry x="450" y="340" width="270" height="220" as="geometry" />
+          <mxGeometry x="450" y="340" width="270" height="244" as="geometry" />
         </mxCell>
         <mxCell id="a-pk" value="PK  attendanceId : {sessionId}_{uid}" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" vertex="1" parent="tbl-asistencia">
           <mxGeometry y="28" width="270" height="24" as="geometry" />
@@ -134,8 +140,11 @@
         <mxCell id="a-6" value="    qrTokenUsado : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-asistencia">
           <mxGeometry y="172" width="270" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="a-7" value="    estado / registradoEn" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-asistencia">
+        <mxCell id="a-7" value="    estado : PRESENTE" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-asistencia">
           <mxGeometry y="196" width="270" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="a-8" value="    registradoEn : timestamp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="tbl-asistencia">
+          <mxGeometry y="220" width="270" height="24" as="geometry" />
         </mxCell>
 
         <!-- Relaciones -->
