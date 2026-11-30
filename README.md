@@ -55,11 +55,14 @@ Aplicación móvil **Android nativa en Kotlin** para el **control de asistencia 
 ```text
 AsistenciaQR/
 ├── config/
-│   └── google-services.example.json   # Plantilla sin credenciales para Firebase
+│   └── google-services.example.json       # Plantilla sin credenciales para Firebase
 ├── docs/
-│   └── semana-1/                      # Análisis, requisitos, historias, MER, arquitectura y prototipos
-│       ├── diagramas/                 # Diagramas técnicos y modelo de datos
-│       └── mockups/                   # Prototipos visuales de interfaz (SVG)
+│   └── semana-1/                          # SRS, análisis, requisitos, HU, CU, MER, arquitectura y prototipos
+│       ├── 00-SRS-AsistenciaQR.md         # Especificación formal de requisitos (IEEE 830)
+│       ├── diagramas/
+│       │   ├── modelo-er.drawio           # Modelo Entidad-Relación editable
+│       │   └── casos-de-uso/              # Diagramas UML modulares (CU_00 a CU_05 .drawio)
+│       └── mockups/                       # Prototipos visuales de interfaz (SVG)
 ├── .gitignore
 ├── LICENSE
 └── README.md
