@@ -43,7 +43,7 @@ flowchart TD
    - **Subvista Aprendices:** Buscador por nombre/documento, listado de aprendices inscritos, diálogo/pantalla para registrar aprendiz y asociarlo al grupo.
 3. **P-03 — Crear Sesión y Proyectar QR Activo:**
    - **Elementos (Creación):** Selector de grupo, campo título de sesión, selector rápido de vigencia QR (`3`, `5`, `10`, `15` min).
-   - **Elementos (QR Activo):** Título de sesión y grupo, código QR de alto contraste sobre fondo blanco, cuenta regresiva visible (`04:52`), indicador de estado (`ACTIVA` / `QR EXPIRADO`), contador en vivo (`18 / 25 asistentes`), botones **Regenerar QR** y **Cerrar Sesión**.
+   - **Elementos (QR Activo):** Título de sesión y grupo, código QR de alto contraste sobre fondo blanco, cuenta regresiva visible (`04:42`), indicador de estado (`ACTIVA` / `QR EXPIRADO`), contador en vivo (`18 / 28 asistentes`), botones **Regenerar QR** y **Cerrar Sesión**.
 4. **P-04 — Historial de Asistencias (Docente):**
    - **Elementos:** Filtros por grupo y sesión; resumen numérico (asistentes vs inscritos); listado de aprendices presentes con nombre, documento y hora exacta de registro.
 
