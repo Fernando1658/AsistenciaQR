@@ -57,12 +57,16 @@ AsistenciaQR/
 ├── config/
 │   └── google-services.example.json       # Plantilla sin credenciales para Firebase
 ├── docs/
-│   └── semana-1/                          # SRS, análisis, requisitos, HU, CU, MER, arquitectura y prototipos
-│       ├── 00-SRS-AsistenciaQR.md         # Especificación formal de requisitos (IEEE 830)
+│   └── semana-1/                          # Fuente técnica: SRS, análisis, HU, CU, MER, arquitectura y prototipos
+│       ├── 00-SRS-AsistenciaQR.md         # Especificación formal de requisitos
 │       ├── diagramas/
 │       │   ├── modelo-er.drawio           # Modelo Entidad-Relación editable
 │       │   └── casos-de-uso/              # Diagramas UML modulares (CU_00 a CU_05 .drawio)
 │       └── mockups/                       # Prototipos visuales de interfaz (SVG)
+├── documentacion/                         # Documentación organizada por formato para lectura
+│   ├── md/                                # Archivos Markdown
+│   ├── pdf/                               # Documentos exportados en PDF
+│   └── word/                              # Documentos editables en Word (.docx)
 ├── .gitignore
 ├── LICENSE
 └── README.md
