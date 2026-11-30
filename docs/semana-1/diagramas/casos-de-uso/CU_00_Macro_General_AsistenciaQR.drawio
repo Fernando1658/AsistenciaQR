@@ -32,6 +32,11 @@
         <mxCell id="gen_doc" style="endArrow=block;endSize=10;endFill=0;html=1;rounded=0;strokeColor=#64748B;strokeWidth=1.4;" edge="1" parent="1" source="act_docente" target="act_noauth">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
+        <mxCell id="gen_apr" style="endArrow=block;endSize=10;endFill=0;html=1;rounded=0;strokeColor=#64748B;strokeWidth=1.4;exitX=0;exitY=0.3;entryX=0;entryY=0.6;" edge="1" parent="1" source="act_aprendiz" target="act_noauth">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="30" y="615" /><mxPoint x="30" y="145" /></Array>
+          </mxGeometry>
+        </mxCell>
 
         <!-- Paquetes / Casos de Uso Macro -->
         <mxCell id="m01" value="&lt;b&gt;M01 · Autenticación y Acceso Seguro&lt;/b&gt;&lt;br&gt;[CU-01 al CU-04 / RF-01..RF-04]" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=2;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
