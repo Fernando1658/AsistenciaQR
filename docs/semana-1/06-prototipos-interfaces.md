@@ -71,7 +71,10 @@ flowchart TD
 
 ---
 
-## 6.4. Lineamientos de usabilidad (Material Design 3)
+## 6.4. Lineamientos de usabilidad e identidad visual (Material Design 3)
+- **Paleta diferenciada por rol:**
+  - **Docente / Administrador:** Azul institucional (`#1D4ED8`).
+  - **Aprendiz:** Verde institucional (`#258d19`) como color primario en barras, botones de acción, contornos activos e indicadores de asistencia (`PRESENTE`).
 - **Contraste del QR:** El código QR siempre se renderiza con módulos negros sobre fondo `#FFFFFF` con margen silencioso (*quiet zone*), incluso si el teléfono usa tema oscuro.
 - **Retroalimentación inmediata:** Toda operación de red muestra estado `Loading` y deshabilita botones repetidos para prevenir duplicidad accidental.
 - **Accesibilidad:** Tamaños táctiles mínimos de `48dp`, etiquetas descriptivas (`contentDescription`) y mensajes claros en español sin códigos técnicos crudos.
