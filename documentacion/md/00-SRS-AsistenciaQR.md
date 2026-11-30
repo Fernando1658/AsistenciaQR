@@ -86,7 +86,7 @@ Sistema cliente-BaaS compuesto por una app móvil Android (Kotlin + Jetpack Comp
 ### 3.2. Interfaces Externas
 1. **Interfaz de Usuario (UI):** Material Design 3 con Jetpack Compose. Paleta diferenciada: `#1D4ED8` (Docente/Admin) y `#258d19` (Aprendiz).
 2. **Interfaz de Hardware:** Cámara trasera del dispositivo Android mediante CameraX con manejo explícito de permiso `android.permission.CAMERA` y soporte de flash/linterna.
-3. **Interfaz de Software / BaaS:** Firebase Android SDK (`firebase-auth-ktx`, `firebase-firestore-ktx`) sobre HTTPS/TLS con reglas declarativas en servidor.
+3. **Interfaz de Software / BaaS:** Firebase Android SDK (`firebase-bom:35.2.0` con `firebase-auth` y `firebase-firestore`) sobre HTTPS/TLS con reglas declarativas en servidor.
 
 ---
 

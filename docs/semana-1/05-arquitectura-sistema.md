@@ -134,10 +134,30 @@ sequenceDiagram
 
 ## 5.5. Dependencias planificadas (mínimas y estándar)
 
-Para cumplir con la restricción de **no introducir dependencias innecesarias**, el proyecto usará exclusivamente:
-- **AndroidX Core / Lifecycle / Navigation Compose / Material 3**
-- **Firebase BoM** (`firebase-auth-ktx`, `firebase-firestore-ktx`)
-- **CameraX** (`camera-camera2`, `camera-lifecycle`, `camera-view`)
-- **Google ML Kit Barcode Scanning** (`com.google.mlkit:barcode-scanning`, modelo enfocado solo en `FORMAT_QR_CODE`)
-- **ZXing Core** (`com.google.zxing:core`, únicamente para codificar el Bitmap del QR en el perfil Docente, sin librería pesada de UI de ZXing)
-- **Testing:** `junit`, `kotlinx-coroutines-test`, `mockk` / fakes en memoria y pruebas instrumentadas de UI/integración.
+Para cumplir con la restricción de **no introducir dependencias innecesarias**, el proyecto usará exclusivamente librerías oficiales y mínimas verificadas:
+
+| Categoría | Artefacto / Versión de referencia | Propósito técnico |
+| :--- | :--- | :--- |
+| **UI & AndroidX** | Jetpack Compose + Material 3 + Navigation Compose + Lifecycle | Interfaz declarativa y flujo `StateFlow` en MVVM |
+| **Firebase BaaS** | `com.google.firebase:firebase-bom:35.2.0` (`firebase-auth`, `firebase-firestore`) + plugin `com.google.gms.google-services:4.6.0` | Autenticación JWT y Cloud Firestore (en versiones actuales de Firebase BoM las extensiones KTX ya vienen integradas en los módulos principales) |
+| **Cámara** | AndroidX CameraX `1.4.1` (`camera-camera2`, `camera-lifecycle`, `camera-view`) | Captura eficiente vinculada al ciclo de vida con `LifecycleCameraController` y `MlKitAnalyzer` |
+| **Lectura QR** | `com.google.mlkit:barcode-scanning:17.3.0` | Configurado exclusivamente con `BarcodeScannerOptions` en `Barcode.FORMAT_QR_CODE` |
+| **Generación QR** | `com.google.zxing:core:3.5.3` | `QRCodeWriter` con `EncodeHintType.ERROR_CORRECTION` (`M`/`H`), `CHARACTER_SET = UTF-8` y `MARGIN` controlado, sin librería pesada de UI |
+| **Pruebas** | `junit`, `kotlinx-coroutines-test`, fakes en memoria / Firebase Emulator y Espresso/Compose Test | Validación unitaria, funcional y de integración |
+
+---
+
+## 5.6. Seguridad y cumplimiento técnico (OWASP MASVS & Límites Firestore)
+
+1. **Principio *Never Trust the Client* (OWASP MASVS-AUTH-1):** La ocultación de botones o validaciones en Android sirven únicamente para usabilidad; toda regla crítica (rol `DOCENTE_ADMIN` / `APRENDIZ`, sesión `ACTIVA`, token vigente, `request.time <= qrExpiresAt`, pertenencia al grupo y anti-duplicado) se hace cumplir obligatoriamente en **Firestore Security Rules**.
+2. **Presupuesto de lecturas en Firestore Rules:** Cloud Firestore impone un límite máximo de **10 llamadas `get()` / `exists()` / `getAfter()`** y **1.000 expresiones** por petición de documento único. El diseño de claves deterministas (`enrollments/{groupId}_{uid}` y `attendances/{sessionId}_{uid}`) resuelve la validación completa del registro de asistencia en **4 consultas totales** (`get` a `users`, `get` a `sessions`, `get` a `enrollments` y `!exists` sobre `attendances`), manteniendo holgura y baja latencia.
+3. **Protección de credenciales (MASVS-STORAGE):** No se guardan secretos administrativos ni tokens en `SharedPreferences` en texto plano; el SDK de Firebase gestiona los ID Tokens de forma interna y `google-services.json` permanece excluido del control de versiones.
+
+---
+
+## 5.7. Referencias técnicas oficiales
+
+- **Firebase Android BoM & Cloud Firestore:** Documentación oficial de Firebase para Android (`firebase-bom`, `firebase-auth`, `firebase-firestore`) y Firestore Security Rules (`request.time`, `exists()`, `get()`).
+- **Android Developers / CameraX + ML Kit:** Guía oficial de integración `MlKitAnalyzer` con `BarcodeScannerOptions` (`FORMAT_QR_CODE`).
+- **OWASP MASVS / MASTG:** Estándar de verificación de seguridad móvil (`MASVS-AUTH-1`: autenticación y autorización en servidor).
+- **ZXing Core (`QRCodeWriter`):** Codificación determinista de matrices QR con nivel de corrección de errores y zona silenciosa (*quiet zone*).
