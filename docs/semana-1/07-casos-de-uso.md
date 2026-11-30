@@ -86,6 +86,9 @@ Para facilitar la lectura, validación y sustentación del proyecto, los casos d
 
 #### CU-06: Listar y Consultar Grupos
 - **Actores:** `DOCENTE_ADMIN` (sus grupos) y `APRENDIZ` (solo grupos donde tiene `INSCRIPCION` activa) | **RF/HU:** `RF-06`, `HU-03`
+- **Precondiciones:** Usuario autenticado con rol validado (`CU-02`).
+- **Flujo principal:** Si es `DOCENTE_ADMIN`, consulta `groups` creados bajo su `docenteUid` mostrando conteo de inscritos. Si es `APRENDIZ`, consulta únicamente sus inscripciones `ACTIVA` y los metadatos de esos grupos.
+- **Postcondición:** Se renderiza la lista filtrada por perfil o estado vacío amigable si no tiene grupos.
 
 #### CU-07: Editar, Desactivar o Eliminar Grupo
 - **Actor:** `DOCENTE_ADMIN` | **RF/HU:** `RF-07`, `RF-08`, `HU-04`
@@ -154,9 +157,10 @@ Para facilitar la lectura, validación y sustentación del proyecto, los casos d
   6. No existe `attendances/{sessionId}_{uid}` (`RN-01`).
 - **Extensión (`«extend»`):** Si alguna validación falla, dispara **CU-20 (Mostrar Rechazo de Validación)** con el mensaje exacto.
 
-#### CU-20: Registrar Asistencia y Mostrar Resultado
-- **Actor:** `APRENDIZ` | **RF/HU:** `RF-20`, `HU-09`, `HU-10`
-- **Flujo principal:** Crea `attendances/{sessionId}_{uid}` con `registradoEn = serverTimestamp()` y muestra pantalla de confirmación verde (`#258d19`); si fue rechazada en `CU-19`, muestra alerta descriptiva sin registrar.
+#### CU-20: Registrar Asistencia y Mostrar Resultado (`CU-20` / `CU-20b`)
+- **Actor:** `APRENDIZ` | **RF/HU:** `RF-20`, `RF-04`, `HU-09`, `HU-10`
+- **Flujo principal (`CU-20`):** Crea `attendances/{sessionId}_{uid}` con `registradoEn = serverTimestamp()` y muestra pantalla de confirmación verde (`#258d19`).
+- **Flujo de rechazo (`CU-20b` — `«extend»` de `CU-19`):** Si cualquiera de las validaciones de `CU-19` falla, no se escribe en Firestore y se notifica el motivo específico (QR vencido, token reemplazado, sesión cerrada, duplicado o sin pertenencia al grupo).
 
 ---
 
