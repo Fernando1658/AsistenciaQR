@@ -103,10 +103,10 @@ git checkout dev
 
 ## Estado del Cronograma (4 Semanas)
 
-- **Semana 1 — Análisis y diseño:** *En progreso* (`docs/semana-1/`)
-- **Semana 2 — Backend (Firebase):** *Pendiente de autorización*
-- **Semana 3 — Frontend (Android Kotlin):** *Pendiente de autorización*
-- **Semana 4 — Pruebas y despliegue MVP:** *Pendiente de autorización*
+- **Semana 1 — Análisis y diseño:** Completada ([`docs/semana-1/`](docs/semana-1/README.md))
+- **Semana 2 — Backend (Firebase):** Pendiente de autorización
+- **Semana 3 — Frontend (Android Kotlin):** Pendiente de autorización
+- **Semana 4 — Pruebas y despliegue MVP:** Pendiente de autorización
 
 ---
 
