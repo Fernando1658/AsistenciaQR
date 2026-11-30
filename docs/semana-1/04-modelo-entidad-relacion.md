@@ -95,7 +95,7 @@ erDiagram
 | `uid` | String | PK, Not Null | Identificador único provisto por Firebase Auth |
 | `nombreCompleto` | String | Not Null | Nombre y apellidos del docente o aprendiz |
 | `email` | String | Unique, Not Null | Correo electrónico de acceso |
-| `documento` | String | Not Null | Número de identificación (cédula / TI) |
+| `documento` | String | Unique, Not Null | Número de identificación (cédula / TI) |
 | `rol` | Enum | Not Null | `DOCENTE_ADMIN` o `APRENDIZ` |
 | `activo` | Boolean | Not Null, Default `true` | Control de habilitación de cuenta |
 | `creadoEn` | Timestamp | Not Null | Fecha/hora de creación en servidor |
@@ -127,6 +127,7 @@ erDiagram
 | `groupId` | String | FK (`GRUPO.groupId`), Not Null | Grupo de la clase |
 | `docenteUid` | String | FK (`USUARIO.uid`), Not Null | Docente que abrió la sesión |
 | `titulo` | String | Not Null | Tema o nombre de la sesión |
+| `descripcion` | String | Nullable | Observaciones o detalle opcional de la clase |
 | `status` | Enum | Not Null | `ACTIVA` o `CERRADA` |
 | `qrToken` | String | Not Null | UUID/token aleatorio vigente del QR |
 | `duracionMinutos` | Int | Not Null (1..60) | Minutos de vigencia asignados |
