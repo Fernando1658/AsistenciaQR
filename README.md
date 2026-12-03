@@ -42,7 +42,7 @@ Construir desde cero una solución móvil nativa en Android que permita administ
 AsistenciaQR/
 ├── config/
 │   └── google-services.example.json       # Plantilla de configuración sin credenciales reales
-├── docs/
+├── docs/                                  # Fuente documental y diagramas editables (.md, .drawio, .svg)
 │   ├── 01-analisis/                       # Visión, alcance, actores, SRS, HU y reglas de negocio
 │   │   ├── requisitos/SRS.md
 │   │   ├── vision-alcance.md
@@ -66,6 +66,10 @@ AsistenciaQR/
 │   ├── 05-pruebas/                        # Plan de pruebas, casos críticos, matriz y resultados
 │   ├── 06-gestion/                        # Cronograma, matriz de riesgos, control de cambios y versiones
 │   └── 07-manuales/                       # Preparado para manuales de Semana 4
+├── documentacion/                         # Documentación organizada por formato para lectura
+│   ├── md/                                # Copias Markdown
+│   ├── pdf/                               # Documentos exportados en PDF
+│   └── word/                              # Documentos editables en Word (.docx)
 ├── .gitignore
 ├── CHANGELOG.md
 ├── LICENSE
