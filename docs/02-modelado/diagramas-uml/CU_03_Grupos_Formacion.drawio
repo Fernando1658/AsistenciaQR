@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-03T18:30:00.000Z" agent="AsistenciaQR-Architect" version="24.7.17" type="device">
+  <diagram id="cu_03" name="M03 Grupos de Formacion">
+    <mxGraphModel dx="1280" dy="680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bnd" value="«System Boundary» M03: Gestión de Grupos de Formación (RF-12..RF-14)" style="shape=rect;rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=2;fontSize=13;fontStyle=1;verticalAlign=top;align=center;spacingTop=12;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="260" y="40" width="700" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="act_ad" value="&lt;b&gt;Administrador&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;fontSize=11;" vertex="1" parent="1"><mxGeometry x="80" y="90" width="45" height="75" as="geometry" /></mxCell>
+        <mxCell id="act_in" value="&lt;b&gt;Instructor&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="80" y="260" width="45" height="75" as="geometry" /></mxCell>
+        <mxCell id="act_ap" value="&lt;b&gt;Aprendiz&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#EEF8EC;strokeColor=#258d19;fontSize=11;" vertex="1" parent="1"><mxGeometry x="80" y="420" width="45" height="75" as="geometry" /></mxCell>
+        <mxCell id="act_fb" value="&lt;b&gt;Cloud Firestore&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1080" y="250" width="45" height="75" as="geometry" /></mxCell>
+
+        <mxCell id="cu12" value="&lt;b&gt;CU-12&lt;/b&gt;&lt;br&gt;Crear Grupo de Formación&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[HU-12 / RF-12]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="450" y="95" width="290" height="75" as="geometry" /></mxCell>
+        <mxCell id="cu13" value="&lt;b&gt;CU-13&lt;/b&gt;&lt;br&gt;Consultar Grupos e Integrantes&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[HU-13 / RF-13]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="450" y="260" width="290" height="75" as="geometry" /></mxCell>
+        <mxCell id="cu14" value="&lt;b&gt;CU-14&lt;/b&gt;&lt;br&gt;Modificar Grupo y Administrar Estado&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[HU-14 / RF-14]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="450" y="420" width="290" height="75" as="geometry" /></mxCell>
+
+        <mxCell id="e1" style="endArrow=none;html=1;strokeColor=#1E3A8A;" edge="1" parent="1" source="act_ad" target="cu12"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="endArrow=none;html=1;strokeColor=#1E3A8A;" edge="1" parent="1" source="act_ad" target="cu13"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="endArrow=none;html=1;strokeColor=#1E3A8A;" edge="1" parent="1" source="act_ad" target="cu14"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="endArrow=none;html=1;strokeColor=#1D4ED8;" edge="1" parent="1" source="act_in" target="cu13"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" style="endArrow=none;html=1;strokeColor=#258d19;" edge="1" parent="1" source="act_ap" target="cu13"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="fb1" style="endArrow=none;html=1;strokeColor=#D97706;" edge="1" parent="1" source="cu12" target="act_fb"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="fb2" style="endArrow=none;html=1;strokeColor=#D97706;" edge="1" parent="1" source="cu13" target="act_fb"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="fb3" style="endArrow=none;html=1;strokeColor=#D97706;" edge="1" parent="1" source="cu14" target="act_fb"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

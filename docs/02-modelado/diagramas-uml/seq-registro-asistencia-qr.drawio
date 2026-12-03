@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-03T18:32:00.000Z" agent="AsistenciaQR-Architect" version="24.7.17" type="device">
+  <diagram id="seq_qr" name="Secuencia Registro Asistencia QR">
+    <mxGraphModel dx="1280" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p_inst" value="Instructor" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="60" y="40" width="110" height="620" as="geometry" /></mxCell>
+        <mxCell id="p_appI" value="App Instructor&#xa;(VM + ZXing)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="250" y="40" width="130" height="620" as="geometry" /></mxCell>
+        <mxCell id="p_fb" value="Firebase&#xa;(Firestore + Rules)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="520" y="40" width="140" height="620" as="geometry" /></mxCell>
+        <mxCell id="p_appA" value="App Aprendiz&#xa;(ML Kit + Domain)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#258d19;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="780" y="40" width="140" height="620" as="geometry" /></mxCell>
+        <mxCell id="p_apr" value="Aprendiz" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;fillColor=#EEF8EC;strokeColor=#258d19;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1030" y="40" width="110" height="620" as="geometry" /></mxCell>
+
+        <mxCell id="m1" value="1. Inicia sesión (grupo, 5 min)" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#1D4ED8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="115" y="130" as="sourcePoint" /><mxPoint x="315" y="130" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m2" value="2. Guarda sessions/{id} (ACTIVA, qrToken, qrExpiresAt)" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#1D4ED8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="315" y="175" as="sourcePoint" /><mxPoint x="590" y="175" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m3" value="3. Proyecta Bitmap QR v1 + temporizador" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeColor=#1D4ED8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="315" y="220" as="sourcePoint" /><mxPoint x="115" y="220" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m4" value="4. Escanea QR con cámara" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#258d19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1085" y="275" as="sourcePoint" /><mxPoint x="850" y="275" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m5" value="5. Envía attendances/{sessionId}_{uid} (serverTimestamp)" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#258d19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="850" y="330" as="sourcePoint" /><mxPoint x="590" y="330" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m6" value="6. Rules validan: rol, ACTIVA, token, request.time, grupo, !exists" style="html=1;align=left;spacingLeft=6;curved=1;rounded=0;strokeColor=#D97706;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="590" y="365" as="sourcePoint" /><mxPoint x="590" y="405" as="targetPoint" /><Array as="points"><mxPoint x="665" y="385" /></Array></mxGeometry></mxCell>
+        <mxCell id="m7" value="7a. OK (200) → Confirmación verde (#258d19)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeColor=#258d19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="590" y="455" as="sourcePoint" /><mxPoint x="1085" y="455" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m8" value="7b. Snapshot en vivo (+1 asistente)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeColor=#1D4ED8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="590" y="505" as="sourcePoint" /><mxPoint x="315" y="505" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m9" value="8. Rechazo (vencido/duplicado/cerrada/sin grupo)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeColor=#DC2626;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="590" y="570" as="sourcePoint" /><mxPoint x="1085" y="570" as="targetPoint" /></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

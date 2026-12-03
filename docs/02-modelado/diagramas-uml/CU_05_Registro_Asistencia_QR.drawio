@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-03T18:31:00.000Z" agent="AsistenciaQR-Architect" version="24.7.17" type="device">
+  <diagram id="cu_05" name="M05 Registro Asistencia QR">
+    <mxGraphModel dx="1340" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bnd" value="«System Boundary» M05: Escaneo QR y Registro Validado de Asistencia (RF-20, RF-21)" style="shape=rect;rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=2;fontSize=13;fontStyle=1;verticalAlign=top;align=center;spacingTop=12;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="40" width="800" height="580" as="geometry" />
+        </mxCell>
+        <mxCell id="act_ap" value="&lt;b&gt;Aprendiz&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#EEF8EC;strokeColor=#258d19;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="75" y="250" width="45" height="75" as="geometry" /></mxCell>
+        <mxCell id="act_cam" value="&lt;b&gt;Cámara / ML Kit&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#F1F5F9;strokeColor=#475569;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1140" y="130" width="45" height="75" as="geometry" /></mxCell>
+        <mxCell id="act_fb" value="&lt;b&gt;Firestore + Rules&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1140" y="380" width="45" height="75" as="geometry" /></mxCell>
+
+        <mxCell id="cu20" value="&lt;b&gt;CU-20&lt;/b&gt;&lt;br&gt;Solicitar Permiso y Escanear QR&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[HU-20 / RF-20]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EEF8EC;strokeColor=#258d19;strokeWidth=2;fontSize=11;" vertex="1" parent="1"><mxGeometry x="300" y="170" width="270" height="80" as="geometry" /></mxCell>
+        <mxCell id="cu21" value="&lt;b&gt;CU-21&lt;/b&gt;&lt;br&gt;Validar Reglas en Servidor y Registrar&lt;br&gt;Asistencia Única&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[HU-21 / RF-21]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EEF8EC;strokeColor=#258d19;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="700" y="170" width="300" height="85" as="geometry" /></mxCell>
+        <mxCell id="cu21b" value="&lt;b&gt;CU-21b (Rechazo Controlado)&lt;/b&gt;&lt;br&gt;Notificar QR Vencido, Duplicado,&lt;br&gt;Sesión Cerrada, Sin Grupo o Error Red&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[HU-21 / RF-21]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontSize=11;dashed=1;" vertex="1" parent="1"><mxGeometry x="690" y="400" width="320" height="90" as="geometry" /></mxCell>
+
+        <mxCell id="a1" style="endArrow=none;html=1;strokeColor=#258d19;strokeWidth=1.6;" edge="1" parent="1" source="act_ap" target="cu20"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c1" style="endArrow=none;html=1;strokeColor=#475569;" edge="1" parent="1" source="cu20" target="act_cam"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f1" style="endArrow=none;html=1;strokeColor=#D97706;" edge="1" parent="1" source="cu21" target="act_fb"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="inc1" value="&amp;laquo;include&amp;raquo;" style="endArrow=open;dashed=1;html=1;endFill=0;strokeColor=#0284C7;fontColor=#0369A1;fontSize=10;fontStyle=1;" edge="1" parent="1" source="cu20" target="cu21"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ext1" value="&amp;laquo;extend&amp;raquo; (Validación fallida)" style="endArrow=open;dashed=1;html=1;endFill=0;strokeColor=#DC2626;fontColor=#B91C1C;fontSize=10;fontStyle=1;" edge="1" parent="1" source="cu21b" target="cu21"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
