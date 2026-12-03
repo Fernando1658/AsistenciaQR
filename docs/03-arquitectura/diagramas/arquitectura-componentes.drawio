@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-03T18:35:00.000Z" agent="AsistenciaQR-Architect" version="24.7.17" type="device">
+  <diagram id="arch_comp" name="Arquitectura de Componentes">
+    <mxGraphModel dx="1320" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c_pres" value="Capa Presentation (Compose + ViewModels + NavGraph)" style="shape=rect;rounded=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2;verticalAlign=top;fontStyle=1;spacingTop=8;" vertex="1" parent="1"><mxGeometry x="60" y="40" width="760" height="170" as="geometry" /></mxCell>
+        <mxCell id="p1" value="Pantallas Admin / Instructor / Aprendiz" style="shape=component;align=center;fillColor=#FFFFFF;strokeColor=#1D4ED8;" vertex="1" parent="1"><mxGeometry x="90" y="95" width="210" height="80" as="geometry" /></mxCell>
+        <mxCell id="p2" value="ViewModels + StateFlow" style="shape=component;align=center;fillColor=#FFFFFF;strokeColor=#1D4ED8;" vertex="1" parent="1"><mxGeometry x="335" y="95" width="210" height="80" as="geometry" /></mxCell>
+        <mxCell id="p3" value="Navigation + RoleGuard" style="shape=component;align=center;fillColor=#FFFFFF;strokeColor=#1D4ED8;" vertex="1" parent="1"><mxGeometry x="580" y="95" width="210" height="80" as="geometry" /></mxCell>
+
+        <mxCell id="c_dom" value="Capa Domain (Kotlin Puro - Reglas, Casos de Uso, Contratos)" style="shape=rect;rounded=1;fillColor=#EEF8EC;strokeColor=#258d19;strokeWidth=2;verticalAlign=top;fontStyle=1;spacingTop=8;" vertex="1" parent="1"><mxGeometry x="60" y="255" width="760" height="170" as="geometry" /></mxCell>
+        <mxCell id="d1" value="UseCases (Auth, Grupos, Sesiones, QR, Reportes)" style="shape=component;align=center;fillColor=#FFFFFF;strokeColor=#258d19;" vertex="1" parent="1"><mxGeometry x="90" y="310" width="220" height="80" as="geometry" /></mxCell>
+        <mxCell id="d2" value="FormValidator &amp; QrPayloadParser" style="shape=component;align=center;fillColor=#FFFFFF;strokeColor=#258d19;" vertex="1" parent="1"><mxGeometry x="340" y="310" width="210" height="80" as="geometry" /></mxCell>
+        <mxCell id="d3" value="Repository Interfaces &amp; AppError" style="shape=component;align=center;fillColor=#FFFFFF;strokeColor=#258d19;" vertex="1" parent="1"><mxGeometry x="580" y="310" width="210" height="80" as="geometry" /></mxCell>
+
+        <mxCell id="c_data" value="Capa Data (Implementaciones Firebase, Mappers y QR Engine)" style="shape=rect;rounded=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;verticalAlign=top;fontStyle=1;spacingTop=8;" vertex="1" parent="1"><mxGeometry x="60" y="470" width="760" height="170" as="geometry" /></mxCell>
+        <mxCell id="da1" value="Repositories Impl + Mappers" style="shape=component;align=center;fillColor=#FFFFFF;strokeColor=#D97706;" vertex="1" parent="1"><mxGeometry x="90" y="525" width="210" height="80" as="geometry" /></mxCell>
+        <mxCell id="da2" value="Firebase Auth &amp; Firestore DataSources" style="shape=component;align=center;fillColor=#FFFFFF;strokeColor=#D97706;" vertex="1" parent="1"><mxGeometry x="335" y="525" width="220" height="80" as="geometry" /></mxCell>
+        <mxCell id="da3" value="CameraX + ML Kit / ZXing Core" style="shape=component;align=center;fillColor=#FFFFFF;strokeColor=#D97706;" vertex="1" parent="1"><mxGeometry x="585" y="525" width="205" height="80" as="geometry" /></mxCell>
+
+        <mxCell id="c_fb" value="Firebase BaaS (Google Cloud)" style="shape=rect;rounded=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=2;verticalAlign=top;fontStyle=1;spacingTop=8;" vertex="1" parent="1"><mxGeometry x="900" y="255" width="310" height="385" as="geometry" /></mxCell>
+        <mxCell id="fb1" value="Firebase Authentication" style="shape=component;align=center;fillColor=#FFFFFF;strokeColor=#B45309;" vertex="1" parent="1"><mxGeometry x="945" y="315" width="220" height="70" as="geometry" /></mxCell>
+        <mxCell id="fb2" value="Cloud Firestore + Security Rules" style="shape=component;align=center;fillColor=#FFFFFF;strokeColor=#B45309;" vertex="1" parent="1"><mxGeometry x="945" y="420" width="220" height="75" as="geometry" /></mxCell>
+        <mxCell id="fb3" value="Cloud Functions / App Check" style="shape=component;align=center;fillColor=#FFFFFF;strokeColor=#B45309;dashed=1;" vertex="1" parent="1"><mxGeometry x="945" y="530" width="220" height="70" as="geometry" /></mxCell>
+
+        <mxCell id="e1" style="endArrow=open;html=1;" edge="1" parent="1" source="p2" target="d1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="endArrow=open;dashed=1;html=1;" edge="1" parent="1" source="da1" target="d3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="endArrow=open;html=1;" edge="1" parent="1" source="da2" target="fb1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="endArrow=open;html=1;" edge="1" parent="1" source="da2" target="fb2"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
