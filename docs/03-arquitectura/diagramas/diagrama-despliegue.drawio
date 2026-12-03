@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-03T18:35:00.000Z" agent="AsistenciaQR-Architect" version="24.7.17" type="device">
+  <diagram id="dep_diag" name="Diagrama de Despliegue">
+    <mxGraphModel dx="1280" dy="680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" value="«Dispositivo Android (Admin / Instructor)»&#xa;Android 7.0+ (API 24–35)" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontStyle=1;verticalAlign=top;" vertex="1" parent="1"><mxGeometry x="60" y="80" width="290" height="170" as="geometry" /></mxCell>
+        <mxCell id="n1a" value="APK AsistenciaQR&#xa;(Compose + ZXing QR Generator)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;" vertex="1" parent="1"><mxGeometry x="90" y="160" width="220" height="60" as="geometry" /></mxCell>
+
+        <mxCell id="n2" value="«Dispositivo Android (Aprendiz)»&#xa;Android 7.0+ (API 24–35) + Cámara" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#EEF8EC;strokeColor=#258d19;fontStyle=1;verticalAlign=top;" vertex="1" parent="1"><mxGeometry x="60" y="340" width="290" height="170" as="geometry" /></mxCell>
+        <mxCell id="n2a" value="APK AsistenciaQR&#xa;(Compose + CameraX + ML Kit QR)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#258d19;" vertex="1" parent="1"><mxGeometry x="90" y="420" width="220" height="60" as="geometry" /></mxCell>
+
+        <mxCell id="n3" value="«Google Cloud / Firebase BaaS»" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#FEF3C7;strokeColor=#D97706;fontStyle=1;verticalAlign=top;" vertex="1" parent="1"><mxGeometry x="580" y="130" width="540" height="330" as="geometry" /></mxCell>
+        <mxCell id="n3a" value="Firebase Authentication (JWT / Email-Pass)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;" vertex="1" parent="1"><mxGeometry x="625" y="195" width="450" height="55" as="geometry" /></mxCell>
+        <mxCell id="n3b" value="Cloud Firestore + Security Rules (request.time &amp; RBAC)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;" vertex="1" parent="1"><mxGeometry x="625" y="275" width="450" height="65" as="geometry" /></mxCell>
+        <mxCell id="n3c" value="Cloud Functions / App Check (Play Integrity - Opcional/Evaluado)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;dashed=1;" vertex="1" parent="1"><mxGeometry x="625" y="365" width="450" height="60" as="geometry" /></mxCell>
+
+        <mxCell id="c1" value="HTTPS / TLS" style="endArrow=open;startArrow=open;html=1;strokeColor=#1D4ED8;fontStyle=1;" edge="1" parent="1" source="n1" target="n3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c2" value="HTTPS / TLS" style="endArrow=open;startArrow=open;html=1;strokeColor=#258d19;fontStyle=1;" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

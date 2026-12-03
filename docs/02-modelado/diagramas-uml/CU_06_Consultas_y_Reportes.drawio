@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-03T18:31:00.000Z" agent="AsistenciaQR-Architect" version="24.7.17" type="device">
+  <diagram id="cu_06" name="M06 Consultas y Reportes">
+    <mxGraphModel dx="1320" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="680" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bnd" value="«System Boundary» M06: Consultas, Ausencias y Reportes (RF-22..RF-25)" style="shape=rect;rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=2;fontSize=13;fontStyle=1;verticalAlign=top;align=center;spacingTop=12;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="30" width="760" height="580" as="geometry" />
+        </mxCell>
+        <mxCell id="act_ad" value="&lt;b&gt;Administrador&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;fontSize=11;" vertex="1" parent="1"><mxGeometry x="75" y="90" width="45" height="75" as="geometry" /></mxCell>
+        <mxCell id="act_in" value="&lt;b&gt;Instructor&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="75" y="275" width="45" height="75" as="geometry" /></mxCell>
+        <mxCell id="act_ap" value="&lt;b&gt;Aprendiz&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#EEF8EC;strokeColor=#258d19;fontSize=11;" vertex="1" parent="1"><mxGeometry x="75" y="465" width="45" height="75" as="geometry" /></mxCell>
+        <mxCell id="act_fb" value="&lt;b&gt;Cloud Firestore&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1100" y="275" width="45" height="75" as="geometry" /></mxCell>
+
+        <mxCell id="cu22" value="&lt;b&gt;CU-22&lt;/b&gt;&lt;br&gt;Consultar Asistencias por Aprendiz&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[HU-22 / RF-22]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EEF8EC;strokeColor=#258d19;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="420" y="460" width="290" height="75" as="geometry" /></mxCell>
+        <mxCell id="cu23" value="&lt;b&gt;CU-23&lt;/b&gt;&lt;br&gt;Consultar Asistencias por Grupo y Sesión&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[HU-23 / RF-23]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="420" y="80" width="290" height="75" as="geometry" /></mxCell>
+        <mxCell id="cu24" value="&lt;b&gt;CU-24&lt;/b&gt;&lt;br&gt;Identificar Ausencias y Porcentajes&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[HU-24 / RF-24]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="420" y="205" width="290" height="75" as="geometry" /></mxCell>
+        <mxCell id="cu25" value="&lt;b&gt;CU-25&lt;/b&gt;&lt;br&gt;Generar Reporte Consolidado&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[HU-25 / RF-25]&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="420" y="330" width="290" height="75" as="geometry" /></mxCell>
+
+        <mxCell id="a1" style="endArrow=none;html=1;strokeColor=#1E3A8A;" edge="1" parent="1" source="act_ad" target="cu23"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a2" style="endArrow=none;html=1;strokeColor=#1E3A8A;" edge="1" parent="1" source="act_ad" target="cu24"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a3" style="endArrow=none;html=1;strokeColor=#1E3A8A;" edge="1" parent="1" source="act_ad" target="cu25"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="i1" style="endArrow=none;html=1;strokeColor=#1D4ED8;" edge="1" parent="1" source="act_in" target="cu23"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="i2" style="endArrow=none;html=1;strokeColor=#1D4ED8;" edge="1" parent="1" source="act_in" target="cu24"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="i3" style="endArrow=none;html=1;strokeColor=#1D4ED8;" edge="1" parent="1" source="act_in" target="cu25"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="i4" style="endArrow=none;html=1;strokeColor=#1D4ED8;" edge="1" parent="1" source="act_in" target="cu22"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="p1" style="endArrow=none;html=1;strokeColor=#258d19;" edge="1" parent="1" source="act_ap" target="cu22"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="p2" style="endArrow=none;html=1;strokeColor=#258d19;" edge="1" parent="1" source="act_ap" target="cu24"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="inc1" value="&amp;laquo;include&amp;raquo;" style="endArrow=open;dashed=1;html=1;endFill=0;strokeColor=#0284C7;fontColor=#0369A1;fontSize=10;fontStyle=1;" edge="1" parent="1" source="cu25" target="cu24"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="fb1" style="endArrow=none;html=1;strokeColor=#D97706;" edge="1" parent="1" source="cu23" target="act_fb"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="fb2" style="endArrow=none;html=1;strokeColor=#D97706;" edge="1" parent="1" source="cu22" target="act_fb"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

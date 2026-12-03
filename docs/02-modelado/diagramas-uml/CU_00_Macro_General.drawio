@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-03T18:30:00.000Z" agent="AsistenciaQR-Architect" version="24.7.17" type="device">
+  <diagram id="cu_00" name="CU-00 Macro General">
+    <mxGraphModel dx="1420" dy="880" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bnd" value="«System Boundary» Plataforma Móvil AsistenciaQR (3 Roles)" style="shape=rect;rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=2;fontSize=14;fontStyle=1;verticalAlign=top;align=center;spacingTop=12;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="290" y="30" width="800" height="860" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a_noauth" value="&lt;b&gt;No Autenticado&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1"><mxGeometry x="80" y="70" width="45" height="75" as="geometry" /></mxCell>
+        <mxCell id="a_admin" value="&lt;b&gt;Administrador&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;laquo;ADMINISTRADOR&amp;raquo;&lt;/i&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="80" y="250" width="45" height="75" as="geometry" /></mxCell>
+        <mxCell id="a_inst" value="&lt;b&gt;Instructor&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;laquo;INSTRUCTOR&amp;raquo;&lt;/i&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="80" y="470" width="45" height="75" as="geometry" /></mxCell>
+        <mxCell id="a_apr" value="&lt;b&gt;Aprendiz&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;laquo;APRENDIZ&amp;raquo;&lt;/i&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#EEF8EC;strokeColor=#258d19;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="80" y="700" width="45" height="75" as="geometry" /></mxCell>
+        <mxCell id="a_fb" value="&lt;b&gt;Firebase BaaS&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;laquo;Auth / Firestore / Rules&amp;raquo;&lt;/i&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1200" y="400" width="45" height="75" as="geometry" /></mxCell>
+
+        <mxCell id="m01" value="&lt;b&gt;M01 · Usuarios, Autenticación y Roles&lt;/b&gt;&lt;br&gt;[CU-01..CU-05 / RF-01..RF-05]" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="480" y="65" width="400" height="80" as="geometry" /></mxCell>
+        <mxCell id="m02" value="&lt;b&gt;M02 · Gestión de Instructores y Aprendices&lt;/b&gt;&lt;br&gt;[CU-06..CU-11 / RF-06..RF-11]" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="480" y="175" width="400" height="80" as="geometry" /></mxCell>
+        <mxCell id="m03" value="&lt;b&gt;M03 · Gestión de Grupos de Formación&lt;/b&gt;&lt;br&gt;[CU-12..CU-14 / RF-12..RF-14]" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="480" y="290" width="400" height="80" as="geometry" /></mxCell>
+        <mxCell id="m04" value="&lt;b&gt;M04 · Sesiones y Generación de Códigos QR&lt;/b&gt;&lt;br&gt;[CU-15..CU-19 / RF-15..RF-19]" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="480" y="405" width="400" height="80" as="geometry" /></mxCell>
+        <mxCell id="m05" value="&lt;b&gt;M05 · Escaneo QR y Registro de Asistencia&lt;/b&gt;&lt;br&gt;[CU-20..CU-21b / RF-20..RF-21]" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EEF8EC;strokeColor=#258d19;strokeWidth=2;fontSize=11;" vertex="1" parent="1"><mxGeometry x="480" y="525" width="400" height="80" as="geometry" /></mxCell>
+        <mxCell id="m06" value="&lt;b&gt;M06 · Consultas, Ausencias y Reportes&lt;/b&gt;&lt;br&gt;[CU-22..CU-25 / RF-22..RF-25]" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="480" y="645" width="400" height="80" as="geometry" /></mxCell>
+        <mxCell id="m07" value="&lt;b&gt;M07 · Administración, Supervisión y Auditoría&lt;/b&gt;&lt;br&gt;[CU-26..CU-28 / RF-26..RF-28]" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontSize=11;" vertex="1" parent="1"><mxGeometry x="480" y="765" width="400" height="80" as="geometry" /></mxCell>
+
+        <!-- Conexiones -->
+        <mxCell id="c1" style="endArrow=none;html=1;strokeColor=#64748B;" edge="1" parent="1" source="a_noauth" target="m01"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c2" style="endArrow=none;html=1;strokeColor=#1E3A8A;" edge="1" parent="1" source="a_admin" target="m01"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c3" style="endArrow=none;html=1;strokeColor=#1E3A8A;" edge="1" parent="1" source="a_admin" target="m02"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c4" style="endArrow=none;html=1;strokeColor=#1E3A8A;" edge="1" parent="1" source="a_admin" target="m03"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c5" style="endArrow=none;html=1;strokeColor=#1E3A8A;" edge="1" parent="1" source="a_admin" target="m04"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c6" style="endArrow=none;html=1;strokeColor=#1E3A8A;" edge="1" parent="1" source="a_admin" target="m06"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c7" style="endArrow=none;html=1;strokeColor=#1E3A8A;" edge="1" parent="1" source="a_admin" target="m07"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="i1" style="endArrow=none;html=1;strokeColor=#1D4ED8;" edge="1" parent="1" source="a_inst" target="m01"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="i2" style="endArrow=none;html=1;strokeColor=#1D4ED8;" edge="1" parent="1" source="a_inst" target="m02"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="i3" style="endArrow=none;html=1;strokeColor=#1D4ED8;" edge="1" parent="1" source="a_inst" target="m03"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="i4" style="endArrow=none;html=1;strokeColor=#1D4ED8;" edge="1" parent="1" source="a_inst" target="m04"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="i5" style="endArrow=none;html=1;strokeColor=#1D4ED8;" edge="1" parent="1" source="a_inst" target="m06"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="p1" style="endArrow=none;html=1;strokeColor=#258d19;" edge="1" parent="1" source="a_apr" target="m01"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="p2" style="endArrow=none;html=1;strokeColor=#258d19;" edge="1" parent="1" source="a_apr" target="m03"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="p3" style="endArrow=none;html=1;strokeColor=#258d19;" edge="1" parent="1" source="a_apr" target="m04"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="p4" style="endArrow=none;html=1;strokeColor=#258d19;" edge="1" parent="1" source="a_apr" target="m05"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="p5" style="endArrow=none;html=1;strokeColor=#258d19;" edge="1" parent="1" source="a_apr" target="m06"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="f1" style="endArrow=none;html=1;strokeColor=#D97706;" edge="1" parent="1" source="m01" target="a_fb"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f2" style="endArrow=none;html=1;strokeColor=#D97706;" edge="1" parent="1" source="m02" target="a_fb"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f3" style="endArrow=none;html=1;strokeColor=#D97706;" edge="1" parent="1" source="m03" target="a_fb"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f4" style="endArrow=none;html=1;strokeColor=#D97706;" edge="1" parent="1" source="m04" target="a_fb"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f5" style="endArrow=none;html=1;strokeColor=#D97706;" edge="1" parent="1" source="m05" target="a_fb"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f6" style="endArrow=none;html=1;strokeColor=#D97706;" edge="1" parent="1" source="m06" target="a_fb"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f7" style="endArrow=none;html=1;strokeColor=#D97706;" edge="1" parent="1" source="m07" target="a_fb"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
