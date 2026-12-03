@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1280" height="560" fill="#F4F6F9" />
+  <text x="40" y="38" font-size="20" font-weight="700" fill="#1E293B">Prototipos Wireframe — Flujo Instructor (AsistenciaQR)</text>
+
+  <!-- P-07 PANEL INSTRUCTOR -->
+  <g transform="translate(40,65)">
+    <rect width="270" height="465" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <rect x="0" y="0" width="270" height="52" rx="20" fill="#1D4ED8" />
+    <rect x="0" y="28" width="270" height="24" fill="#1D4ED8" />
+    <text x="16" y="23" font-size="11.5" font-weight="700" fill="#FFFFFF">P-07 · Panel Instructor</text>
+    <text x="16" y="41" font-size="10" fill="#DBEAFE">Grupos asignados</text>
+
+    <rect x="16" y="68" width="238" height="106" rx="12" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="28" y="88" font-size="12" font-weight="700" fill="#0F172A">ADSO-3407799</text>
+    <text x="28" y="106" font-size="10.5" fill="#475569">Desarrollo Android Kotlin</text>
+    <text x="28" y="122" font-size="9.5" fill="#64748B">28 aprendices activos</text>
+    <rect x="28" y="134" width="100" height="26" rx="6" fill="#1D4ED8" />
+    <text x="78" y="151" text-anchor="middle" font-size="9.5" font-weight="600" fill="#FFFFFF">+ Nueva Sesión</text>
+    <rect x="138" y="134" width="102" height="26" rx="6" fill="#E2E8F0" />
+    <text x="189" y="151" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">Reportes</text>
+
+    <rect x="16" y="190" width="238" height="66" rx="10" fill="#EEF8EC" stroke="#258d19" />
+    <text x="28" y="214" font-size="10.5" font-weight="700" fill="#1B6912">Sesión ACTIVA: Clase #4</text>
+    <text x="28" y="234" font-size="9.5" fill="#258d19">Tocar para proyectar QR →</text>
+  </g>
+
+  <!-- P-08 SESIONES -->
+  <g transform="translate(345,65)">
+    <rect width="270" height="465" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <rect x="0" y="0" width="270" height="52" rx="20" fill="#1D4ED8" />
+    <rect x="0" y="28" width="270" height="24" fill="#1D4ED8" />
+    <text x="16" y="23" font-size="11.5" font-weight="700" fill="#FFFFFF">P-08 · Sesiones (Act/Fut/Pas)</text>
+    <text x="16" y="41" font-size="10" fill="#DBEAFE">ADSO-3407799</text>
+
+    <rect x="16" y="66" width="74" height="24" rx="12" fill="#1D4ED8" />
+    <text x="53" y="82" text-anchor="middle" font-size="9.5" font-weight="600" fill="#FFFFFF">Activas</text>
+    <rect x="98" y="66" width="74" height="24" rx="12" fill="#E2E8F0" />
+    <text x="135" y="82" text-anchor="middle" font-size="9.5" fill="#334155">Próximas</text>
+    <rect x="180" y="66" width="74" height="24" rx="12" fill="#E2E8F0" />
+    <text x="217" y="82" text-anchor="middle" font-size="9.5" fill="#334155">Pasadas</text>
+
+    <rect x="16" y="106" width="238" height="86" rx="10" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="28" y="128" font-size="11" font-weight="700" fill="#0F172A">Clase #5 — Pruebas Integración</text>
+    <text x="28" y="146" font-size="9.5" fill="#64748B">05/12/2026 · 14:00 - 17:00</text>
+    <text x="28" y="164" font-size="9.5" fill="#1D4ED8">Estado: PROGRAMADA · Iniciar →</text>
+
+    <rect x="16" y="206" width="238" height="86" rx="10" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="28" y="228" font-size="11" font-weight="700" fill="#0F172A">Clase #3 — Firestore Rules</text>
+    <text x="28" y="246" font-size="9.5" fill="#64748B">01/12/2026 · 14:00 - 17:00</text>
+    <text x="28" y="264" font-size="9.5" fill="#475569">CERRADA · 25/28 (89.3%)</text>
+  </g>
+
+  <!-- P-09 QR ACTIVO -->
+  <g transform="translate(650,65)">
+    <rect width="270" height="465" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <rect x="0" y="0" width="270" height="52" rx="20" fill="#1D4ED8" />
+    <rect x="0" y="28" width="270" height="24" fill="#1D4ED8" />
+    <text x="16" y="23" font-size="11.5" font-weight="700" fill="#FFFFFF">P-09 · QR Activo de Sesión</text>
+    <text x="16" y="41" font-size="10" fill="#DBEAFE">Clase #4 · Vigencia 5 min</text>
+
+    <rect x="78" y="64" width="114" height="24" rx="12" fill="#DCFCE7" />
+    <text x="135" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#258d19">● SESIÓN ACTIVA</text>
+
+    <rect x="45" y="98" width="180" height="180" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2" />
+    <rect x="61" y="114" width="38" height="38" fill="#0F172A" />
+    <rect x="67" y="120" width="26" height="26" fill="#FFFFFF" />
+    <rect x="73" y="126" width="14" height="14" fill="#0F172A" />
+    <rect x="171" y="114" width="38" height="38" fill="#0F172A" />
+    <rect x="177" y="120" width="26" height="26" fill="#FFFFFF" />
+    <rect x="183" y="126" width="14" height="14" fill="#0F172A" />
+    <rect x="61" y="224" width="38" height="38" fill="#0F172A" />
+    <rect x="67" y="230" width="26" height="26" fill="#FFFFFF" />
+    <rect x="73" y="236" width="14" height="14" fill="#0F172A" />
+    <rect x="122" y="150" width="26" height="26" fill="#0F172A" />
+    <rect x="162" y="196" width="28" height="28" fill="#0F172A" />
+
+    <text x="135" y="302" text-anchor="middle" font-size="14" font-weight="700" fill="#B45309">Expira en: 04:18</text>
+    <text x="135" y="324" text-anchor="middle" font-size="12" font-weight="600" fill="#1E293B">Presentes en vivo: 22 / 28</text>
+
+    <rect x="24" y="344" width="222" height="38" rx="10" fill="#EFF6FF" stroke="#1D4ED8" />
+    <text x="135" y="368" text-anchor="middle" font-size="12" font-weight="700" fill="#1D4ED8">Regenerar Código QR</text>
+    <rect x="24" y="394" width="222" height="38" rx="10" fill="#DC2626" />
+    <text x="135" y="418" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Cerrar Sesión</text>
+  </g>
+
+  <!-- P-10 REPORTES Y AUSENCIAS -->
+  <g transform="translate(955,65)">
+    <rect width="270" height="465" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <rect x="0" y="0" width="270" height="52" rx="20" fill="#1D4ED8" />
+    <rect x="0" y="28" width="270" height="24" fill="#1D4ED8" />
+    <text x="16" y="23" font-size="11.5" font-weight="700" fill="#FFFFFF">P-10 · Asistentes y Ausencias</text>
+    <text x="16" y="41" font-size="10" fill="#DBEAFE">Reportes y Porcentajes</text>
+
+    <rect x="16" y="66" width="238" height="46" rx="10" fill="#EFF6FF" />
+    <text x="28" y="86" font-size="10.5" font-weight="700" fill="#1E3A8A">Presentes: 25  |  Ausentes: 3</text>
+    <text x="28" y="102" font-size="10" fill="#1D4ED8">Asistencia de la sesión: 89.3%</text>
+
+    <rect x="16" y="126" width="238" height="50" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="28" y="146" font-size="10.5" font-weight="700" fill="#0F172A">Laura Gómez</text>
+    <text x="28" y="162" font-size="9.5" fill="#258d19">PRESENTE · 14:04:11</text>
+
+    <rect x="16" y="186" width="238" height="50" rx="8" fill="#FEF2F2" stroke="#FCA5A5" />
+    <text x="28" y="206" font-size="10.5" font-weight="700" fill="#991B1B">Andrés Pardo</text>
+    <text x="28" y="222" font-size="9.5" fill="#DC2626">AUSENTE (Sin registro en sesión)</text>
+  </g>
+</svg>

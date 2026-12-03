@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1280" height="560" fill="#F4F6F9" />
+  <text x="40" y="38" font-size="20" font-weight="700" fill="#1E293B">Prototipos Wireframe — Acceso y Flujo Administrador (AsistenciaQR)</text>
+
+  <!-- P-01 LOGIN -->
+  <g transform="translate(40,65)">
+    <rect width="270" height="465" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <rect x="0" y="0" width="270" height="38" rx="20" fill="#1E3A8A" />
+    <rect x="0" y="20" width="270" height="18" fill="#1E3A8A" />
+    <text x="135" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">P-01 · Inicio de Sesión</text>
+    <rect x="95" y="58" width="80" height="70" rx="14" fill="#EEF2FF" stroke="#1E3A8A" stroke-width="2" />
+    <text x="135" y="100" text-anchor="middle" font-size="18" font-weight="700" fill="#1E3A8A">QR</text>
+    <text x="135" y="152" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">AsistenciaQR</text>
+    <text x="24" y="188" font-size="10.5" font-weight="600" fill="#334155">Correo electrónico</text>
+    <rect x="24" y="194" width="222" height="34" rx="8" fill="#F8FAFC" stroke="#94A3B8" />
+    <text x="24" y="250" font-size="10.5" font-weight="600" fill="#334155">Contraseña</text>
+    <rect x="24" y="256" width="222" height="34" rx="8" fill="#F8FAFC" stroke="#94A3B8" />
+    <rect x="24" y="312" width="222" height="38" rx="10" fill="#1E3A8A" />
+    <text x="135" y="336" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Ingresar</text>
+    <text x="135" y="374" text-anchor="middle" font-size="10.5" fill="#1D4ED8">¿Olvidaste tu contraseña? (P-02)</text>
+    <rect x="24" y="396" width="222" height="36" rx="8" fill="#EEF2FF" />
+    <text x="135" y="418" text-anchor="middle" font-size="9.5" fill="#1E3A8A">RoleGuard: Admin / Instructor / Aprendiz</text>
+  </g>
+
+  <!-- P-03 PANEL ADMIN -->
+  <g transform="translate(345,65)">
+    <rect width="270" height="465" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <rect x="0" y="0" width="270" height="52" rx="20" fill="#1E3A8A" />
+    <rect x="0" y="28" width="270" height="24" fill="#1E3A8A" />
+    <text x="16" y="23" font-size="11.5" font-weight="700" fill="#FFFFFF">P-03 · Panel Administrador</text>
+    <text x="16" y="41" font-size="10" fill="#DBEAFE">Supervisión y Estadísticas</text>
+
+    <rect x="16" y="68" width="114" height="66" rx="10" fill="#EEF2FF" />
+    <text x="26" y="92" font-size="18" font-weight="700" fill="#1E3A8A">142</text>
+    <text x="26" y="114" font-size="9.5" fill="#334155">Usuarios activos</text>
+
+    <rect x="140" y="68" width="114" height="66" rx="10" fill="#EEF8EC" />
+    <text x="150" y="92" font-size="18" font-weight="700" fill="#258d19">88.4%</text>
+    <text x="150" y="114" font-size="9.5" fill="#334155">Asistencia global</text>
+
+    <rect x="16" y="148" width="238" height="46" rx="10" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="28" y="176" font-size="11" font-weight="600" fill="#0F172A">Usuarios, Roles e Instructores →</text>
+    <rect x="16" y="206" width="238" height="46" rx="10" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="28" y="234" font-size="11" font-weight="600" fill="#0F172A">Aprendices y Matrículas →</text>
+    <rect x="16" y="264" width="238" height="46" rx="10" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="28" y="292" font-size="11" font-weight="600" fill="#0F172A">Grupos de Formación →</text>
+    <rect x="16" y="322" width="238" height="46" rx="10" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="28" y="350" font-size="11" font-weight="600" fill="#0F172A">Registros Generales y Auditoría →</text>
+  </g>
+
+  <!-- P-04 USUARIOS -->
+  <g transform="translate(650,65)">
+    <rect width="270" height="465" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <rect x="0" y="0" width="270" height="52" rx="20" fill="#1E3A8A" />
+    <rect x="0" y="28" width="270" height="24" fill="#1E3A8A" />
+    <text x="16" y="23" font-size="11.5" font-weight="700" fill="#FFFFFF">P-04 · Usuarios y Roles</text>
+    <text x="16" y="41" font-size="10" fill="#DBEAFE">Admin · Instructores · Aprendices</text>
+
+    <rect x="16" y="66" width="238" height="32" rx="8" fill="#F1F5F9" stroke="#CBD5E1" />
+    <text x="28" y="86" font-size="10" fill="#64748B">Buscar nombre o documento...</text>
+
+    <rect x="16" y="110" width="74" height="24" rx="12" fill="#1E3A8A" />
+    <text x="53" y="126" text-anchor="middle" font-size="9.5" font-weight="600" fill="#FFFFFF">Todos</text>
+    <rect x="98" y="110" width="74" height="24" rx="12" fill="#E2E8F0" />
+    <text x="135" y="126" text-anchor="middle" font-size="9.5" fill="#334155">Instruct.</text>
+    <rect x="180" y="110" width="74" height="24" rx="12" fill="#E2E8F0" />
+    <text x="217" y="126" text-anchor="middle" font-size="9.5" fill="#334155">Aprendiz</text>
+
+    <rect x="16" y="148" width="238" height="64" rx="10" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="28" y="170" font-size="11" font-weight="700" fill="#0F172A">Ing. Carlos Méndez</text>
+    <text x="28" y="188" font-size="9.5" fill="#64748B">CC 79412890 · INSTRUCTOR · Activo</text>
+
+    <rect x="16" y="224" width="238" height="64" rx="10" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="28" y="246" font-size="11" font-weight="700" fill="#0F172A">Laura Gómez Pérez</text>
+    <text x="28" y="264" font-size="9.5" fill="#64748B">CC 1004521890 · APRENDIZ · Activo</text>
+
+    <circle cx="228" cy="420" r="24" fill="#1E3A8A" />
+    <text x="228" y="427" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">+</text>
+  </g>
+
+  <!-- P-05 GRUPOS Y P-06 AUDITORIA -->
+  <g transform="translate(955,65)">
+    <rect width="270" height="465" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <rect x="0" y="0" width="270" height="52" rx="20" fill="#1E3A8A" />
+    <rect x="0" y="28" width="270" height="24" fill="#1E3A8A" />
+    <text x="16" y="23" font-size="11.5" font-weight="700" fill="#FFFFFF">P-05/06 · Grupos y Auditoría</text>
+    <text x="16" y="41" font-size="10" fill="#DBEAFE">Asignación + Control Global</text>
+
+    <rect x="16" y="68" width="238" height="118" rx="12" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="28" y="88" font-size="12" font-weight="700" fill="#0F172A">ADSO-3407799 (ACTIVO)</text>
+    <text x="28" y="106" font-size="10" fill="#475569">2 Instructores · 30 Aprendices</text>
+    <rect x="28" y="122" width="102" height="26" rx="6" fill="#DBEAFE" />
+    <text x="79" y="139" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E3A8A">Instructores</text>
+    <rect x="138" y="122" width="102" height="26" rx="6" fill="#EEF8EC" />
+    <text x="189" y="139" text-anchor="middle" font-size="9.5" font-weight="600" fill="#258d19">Aprendices</text>
+    <text x="28" y="170" font-size="9.5" fill="#64748B">Cambiar estado: ACTIVO / INACTIVO</text>
+
+    <text x="16" y="216" font-size="11" font-weight="700" fill="#1E293B">Auditoría reciente (audit_logs)</text>
+    <rect x="16" y="228" width="238" height="58" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="26" y="248" font-size="9.5" font-weight="700" fill="#334155">ROLE_CHANGED · Hoy 09:14</text>
+    <text x="26" y="266" font-size="9" fill="#64748B">Admin asignó rol INSTRUCTOR</text>
+    <rect x="16" y="296" width="238" height="58" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="26" y="316" font-size="9.5" font-weight="700" fill="#334155">SESSION_CLOSED · Ayer 17:02</text>
+    <text x="26" y="334" font-size="9" fill="#64748B">Sesión #4 cerrada manualmente</text>
+  </g>
+</svg>
