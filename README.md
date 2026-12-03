@@ -1,122 +1,104 @@
 # AsistenciaQR
 
-Aplicación móvil **Android nativa en Kotlin** para el **control de asistencia educativa mediante códigos QR**, respaldada por **Firebase** (Authentication y Cloud Firestore).
+Aplicación móvil **Android nativa en Kotlin** con **Jetpack Compose** y **Firebase** para el control integral de asistencia educativa mediante **códigos QR temporales**.
 
-> Proyecto MVP desarrollado bajo un cronograma estructurado de 4 semanas con control de calidad por ramas (`dev`, `QA`, `main`).
-
----
-
-## Objetivos
-
-- **Objetivo general:** Agilizar y asegurar el registro de asistencia de aprendices en sesiones de clase mediante códigos QR temporales validados en tiempo real.
-- **Objetivos específicos:**
-  1. Diferenciar de forma segura los perfiles de **Docente/Administrador** y **Aprendiz**.
-  2. Permitir la gestión CRUD de **grupos**, **aprendices** y **sesiones de clase**.
-  3. Generar códigos QR únicos por sesión con ventana de vigencia controlada.
-  4. Validar automáticamente registros duplicados, códigos expirados, sesiones inactivas y permisos de usuario.
-  5. Proveer consulta de historial de asistencia para docentes y aprendices.
+> **Estado actual:** `v0.1.0` — **Semana 1: Análisis, Requisitos y Diseño del Proyecto** (reconstrucción integral desde cero siguiendo buenas prácticas de ingeniería de software, arquitectura limpia en capas y trazabilidad completa).
 
 ---
 
-## Funcionalidades del MVP
+## 1. Objetivo General
 
-### Perfil Docente / Administrador
-- Inicio de sesión autenticado y verificación de rol.
-- Gestión CRUD de **grupos** (fichas/cursos) y asignación de **aprendices**.
-- Creación, activación y cierre de **sesiones de clase**.
-- Generación y visualización en pantalla de **código QR por sesión** con contador de expiración y conteo de asistentes en vivo.
-- Consulta de **historial de asistencia** por grupo, sesión o aprendiz.
-
-### Perfil Aprendiz
-- Inicio de sesión autenticado.
-- Escaneo del código QR de la sesión desde la cámara del dispositivo.
-- Validación en tiempo real (vigencia del código, pertenencia al grupo, unicidad de registro).
-- Confirmación visual inmediata y consulta de su **historial personal de asistencias**.
+Construir desde cero una solución móvil nativa en Android que permita administrar usuarios, roles, instructores, aprendices, grupos de formación y sesiones, agilizando el registro de asistencia en aula mediante códigos QR con control de vigencia, validación en servidor y consulta de historiales, estadísticas y reportes.
 
 ---
 
-## Stack Tecnológico
+## 2. Perfiles del Sistema
 
-| Capa | Tecnología | Propósito |
+- **Administrador (`ADMINISTRADOR`):** Gestiona usuarios y roles, registra instructores y aprendices, administra grupos de formación, consulta estadísticas globales, reportes generales y supervisa el sistema.
+- **Instructor (`INSTRUCTOR`):** Consulta sus grupos asignados, crea/administra sesiones de formación, genera y renueva códigos QR temporales, supervisa asistencia en vivo y consulta reportes e inasistencias de sus grupos.
+- **Aprendiz (`APRENDIZ`):** Consulta sus grupos inscritos y sesiones programadas, escanea códigos QR con la cámara del dispositivo, recibe confirmación o rechazo detallado y consulta su historial y porcentaje personal de asistencia.
+
+---
+
+## 3. Stack Tecnológico Planificado
+
+| Capa / Área | Tecnología | Propósito |
 | :--- | :--- | :--- |
-| Lenguaje | **Kotlin** | Desarrollo Android nativo moderno y tipado seguro |
-| UI | **Jetpack Compose + Material 3** | Interfaces declarativas, limpias y responsivas |
-| Arquitectura | **MVVM + Repository Pattern** | Separación de responsabilidades y testabilidad |
-| Lectura QR | **CameraX + Google ML Kit Barcode Scanning** | Escaneo rápido y offline-capable en cámara |
-| Generación QR | **ZXing Core (`com.google.zxing:core`)** | Generación determinista de bitmaps QR |
-| Backend / BaaS | **Firebase Authentication** | Autenticación de usuarios y gestión de sesiones |
-| Base de datos | **Cloud Firestore** | Almacenamiento NoSQL en tiempo real y reglas de seguridad |
-| Pruebas | **JUnit 4, Kotlin Coroutines Test, Firebase Emulator / Espresso** | Pruebas unitarias, de integración y funcionales |
+| **Lenguaje** | Kotlin | Desarrollo nativo Android tipado seguro y corrutinas |
+| **UI / UX** | Jetpack Compose + Material Design 3 | Interfaces declarativas, accesibles y reactivas |
+| **Arquitectura** | MVVM + Clean Architecture (`Presentation` / `Domain` / `Data`) | Separación estricta de responsabilidades, SOLID y testabilidad |
+| **Navegación** | Navigation Compose | Enrutamiento tipado con guardias de rol |
+| **Inyección de Dependencias** | Hilt (evaluado en `ADR-005`) | Desacoplamiento entre ViewModels, casos de uso y repositorios |
+| **Escaneo QR** | CameraX + Google ML Kit Barcode Scanning (`FORMAT_QR_CODE`) | Lectura rápida y eficiente vinculada al ciclo de vida |
+| **Generación QR** | ZXing Core (`QRCodeWriter`) | Generación determinista de bitmaps QR de alto contraste |
+| **Backend / BaaS** | Firebase Authentication + Cloud Firestore + Security Rules | Autenticación, persistencia en tiempo real y autorización en servidor |
+| **Lógica confiable / Protección** | Cloud Functions + Firebase App Check (evaluados en `ADR-002`) | Operaciones privilegiadas (gestión de usuarios/roles) y mitigación de abuso |
 
 ---
 
-## Estructura del Repositorio
+## 4. Estructura Documental y del Repositorio
 
 ```text
 AsistenciaQR/
 ├── config/
-│   └── google-services.example.json       # Plantilla sin credenciales para Firebase
+│   └── google-services.example.json       # Plantilla de configuración sin credenciales reales
 ├── docs/
-│   └── semana-1/                          # Fuente técnica: SRS, análisis, HU, CU, MER, arquitectura y prototipos
-│       ├── 00-SRS-AsistenciaQR.md         # Especificación formal de requisitos
-│       ├── diagramas/
-│       │   ├── modelo-er.drawio           # Modelo Entidad-Relación editable
-│       │   └── casos-de-uso/              # Diagramas UML modulares (CU_00 a CU_05 .drawio)
-│       └── mockups/                       # Prototipos visuales de interfaz (SVG)
-├── documentacion/                         # Documentación organizada por formato para lectura
-│   ├── md/                                # Archivos Markdown
-│   ├── pdf/                               # Documentos exportados en PDF
-│   └── word/                              # Documentos editables en Word (.docx)
+│   ├── 01-analisis/                       # Visión, alcance, actores, SRS, HU y reglas de negocio
+│   │   ├── requisitos/SRS.md
+│   │   ├── vision-alcance.md
+│   │   ├── identificacion-actores.md
+│   │   ├── historias-usuario.md
+│   │   └── reglas-negocio.md
+│   ├── 02-modelado/                       # Casos de uso, diagramas UML, modelo/diccionario de datos
+│   │   ├── casos-uso/
+│   │   ├── diagramas-uml/
+│   │   ├── modelo-datos/
+│   │   ├── diccionario-datos.md
+│   │   └── trazabilidad.md
+│   ├── 03-arquitectura/                   # Arquitectura de software, diagramas y ADRs
+│   │   ├── arquitectura-software.md
+│   │   ├── diagramas/
+│   │   └── ADR/
+│   ├── 04-diseno/                         # Prototipos SVG, interfaz de usuario y guía visual
+│   │   ├── prototipos/
+│   │   ├── interfaz-usuario.md
+│   │   └── guia-visual.md
+│   ├── 05-pruebas/                        # Plan de pruebas, casos críticos, matriz y resultados
+│   ├── 06-gestion/                        # Cronograma, matriz de riesgos, control de cambios y versiones
+│   └── 07-manuales/                       # Preparado para manuales de Semana 4
 ├── .gitignore
+├── CHANGELOG.md
 ├── LICENSE
 └── README.md
 ```
 
-*(Los módulos de backend Firebase en `firebase/` y código Android en `app/` se incorporarán progresivamente en las semanas 2 y 3).*
+---
+
+## 5. Flujo de Ramas y Versionamiento
+
+Se mantienen obligatoriamente tres ramas principales sincronizadas bajo el flujo **`desarrollo → dev → QA → main`**:
+
+- **`main`:** Versiones estables y verificadas (`v0.1.0`, etc.).
+- **`QA`:** Rama de validación y control de calidad previa a `main`.
+- **`dev`:** Rama principal de desarrollo e integración continua.
+
+Convenciones adoptadas:
+- **Commits:** Conventional Commits (`docs:`, `feat:`, `fix:`, `test:`, `refactor:`, `chore:`).
+- **Versionamiento:** Semantic Versioning (`MAJOR.MINOR.PATCH`), detallado en [docs/06-gestion/control-versiones.md](docs/06-gestion/control-versiones.md) y registrado en [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
-## Flujo de Ramas y Control de Calidad
+## 6. Cronograma de 4 Semanas
 
-Este repositorio mantiene **tres ramas principales** sincronizadas:
-
-- **`main`**: Versiones estables y verificadas del proyecto. Solo recibe integraciones aprobadas desde `QA`.
-- **`QA`**: Rama de pruebas, revisión de coherencia y control de calidad antes de promover cambios a `main`.
-- **`dev`**: Rama principal de desarrollo e integración continua de nuevas funcionalidades y entregables.
-
----
-
-## Requisitos e Instalación (Entorno de Desarrollo)
-
-1. **Android Studio** (Koala / Ladybug o superior) con **Android SDK 34+**.
-2. **JDK 17** (incluido habitualmente en Android Studio JBR).
-3. Dispositivo físico Android (API 24+) o emulador con cámara habilitada para pruebas de escaneo QR.
-4. Cuenta y proyecto en **Firebase Console** (Authentication + Cloud Firestore habilitados).
-
-### Configuración inicial
-
-```bash
-# 1. Clonar el repositorio
-git clone https://github.com/Fernando1658/AsistenciaQR.git
-cd AsistenciaQR
-
-# 2. Cambiar a la rama de desarrollo si se va a trabajar en nuevas funcionalidades
-git checkout dev
-```
-
-5. Descarga tu archivo `google-services.json` desde Firebase Console y colócalo en `app/google-services.json` (usa `config/google-services.example.json` como referencia de estructura; nunca subas credenciales reales al repositorio).
+| Semana | Etapa | Estado | Versión Hito |
+| :---: | :--- | :---: | :---: |
+| **1** | Análisis, Requisitos y Diseño del Proyecto | Completada (`docs/`) | `0.1.0` |
+| **2** | Configuración e Implementación del Backend (Firebase) | Pendiente de autorización | `0.2.0` |
+| **3** | Desarrollo de la Aplicación Android (Kotlin + Compose) | Pendiente de autorización | `0.3.0` |
+| **4** | Pruebas, Validación y Entrega Estable | Pendiente de autorización | `1.0.0` |
 
 ---
 
-## Estado del Cronograma (4 Semanas)
+## 7. Licencia
 
-- **Semana 1 — Análisis y diseño:** Completada ([`docs/semana-1/`](docs/semana-1/README.md))
-- **Semana 2 — Backend (Firebase):** Pendiente de autorización
-- **Semana 3 — Frontend (Android Kotlin):** Pendiente de autorización
-- **Semana 4 — Pruebas y despliegue MVP:** Pendiente de autorización
-
----
-
-## Licencia
-
-Distribuido bajo la licencia **MIT**. Consulta el archivo [LICENSE](LICENSE) para más información.
+Distribuido bajo licencia **MIT**. Consulta el archivo [LICENSE](LICENSE).

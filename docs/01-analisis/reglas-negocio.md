@@ -1,0 +1,26 @@
+# Reglas de Negocio — AsistenciaQR
+
+> **Archivo:** `docs/01-analisis/reglas-negocio.md`  
+> **Versión:** `0.1.0` (Semana 1 — Análisis, Requisitos y Diseño)
+
+---
+
+## Catálogo de Reglas de Negocio (`RN-01` a `RN-15`)
+
+| ID | Regla de Negocio | Descripción y alcance | Mecanismo de aplicación |
+| :--- | :--- | :--- | :--- |
+| **RN-01** | **Control estricto por rol (RBAC)** | Toda operación sobre usuarios, grupos, sesiones y asistencias está sujeta al rol (`ADMINISTRADOR`, `INSTRUCTOR`, `APRENDIZ`) verificado en servidor. | Firestore Security Rules consultando `users/{request.auth.uid}.rol` (o Custom Claims). Nunca se confía únicamente en ocultamiento de botones en UI. |
+| **RN-02** | **Cuenta activa obligatoria** | Un usuario con `activo == false` no puede iniciar sesión operativa ni registrar o modificar información. | Validación al cargar perfil en Auth/Repository y en todas las reglas de Firestore (`user.activo == true`). |
+| **RN-03** | **Unicidad de correo y documento** | No pueden existir dos usuarios activos con el mismo correo electrónico ni el mismo número de documento de identidad. | Firebase Auth garantiza unicidad de `email`; índices/validaciones en repositorio y colección auxiliar o consulta controlada garantizan unicidad de `documento`. |
+| **RN-04** | **Instructor responsable asignado** | Solo un `INSTRUCTOR` asignado al grupo (o un `ADMINISTRADOR`) puede crear, activar, regenerar QR o cerrar sesiones de ese grupo. | Verificación de `request.auth.uid in group.instructorUids` (o documento `group_instructors`) en Firestore Rules. |
+| **RN-05** | **Pertenencia obligatoria del aprendiz al grupo** | Un aprendiz solo puede registrar asistencia en sesiones de grupos donde tenga una inscripción en estado `ACTIVA`. | Documento determinista `enrollments/{groupId}_{aprendizUid}` verificado en cliente y en Security Rules (`get(...).data.estado == "ACTIVA"`). |
+| **RN-06** | **Integridad referencial de grupos** | Un grupo con sesiones o asistencias registradas no se elimina físicamente; se cambia a estado `INACTIVO` impidiendo nuevas sesiones sin perder su historial. | Lógica en capa `Domain`/`Data` y restricción `allow delete` en Firestore Rules para grupos con historial. |
+| **RN-07** | **Ciclo de vida válido de sesiones** | Una sesión solo admite transiciones válidas: `PROGRAMADA → ACTIVA → CERRADA`, `PROGRAMADA → CANCELADA` o `ACTIVA → CANCELADA`. Una sesión `CERRADA` o `CANCELADA` no puede reabrirse ni recibir asistencias. | Máquinas de estado en `Domain` y validación de transiciones en Firestore Rules. |
+| **RN-08** | **Periodo de validez acotado del QR** | Todo código QR de sesión debe definir una duración finita (`duracionMinutos` entre `1` y `60`, por defecto `5` min). No se permiten códigos QR sin fecha de expiración. | Validación de rango en `SessionValidator` y comparación obligatoria `request.time <= session.qrExpiresAt` en servidor. |
+| **RN-09** | **Rotación e invalidación inmediata de token QR** | Al regenerar el QR de una sesión `ACTIVA`, se reemplaza `qrToken` y `qrExpiresAt`; cualquier código anterior queda inmediatamente rechazado. | Comparación exacta `incoming.qrTokenUsado == session.qrToken` en Firestore Rules. |
+| **RN-10** | **Prevención de registros duplicados** | Un aprendiz solo puede registrar **una** asistencia por cada sesión de formación. | Clave compuesta determinista `attendances/{sessionId}_{aprendizUid}` + regla `!exists(...)` en Firestore Rules. |
+| **RN-11** | **Cálculo de ausencias y porcentaje de asistencia** | En una sesión `CERRADA` (o evaluada), los ausentes corresponden a los aprendices con inscripción `ACTIVA` en el grupo que no registraron asistencia en esa sesión. Porcentaje = `(asistencias válidas / sesiones evaluadas o inscritos) * 100`. | Lógica pura en `Domain` (`CalculateAttendanceStatsUseCase`) cubierta con pruebas unitarias. |
+| **RN-12** | **Inmutabilidad de registros de asistencia** | Los aprendices no pueden modificar ni eliminar un registro de asistencia una vez creado (`allow update, delete: if false` para `APRENDIZ`). | Reglas de seguridad en Cloud Firestore y registro de auditoría cuando un administrador realice ajustes excepcionales (si aplica). |
+| **RN-13** | **Mitigación realista ante suplantación por QR** | El sistema reconoce que un QR por sí solo no prueba presencia física (puede reenviarse por mensajería). Se mitiga combinando TTL corto, rotación de token, vinculación estricta `request.auth.uid`, registro único, monitoreo en vivo por el instructor y evaluación de App Check. | Controles técnicos en backend + visibilidad en tiempo real para el instructor en aula. |
+| **RN-14** | **Validación previa y resiliencia de red** | Todo formulario valida tipos, longitudes y formatos antes de invocar Firebase. Ante pérdida de red o error de servidor, la app informa el estado sin corromper datos ni duplicar envíos. | Validadores en `Domain`, estados `Loading/Error` con bloqueo de doble clic y manejo centralizado de excepciones en `Data`. |
+| **RN-15** | **Seguridad de credenciales y repositorio** | Ninguna contraseña, token privado, `google-services.json` real ni clave de firma se incluye en el repositorio ni en logs. | Exclusión mediante `.gitignore`, uso de `config/google-services.example.json` y verificación previa a cada commit. |
