@@ -1,7 +1,7 @@
 # Control de Cambios — AsistenciaQR
 
 > **Archivo:** `docs/06-gestion/control-cambios.md`  
-> **Versión:** `0.1.0`
+> **Versión:** `0.1.2`
 
 ---
 
@@ -16,3 +16,4 @@
 | ID | Fecha | Tipo | Descripción | Impacto / Documentos actualizados | Estado |
 | :---: | :---: | :--- | :--- | :--- | :---: |
 | **CC-001** | `2026-12-03` | Reconstrucción base | Reconstrucción integral desde cero del proyecto en `AsistenciaQR` sobre rama `dev` adoptando 3 roles (`ADMINISTRADOR`, `INSTRUCTOR`, `APRENDIZ`), estructura de 7 carpetas en `docs/` y Clean MVVM. | Toda la documentación de Semana 1 (`docs/01` a `docs/07`), `README.md`, `CHANGELOG.md`. | Aprobado y aplicado (`v0.1.0`) |
+| **CC-002** | `2026-12-07` | Auditoría y reconstrucción Semana 1 | Auditoría integral de Semana 1: corrección de paleta Admin en SRS (`#1E3A8A`), adición de `P-14 · Mi Perfil`, nuevo wireframe SVG de pantallas complementarias y estados UI, reconstrucción de `catalogo-casos-uso.md`, `diccionario-datos.md`, `modelo-datos.md`, `trazabilidad.md`, `ADR-001`–`ADR-005`, `plan-pruebas.md`, `casos-prueba-criticos.md`, `matriz-pruebas.md` y `matriz-riesgos.md`; alineación de `RN-16`–`RN-18`, `RNF-21`–`RNF-24` y `modelo-er.drawio`/`clases-dominio.drawio`. | `docs/01`–`docs/06`, `documentacion/`, `README.md`, `CHANGELOG.md`. | Aprobado y aplicado (`v0.1.2`) |

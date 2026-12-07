@@ -1,14 +1,14 @@
 # Política de Control de Versiones y Ramas — AsistenciaQR
 
 > **Archivo:** `docs/06-gestion/control-versiones.md`  
-> **Versión:** `0.1.0`
+> **Versión:** `0.1.2`
 
 ---
 
-## 1. Estrategia de Ramas (`dev` → `QA` → `main`)
-- **`main`:** Contiene exclusivamente versiones estables, revisadas y verificadas. No recibe desarrollo directo ni experimental.
+## 1. Estrategia de Ramas (`desarrollo → dev → QA → main`)
+- **`main`:** Contiene exclusivamente versiones estables, revisadas y verificadas. No recibe desarrollo ni cambios sin validación previa en `QA`.
 - **`QA`:** Rama de integración para validación, pruebas de calidad y revisión documental/técnica previa a `main`.
-- **`dev`:** Rama principal de desarrollo donde convergen los avances validados localmente de cada actividad o rama auxiliar (`feat/*`, `docs/*`, `fix/*`).
+- **`dev`:** Rama principal de desarrollo donde convergen los avances validados localmente de ramas de trabajo (`docs/*`, `feat/*`, `fix/*`).
 
 ---
 
@@ -16,16 +16,24 @@
 Formato: `<tipo>(<alcance opcional>): <descripción imperativa en español>`
 - `docs:` Documentación, SRS, diagramas, manuales.
 - `feat:` Nuevas funcionalidades de backend o Android.
-- `fix:` Corrección de errores o fallos de validación.
+- `fix:` Corrección de errores, inconsistencias o fallos de validación.
 - `test:` Pruebas unitarias, de integración o reglas.
 - `refactor:` Mejora estructural sin cambiar comportamiento externo.
-- `chore:` Configuración de repositorio, Gradle o dependencias.
+- `chore:` Configuración de repositorio, Gradle, exportaciones o dependencias.
+- `release(<version>):` Consolidación en `main` con su etiqueta Git correspondiente.
 
 ---
 
-## 3. Versionamiento Semántico (`MAJOR.MINOR.PATCH`)
-- **`0.1.0`** *(Semana 1)*: Línea base documental completa (Análisis, SRS, Modelado, Arquitectura, Diseño UI/UX, Plan de Pruebas y Gestión).
-- **`0.2.0`** *(Semana 2)*: Implementación y validación del Backend Firebase + Security Rules.
-- **`0.3.0`** *(Semana 3)*: Implementación de la aplicación Android nativa integrada con Firebase y lector/generador QR.
-- **`0.3.x`** *(Semana 4)*: Parches y correcciones durante ciclo de pruebas y regresión.
-- **`1.0.0`** *(Cierre Semana 4)*: Versión estable MVP validada, documentada y empaquetada para entrega.
+## 3. Versionamiento Semántico (`MAJOR.MINOR.PATCH`) y Versiones Documentales
+
+### 3.1. Versiones del Producto / Hito (Etiquetas Git en `main`)
+- **`v0.1.0`** *(Semana 1 inicial)*: Línea base documental completa.
+- **`v0.1.1`** *(Histórico `7bb7fe3`)*: Exportación de documentación a `documentacion/` (`md`, `word`, `pdf`).
+- **`v0.1.2`** *(Cierre Semana 1 Auditada)*: Auditoría, reconstrucción documental, alineación UML/datos/arquitectura/UI/QA y sincronización de `CHANGELOG.md` y etiquetas.
+- **`v0.2.0`** *(Semana 2)*: Implementación y validación del Backend Firebase + Security Rules.
+- **`v0.3.0`** *(Semana 3)*: Implementación de la aplicación Android nativa integrada con Firebase y lector/generador QR.
+- **`v0.3.x`** *(Semana 4)*: Parches y correcciones durante ciclo de pruebas y regresión.
+- **`v1.0.0`** *(Cierre Semana 4)*: Versión estable MVP validada, documentada y empaquetada para entrega.
+
+### 3.2. Versiones Internas de Documentos
+Los documentos clave (como `SRS.md`, versión `1.1`) mantienen su propia versión documental interna cuando sufren revisiones mayores de especificación, manteniendo referencia explícita al hito del repositorio (`0.1.2`) en su encabezado y sección de control de cambios.
