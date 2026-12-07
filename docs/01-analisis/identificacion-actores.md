@@ -1,7 +1,7 @@
 # Identificación de Actores y Matriz de Permisos — AsistenciaQR
 
 > **Archivo:** `docs/01-analisis/identificacion-actores.md`  
-> **Versión:** `0.1.0` (Semana 1 — Análisis, Requisitos y Diseño)
+> **Versión:** `0.1.2` (Semana 1 — Análisis, Requisitos y Diseño Auditado)
 
 ---
 
@@ -82,11 +82,11 @@
 | Registrar y actualizar instructores | No | No | Solo consulta propia | Sí |
 | Registrar y actualizar aprendices | No | Solo consulta propia | Consulta sus grupos | Sí |
 | Crear, editar y cambiar estado de grupos | No | No | No (solo lectura asignados) | Sí |
-| Asociar instructores y aprendices a grupos | No | No | No (o matrícula bajo permiso definido) | Sí |
+| Asociar instructores y aprendices a grupos | No | No | No (solo lectura de integrantes en sus grupos) | Sí |
 | Consultar grupos e integrantes | No | Solo grupos inscritos | Solo grupos asignados | Todos |
 | Crear, editar, iniciar, cerrar y cancelar sesiones de formación | No | No | Sí (en grupos asignados) | Sí (supervisión global) |
 | Consultar sesiones anteriores, activas y futuras | No | Solo de sus grupos | Solo de sus grupos | Todas |
 | Generar y regenerar códigos QR de sesión | No | No | Sí (en sus sesiones activas) | Sí |
 | Escanear QR y registrar asistencia personal | No | Sí | No | No |
 | Consultar historial, ausencias y porcentajes | No | Solo registros propios | Grupos y sesiones asignados | Global (todos los grupos) |
-| Supervisión del sistema y estadísticas generales | No | No | No | Sí |
+| Consultar auditoría de eventos críticos (`audit_logs`) y estadísticas generales | No | No | No | Sí |

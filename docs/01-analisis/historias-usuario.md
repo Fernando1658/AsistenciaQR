@@ -1,8 +1,8 @@
 # Historias de Usuario — AsistenciaQR
 
 > **Archivo:** `docs/01-analisis/historias-usuario.md`  
-> **Versión:** `0.1.0` (Semana 1 — Análisis, Requisitos y Diseño)  
-> **Total:** 28 Historias de Usuario (`HU-01` a `HU-28`) trazadas 1:1 con [`requisitos/SRS.md`](requisitos/SRS.md) (`RF-01`–`RF-28`).
+> **Versión:** `0.1.2` (Semana 1 — Análisis, Requisitos y Diseño Auditado)  
+> **Total:** 28 Historias de Usuario (`HU-01` a `HU-28`) trazadas 1:1 con [`requisitos/SRS.md`](requisitos/SRS.md) (`RF-01`–`RF-28`) y pantallas `P-01`–`P-14`.
 
 ---
 
@@ -27,19 +27,19 @@
 - **Criterios de aceptación:**
   1. **Dado** que confirmo "Cerrar sesión", **cuando** se cierra la sesión, **entonces** se cancelan listeners activos, se limpia la pila de navegación y el botón Atrás no regresa al panel.
 
-### HU-04: Detección de rol, bloqueo de cuenta inactiva y edición de perfil propio (`RF-04` / `CU-04`)
-- **Como** usuario autenticado, **quiero** que el sistema valide mi rol y estado activo y me permita actualizar mi nombre en perfil, **para** operar solo dentro de mis permisos.
+### HU-04: Detección de rol, bloqueo de cuenta inactiva y edición de perfil propio (`RF-04` / `CU-04` / `P-14`)
+- **Como** usuario autenticado, **quiero** que el sistema valide mi rol y estado activo y me permita actualizar mi nombre en perfil (`P-14`), **para** operar solo dentro de mis permisos.
 - **Prioridad:** Must
 - **Criterios de aceptación:**
   1. **Dado** un usuario con `activo = false`, **cuando** inicia sesión, **entonces** la app cierra su sesión e informa cuenta deshabilitada.
   2. **Dado** un usuario activo en "Mi Perfil", **cuando** edita su nombre válido, **entonces** se guarda sin poder alterar su `rol` ni su campo `activo`.
 
-### HU-05: Administración de usuarios, roles y permisos (`RF-05` / `CU-05`)
+### HU-05: Administración de usuarios, roles y permisos (`RF-05` / `CU-05` / `P-04`)
 - **Como** `ADMINISTRADOR`, **quiero** registrar usuarios, asignarles rol (`ADMINISTRADOR`, `INSTRUCTOR`, `APRENDIZ`) y activar o desactivar cuentas, **para** controlar el acceso global a la plataforma.
 - **Prioridad:** Must
 - **Criterios de aceptación:**
   1. **Dado** que selecciono un usuario distinto a mi propia cuenta, **cuando** cambio su rol o lo desactivo, **entonces** el cambio persiste en `users/{uid}` y se registra auditoría (`RF-28`).
-  2. **Dado** que intento desactivar mi propia cuenta de Administrador, **cuando** confirmo, **entonces** el sistema lo impide para evitar bloqueo administrativo.
+  2. **Dado** que intento desactivar mi propia cuenta de Administrador o degradar mi rol, **cuando** confirmo, **entonces** el sistema lo impide (`RN-16`) para evitar bloqueo administrativo.
 
 ---
 

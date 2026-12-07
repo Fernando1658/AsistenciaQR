@@ -1,7 +1,7 @@
 # Documento de Visión y Alcance — AsistenciaQR
 
 > **Archivo:** `docs/01-analisis/vision-alcance.md`  
-> **Versión:** `0.1.0` (Semana 1 — Análisis, Requisitos y Diseño)  
+> **Versión:** `0.1.2` (Semana 1 — Análisis, Requisitos y Diseño Auditado)  
 > **Proyecto:** AsistenciaQR — Control integral de asistencia educativa mediante códigos QR
 
 ---
@@ -41,7 +41,7 @@ Desarrollar desde cero una aplicación móvil nativa para **Android (Kotlin + Je
 | **4.3** | **Gestión de aprendices** | Registrar aprendices, consultar información, actualizar datos, asociar aprendices a grupos (inscripciones) y consultar historial de asistencia. |
 | **4.4** | **Gestión de grupos** | Crear grupos de formación, modificar datos, vincular aprendices, asignar instructores responsables, consultar integrantes y administrar estado (`ACTIVO`/`INACTIVO`). |
 | **4.5** | **Gestión de sesiones de formación** | Crear sesiones asociadas a grupo e instructor responsable, registrar fecha y horario (`inicioProgramado`, `finProgramado`), consultar sesiones anteriores/activas/futuras y controlar estado (`PROGRAMADA`, `ACTIVA`, `CERRADA`, `CANCELADA`). |
-| **4.6** | **Generación de códigos QR** | Generar QR vinculado a sesión activa con periodo de validez configurable (`1..60` min), renovación manual de token para evitar códigos permanentes y payload versionado. |
+| **4.6** | **Generación de códigos QR** | Generar QR vinculado a sesión activa con periodo de validez configurable (`1..60` min, por defecto `5` min), renovación manual de token para evitar códigos permanentes y payload JSON versionado (`v1`). |
 | **4.7** | **Registro de asistencia** | Escanear QR con cámara (CameraX + ML Kit), validar código, sesión habilitada, vigencia en servidor y pertenencia al grupo; impedir duplicados; informar aceptación/rechazo y manejar errores de red/validación. |
 | **4.8** | **Consulta de asistencia y reportes** | Consultar asistencias por aprendiz, grupo y sesión; consultar registros históricos; identificar ausencias (inscritos sin registro en sesión) y calcular porcentajes de asistencia/reportes resumidos. |
 | **4.9** | **Administración y supervisión** | Administrar usuarios y roles, gestionar grupos/aprendices de forma global, consultar registros generales, supervisar actividad del sistema y consultar estadísticas consolidadas. |

@@ -2,7 +2,7 @@
 
 Aplicación móvil **Android nativa en Kotlin** con **Jetpack Compose** y **Firebase** para el control integral de asistencia educativa mediante **códigos QR temporales**.
 
-> **Estado actual:** `v0.1.0` — **Semana 1: Análisis, Requisitos y Diseño del Proyecto** (reconstrucción integral desde cero siguiendo buenas prácticas de ingeniería de software, arquitectura limpia en capas y trazabilidad completa).
+> **Estado actual:** `v0.1.2` — **Semana 1: Análisis, Requisitos y Diseño del Proyecto** (auditada, validada y reconstruida integralmente con trazabilidad completa).
 
 ---
 
@@ -29,9 +29,9 @@ Construir desde cero una solución móvil nativa en Android que permita administ
 | **Arquitectura** | MVVM + Clean Architecture (`Presentation` / `Domain` / `Data`) | Separación estricta de responsabilidades, SOLID y testabilidad |
 | **Navegación** | Navigation Compose | Enrutamiento tipado con guardias de rol |
 | **Inyección de Dependencias** | Hilt (evaluado en `ADR-005`) | Desacoplamiento entre ViewModels, casos de uso y repositorios |
-| **Escaneo QR** | CameraX + Google ML Kit Barcode Scanning (`FORMAT_QR_CODE`) | Lectura rápida y eficiente vinculada al ciclo de vida |
-| **Generación QR** | ZXing Core (`QRCodeWriter`) | Generación determinista de bitmaps QR de alto contraste |
-| **Backend / BaaS** | Firebase Authentication + Cloud Firestore + Security Rules | Autenticación, persistencia en tiempo real y autorización en servidor |
+| **Escaneo QR** | CameraX (`1.7.0`) + Google ML Kit Barcode Scanning (`17.3.0`) | Lectura rápida y eficiente vinculada al ciclo de vida (`FORMAT_QR_CODE`) |
+| **Generación QR** | ZXing Core (`3.5.3`, `QRCodeWriter`) | Generación determinista de bitmaps QR de alto contraste |
+| **Backend / BaaS** | Firebase BoM `35.2.0` (Auth + Cloud Firestore + Security Rules) | Autenticación, persistencia en tiempo real y autorización en servidor |
 | **Lógica confiable / Protección** | Cloud Functions + Firebase App Check (evaluados en `ADR-002`) | Operaciones privilegiadas (gestión de usuarios/roles) y mitigación de abuso |
 
 ---
@@ -96,7 +96,7 @@ Convenciones adoptadas:
 
 | Semana | Etapa | Estado | Versión Hito |
 | :---: | :--- | :---: | :---: |
-| **1** | Análisis, Requisitos y Diseño del Proyecto | Completada (`docs/`) | `0.1.0` |
+| **1** | Análisis, Requisitos y Diseño del Proyecto | Completada y Auditada (`docs/`) | `0.1.2` |
 | **2** | Configuración e Implementación del Backend (Firebase) | Pendiente de autorización | `0.2.0` |
 | **3** | Desarrollo de la Aplicación Android (Kotlin + Compose) | Pendiente de autorización | `0.3.0` |
 | **4** | Pruebas, Validación y Entrega Estable | Pendiente de autorización | `1.0.0` |
