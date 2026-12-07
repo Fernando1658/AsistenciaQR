@@ -1,10 +1,25 @@
 # ADR-003: Lectura QR con CameraX + ML Kit y Generación con ZXing Core
 
 - **Estado:** Aceptada
-- **Fecha:** 2026-12-03
-- **Contexto:** La aplicación requiere leer códigos QR en aula (perfil Aprendiz) y generarlos en alta resolución (perfil Instructor/Admin) sin introducir librerías pesadas o abandonadas.
-- **Decisión:**
-  - **Lectura:** **AndroidX CameraX (`1.4.1`)** con `LifecycleCameraController` y `MlKitAnalyzer` conectado a **Google ML Kit Barcode Scanning (`17.3.0`)** restringido a `Barcode.FORMAT_QR_CODE`.
-  - **Generación:** **ZXing Core (`3.5.3`)** usando `QRCodeWriter` (`ErrorCorrectionLevel.M`, `CHARACTER_SET = UTF-8`, `MARGIN = 2`) sin `zxing-android-embedded`.
-- **Alternativas descartadas:** `zxing-android-embedded` para escaneo (dependencia heredada basada en Camera1/Activities antiguas); ML Kit unbundled sin garantía en dispositivos sin Play Services actualizado (se evalúa bundled por fiabilidad en aula).
-- **Consecuencias:** Escaneo rápido (< 1.5 s), ciclo de vida automático de cámara y mínimo tamaño de dependencias.
+- **Fecha:** `2026-12-03` *(Actualizado `2026-12-07` con verificación de compatibilidad)*
+- **Alcance:** Subsistema de captura y generación de códigos QR en Android
+
+## 1. Contexto
+El perfil `APRENDIZ` requiere leer códigos QR en el aula de forma rápida (`<= 1.5 s`), con enfoque automático, control de linterna y manejo limpio de ciclo de vida de cámara. El perfil `INSTRUCTOR` / `ADMINISTRADOR` requiere generar códigos QR de alto contraste desde un payload JSON v1 sin dependencias pesadas o abandonadas.
+
+## 2. Opciones Evaluadas
+
+| Opción | Ventajas | Desventajas |
+| :--- | :--- | :--- |
+| **A) CameraX (`1.7.0`) + ML Kit Barcode Scanning (`17.3.0`) para lectura; ZXing Core (`3.5.3`) para generación** | CameraX gestiona automáticamente `Lifecycle` y linterna; ML Kit restringido a `FORMAT_QR_CODE` ofrece decodificación rápida y estable; ZXing Core es puro Java liviano para generar `Bitmap`. | `CameraX 1.7.0` requiere `jvmTarget = 11` y `ML Kit 17.3.0` requiere `minSdk >= 23` (cumplido con `minSdk = 24`). |
+| **B) `zxing-android-embedded` para lectura y generación** | Implementación rápida todo-en-uno. | Librería heredada acoplada a `Activity`/Camera1 antigua, menos flexible dentro de Jetpack Compose y con menor rendimiento en condiciones de baja luz. |
+| **C) ML Kit modelo *unbundled* (descarga dinámica vía Play Services)** | APK ligeramente más pequeño. | Puede fallar en primer uso en aulas sin conexión estable o en dispositivos sin Play Services actualizado. |
+
+## 3. Decisión
+1. **Lectura (Aprendiz):** Utilizar **AndroidX CameraX (`1.7.0`)** (`camera-core`, `camera-camera2`, `camera-lifecycle`, `camera-view`, `camera-mlkit-vision`) junto con **Google ML Kit Barcode Scanning (`17.3.0`)** *bundled* restringido exclusivamente a `Barcode.FORMAT_QR_CODE`.
+2. **Generación (Instructor/Admin):** Utilizar **ZXing Core (`3.5.3`)** mediante `QRCodeWriter` (`ErrorCorrectionLevel.M`, `CHARACTER_SET = UTF-8`, `MARGIN = 2`) dibujando módulos `#000000` sobre `#FFFFFF`.
+3. **Resiliencia:** Cerrar siempre `ImageProxy` tras procesar (`imageProxy.use { ... }`) y pausar el analizador mientras `RegisterAttendanceUseCase` procesa una lectura para evitar disparos duplicados.
+
+## 4. Consecuencias e Impacto
+- **Positivas:** Lectura confiable en Compose sin Activities externas, funcionamiento inmediato del modelo de visión sin descargas tardías y compatibilidad verificada con `minSdk = 24` y `jvmTarget = 11`.
+- **Riesgos residuales:** Requiere pruebas en dispositivo físico real (`CP-SCAN-01`) ya que los emuladores tienen cámaras virtuales limitadas.

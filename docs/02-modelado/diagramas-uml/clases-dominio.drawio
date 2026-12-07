@@ -1,49 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<mxfile host="app.diagrams.net" modified="2026-12-03T18:32:00.000Z" agent="AsistenciaQR-Architect" version="24.7.17" type="device">
+<mxfile host="app.diagrams.net" modified="2026-12-07T12:55:00.000Z" agent="AsistenciaQR-Architect" version="24.7.17" type="device">
   <diagram id="cls_dom" name="Clases de Dominio">
-    <mxGraphModel dx="1420" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="820" math="0" shadow="0">
+    <mxGraphModel dx="1460" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="860" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <!-- Usuario -->
-        <mxCell id="c_u" value="Usuario" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;fillColor=#EFF6FF;strokeColor=#1E3A8A;" vertex="1" parent="1"><mxGeometry x="40" y="50" width="230" height="172" as="geometry" /></mxCell>
-        <mxCell id="cu1" value="+ uid: String&#xa;+ nombreCompleto: String&#xa;+ email: String&#xa;+ documento: String&#xa;+ rol: RolUsuario&#xa;+ especialidad: String?&#xa;+ activo: Boolean" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="c_u"><mxGeometry y="28" width="230" height="120" as="geometry" /></mxCell>
-        <mxCell id="cu2" value="+ puedeOperar(): Boolean" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;fontStyle=2;" vertex="1" parent="c_u"><mxGeometry y="148" width="230" height="24" as="geometry" /></mxCell>
+        <mxCell id="c_u" value="Usuario" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;fillColor=#EFF6FF;strokeColor=#1E3A8A;" vertex="1" parent="1"><mxGeometry x="40" y="40" width="240" height="172" as="geometry" /></mxCell>
+        <mxCell id="cu1" value="+ uid: String&#xa;+ nombreCompleto: String&#xa;+ email: String&#xa;+ documento: String&#xa;+ rol: RolUsuario&#xa;+ especialidad: String?&#xa;+ activo: Boolean" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="c_u"><mxGeometry y="28" width="240" height="120" as="geometry" /></mxCell>
+        <mxCell id="cu2" value="+ puedeOperar(): Boolean" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;fontStyle=2;" vertex="1" parent="c_u"><mxGeometry y="148" width="240" height="24" as="geometry" /></mxCell>
 
         <!-- RolUsuario -->
-        <mxCell id="c_rol" value="«enum» RolUsuario" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;fillColor=#F1F5F9;strokeColor=#475569;" vertex="1" parent="1"><mxGeometry x="40" y="275" width="230" height="100" as="geometry" /></mxCell>
-        <mxCell id="cr1" value="ADMINISTRADOR&#xa;INSTRUCTOR&#xa;APRENDIZ" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="c_rol"><mxGeometry y="28" width="230" height="72" as="geometry" /></mxCell>
+        <mxCell id="c_rol" value="«enum» RolUsuario" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;fillColor=#F1F5F9;strokeColor=#475569;" vertex="1" parent="1"><mxGeometry x="40" y="260" width="240" height="100" as="geometry" /></mxCell>
+        <mxCell id="cr1" value="ADMINISTRADOR&#xa;INSTRUCTOR&#xa;APRENDIZ" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="c_rol"><mxGeometry y="28" width="240" height="72" as="geometry" /></mxCell>
 
         <!-- Grupo -->
-        <mxCell id="c_g" value="Grupo" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;fillColor=#EEF8EC;strokeColor=#258d19;" vertex="1" parent="1"><mxGeometry x="360" y="50" width="240" height="148" as="geometry" /></mxCell>
-        <mxCell id="cg1" value="+ groupId: String&#xa;+ codigoFicha: String&#xa;+ nombre: String&#xa;+ estado: EstadoGrupo&#xa;+ instructorUids: List&lt;String&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="c_g"><mxGeometry y="28" width="240" height="96" as="geometry" /></mxCell>
-        <mxCell id="cg2" value="+ tieneInstructor(uid): Boolean" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;fontStyle=2;" vertex="1" parent="c_g"><mxGeometry y="124" width="240" height="24" as="geometry" /></mxCell>
+        <mxCell id="c_g" value="Grupo" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;fillColor=#EEF8EC;strokeColor=#258d19;" vertex="1" parent="1"><mxGeometry x="350" y="40" width="250" height="160" as="geometry" /></mxCell>
+        <mxCell id="cg1" value="+ groupId: String&#xa;+ codigoFicha: String&#xa;+ nombre: String&#xa;+ descripcion: String&#xa;+ estado: EstadoGrupo&#xa;+ instructorUids: List&lt;String&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="c_g"><mxGeometry y="28" width="250" height="108" as="geometry" /></mxCell>
+        <mxCell id="cg2" value="+ tieneInstructor(uid): Boolean" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;fontStyle=2;" vertex="1" parent="c_g"><mxGeometry y="136" width="250" height="24" as="geometry" /></mxCell>
+
+        <!-- Inscripcion -->
+        <mxCell id="c_i" value="Inscripcion" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;fillColor=#FEF9C3;strokeColor=#CA8A04;" vertex="1" parent="1"><mxGeometry x="350" y="250" width="250" height="140" as="geometry" /></mxCell>
+        <mxCell id="ci1" value="+ enrollmentId: String&#xa;+ groupId: String&#xa;+ aprendizUid: String&#xa;+ estado: EstadoInscripcion" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="c_i"><mxGeometry y="28" width="250" height="88" as="geometry" /></mxCell>
+        <mxCell id="ci2" value="+ estaActiva(): Boolean" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;fontStyle=2;" vertex="1" parent="c_i"><mxGeometry y="116" width="250" height="24" as="geometry" /></mxCell>
 
         <!-- SesionFormacion -->
-        <mxCell id="c_s" value="SesionFormacion" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="1"><mxGeometry x="690" y="50" width="270" height="196" as="geometry" /></mxCell>
-        <mxCell id="cs1" value="+ sessionId: String&#xa;+ groupId: String&#xa;+ instructorUid: String&#xa;+ titulo: String&#xa;+ estado: EstadoSesion&#xa;+ qrToken: String?&#xa;+ duracionMinutos: Int&#xa;+ qrExpiresAtEpochMs: Long?" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="c_s"><mxGeometry y="28" width="270" height="144" as="geometry" /></mxCell>
-        <mxCell id="cs2" value="+ estaVigente(serverNowMs): Boolean" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;fontStyle=2;" vertex="1" parent="c_s"><mxGeometry y="172" width="270" height="24" as="geometry" /></mxCell>
+        <mxCell id="c_s" value="SesionFormacion" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="1"><mxGeometry x="670" y="40" width="280" height="220" as="geometry" /></mxCell>
+        <mxCell id="cs1" value="+ sessionId: String&#xa;+ groupId: String&#xa;+ instructorUid: String&#xa;+ titulo: String&#xa;+ inicioProgramadoMs: Long&#xa;+ finProgramadoMs: Long&#xa;+ estado: EstadoSesion&#xa;+ qrToken: String?&#xa;+ duracionMinutos: Int&#xa;+ qrExpiresAtEpochMs: Long?" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="c_s"><mxGeometry y="28" width="280" height="168" as="geometry" /></mxCell>
+        <mxCell id="cs2" value="+ estaVigente(serverNowMs): Boolean" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;fontStyle=2;" vertex="1" parent="c_s"><mxGeometry y="196" width="280" height="24" as="geometry" /></mxCell>
 
         <!-- Asistencia -->
-        <mxCell id="c_a" value="Asistencia" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;fillColor=#F8CECC;strokeColor=#B85450;" vertex="1" parent="1"><mxGeometry x="690" y="310" width="270" height="172" as="geometry" /></mxCell>
-        <mxCell id="ca1" value="+ attendanceId: String&#xa;+ sessionId: String&#xa;+ groupId: String&#xa;+ aprendizUid: String&#xa;+ aprendizNombre: String&#xa;+ qrTokenUsado: String&#xa;+ registradoEnMs: Long" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="c_a"><mxGeometry y="28" width="270" height="144" as="geometry" /></mxCell>
+        <mxCell id="c_a" value="Asistencia" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;fillColor=#F8CECC;strokeColor=#B85450;" vertex="1" parent="1"><mxGeometry x="670" y="310" width="280" height="196" as="geometry" /></mxCell>
+        <mxCell id="ca1" value="+ attendanceId: String&#xa;+ sessionId: String&#xa;+ groupId: String&#xa;+ aprendizUid: String&#xa;+ aprendizNombre: String&#xa;+ aprendizDocumento: String&#xa;+ qrTokenUsado: String&#xa;+ estado: String&#xa;+ registradoEnMs: Long" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="c_a"><mxGeometry y="28" width="280" height="168" as="geometry" /></mxCell>
 
         <!-- QrPayload -->
-        <mxCell id="c_qr" value="QrPayload (v1)" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1"><mxGeometry x="360" y="310" width="240" height="124" as="geometry" /></mxCell>
-        <mxCell id="cqr1" value="+ version: Int = 1&#xa;+ sessionId: String&#xa;+ groupId: String&#xa;+ qrToken: String" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="c_qr"><mxGeometry y="28" width="240" height="72" as="geometry" /></mxCell>
-        <mxCell id="cqr2" value="+ toJson(): String" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;fontStyle=2;" vertex="1" parent="c_qr"><mxGeometry y="100" width="240" height="24" as="geometry" /></mxCell>
+        <mxCell id="c_qr" value="QrPayload (v1)" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1"><mxGeometry x="350" y="430" width="250" height="124" as="geometry" /></mxCell>
+        <mxCell id="cqr1" value="+ version: Int = 1&#xa;+ sessionId: String&#xa;+ groupId: String&#xa;+ qrToken: String" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="c_qr"><mxGeometry y="28" width="250" height="72" as="geometry" /></mxCell>
+        <mxCell id="cqr2" value="+ toJson(): String" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;fontStyle=2;" vertex="1" parent="c_qr"><mxGeometry y="100" width="250" height="24" as="geometry" /></mxCell>
+
+        <!-- Enums Estado -->
+        <mxCell id="c_est" value="«enum» Estados Dominio" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;fillColor=#F1F5F9;strokeColor=#475569;" vertex="1" parent="1"><mxGeometry x="40" y="400" width="240" height="148" as="geometry" /></mxCell>
+        <mxCell id="ce1" value="EstadoGrupo: ACTIVO | INACTIVO&#xa;EstadoInscripcion: ACTIVA | INACTIVA&#xa;EstadoSesion: PROGRAMADA | ACTIVA&#xa;              CERRADA | CANCELADA" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="c_est"><mxGeometry y="28" width="240" height="120" as="geometry" /></mxCell>
 
         <!-- Contratos de Repositorio -->
-        <mxCell id="c_repo" value="«interface» AttendanceRepository" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;fillColor=#FFFFFF;strokeColor=#475569;" vertex="1" parent="1"><mxGeometry x="1030" y="170" width="280" height="148" as="geometry" /></mxCell>
-        <mxCell id="crepo1" value="+ registerAttendance(payload): DomainResult&#xa;+ observeBySession(sessionId): Flow&#xa;+ getByLearner(uid): DomainResult&#xa;+ getGroupStats(groupId): DomainResult" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="c_repo"><mxGeometry y="28" width="280" height="120" as="geometry" /></mxCell>
+        <mxCell id="c_auth_repo" value="«interface» AuthRepository" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;fillColor=#FFFFFF;strokeColor=#475569;" vertex="1" parent="1"><mxGeometry x="1030" y="40" width="320" height="112" as="geometry" /></mxCell>
+        <mxCell id="car1" value="+ signIn(email, pass): DomainResult&#xa;+ sendPasswordReset(email): DomainResult&#xa;+ getCurrentProfile(): DomainResult&#xa;+ signOut()" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="c_auth_repo"><mxGeometry y="28" width="320" height="84" as="geometry" /></mxCell>
+
+        <mxCell id="c_grp_repo" value="«interface» GroupRepository / SessionRepository" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;fillColor=#FFFFFF;strokeColor=#475569;" vertex="1" parent="1"><mxGeometry x="1030" y="185" width="320" height="124" as="geometry" /></mxCell>
+        <mxCell id="cgr1" value="+ observeGroupsForUser(uid, rol): Flow&#xa;+ manageEnrollment(groupId, uid, estado)&#xa;+ createOrUpdateSession(session): DomainResult&#xa;+ regenerateQr(sessionId, min): DomainResult" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="c_grp_repo"><mxGeometry y="28" width="320" height="96" as="geometry" /></mxCell>
+
+        <mxCell id="c_repo" value="«interface» AttendanceRepository" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;fillColor=#FFFFFF;strokeColor=#475569;" vertex="1" parent="1"><mxGeometry x="1030" y="340" width="320" height="136" as="geometry" /></mxCell>
+        <mxCell id="crepo1" value="+ registerAttendance(payload): DomainResult&#xa;+ observeBySession(sessionId): Flow&#xa;+ getByLearner(uid): DomainResult&#xa;+ getGroupStats(groupId): DomainResult" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="c_repo"><mxGeometry y="28" width="320" height="108" as="geometry" /></mxCell>
 
         <!-- Asociaciones -->
         <mxCell id="r1" style="endArrow=open;html=1;" edge="1" parent="1" source="c_u" target="c_rol"><mxGeometry relative="1" as="geometry" /></mxCell>
         <mxCell id="r2" style="endArrow=open;html=1;" edge="1" parent="1" source="c_u" target="c_g"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r2b" style="endArrow=open;html=1;" edge="1" parent="1" source="c_u" target="c_i"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r2c" style="endArrow=open;html=1;" edge="1" parent="1" source="c_g" target="c_i"><mxGeometry relative="1" as="geometry" /></mxCell>
         <mxCell id="r3" style="endArrow=open;html=1;" edge="1" parent="1" source="c_g" target="c_s"><mxGeometry relative="1" as="geometry" /></mxCell>
         <mxCell id="r4" style="endArrow=open;html=1;" edge="1" parent="1" source="c_s" target="c_a"><mxGeometry relative="1" as="geometry" /></mxCell>
         <mxCell id="r5" style="endArrow=open;dashed=1;html=1;" edge="1" parent="1" source="c_s" target="c_qr"><mxGeometry relative="1" as="geometry" /></mxCell>
         <mxCell id="r6" style="endArrow=open;dashed=1;html=1;" edge="1" parent="1" source="c_repo" target="c_a"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r7" style="endArrow=open;dashed=1;html=1;" edge="1" parent="1" source="c_auth_repo" target="c_u"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r8" style="endArrow=open;dashed=1;html=1;" edge="1" parent="1" source="c_grp_repo" target="c_s"><mxGeometry relative="1" as="geometry" /></mxCell>
       </root>
     </mxGraphModel>
   </diagram>
