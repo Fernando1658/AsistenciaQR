@@ -1,20 +1,20 @@
 # Documento de Arquitectura de Software — AsistenciaQR
 
 > **Archivo:** `docs/03-arquitectura/arquitectura-software.md`  
-> **Versión:** `0.1.0` (Semana 1 — Arquitectura)  
+> **Versión:** `0.1.2` (Semana 1 — Arquitectura Auditada y Reconstruida)  
 > **Diagramas editables:** [`diagramas/arquitectura-componentes.drawio`](diagramas/arquitectura-componentes.drawio) · [`diagramas/diagrama-despliegue.drawio`](diagramas/diagrama-despliegue.drawio)
 
 ---
 
 ## 1. Visión Arquitectónica General
 
-**AsistenciaQR** sigue una arquitectura móvil **Clean Architecture + MVVM** dividida en tres capas desacopladas (`Presentation`, `Domain`, `Data`) conectadas a **Firebase BaaS**. El objetivo es aislar la lógica de negocio del framework Android y de los detalles de Firebase para facilitar pruebas unitarias puras, mantenibilidad y evolución ordenada.
+**AsistenciaQR** sigue una arquitectura móvil **Clean Architecture + MVVM** dividida en tres capas desacopladas (`Presentation`, `Domain`, `Data`) conectadas a **Firebase BaaS**. El objetivo es aislar la lógica de negocio del framework Android y de los detalles de Firebase para facilitar pruebas unitarias puras, mantenibilidad y evolución ordenada en 4 semanas.
 
 ```mermaid
 flowchart TB
     subgraph PRES["Capa Presentation (Kotlin + Jetpack Compose + Material 3)"]
-        UI["Screens & Components<br/>(Admin / Instructor / Aprendiz)"]
-        NAV["Navigation Compose + Role Guard"]
+        UI["Screens & Components<br/>(Admin / Instructor / Aprendiz / Perfil)"]
+        NAV["Navigation Compose + RoleGuard"]
         VM["ViewModels + StateFlow&lt;UiState&gt;"]
         UI --> VM
         UI --> NAV
@@ -22,7 +22,7 @@ flowchart TB
 
     subgraph DOM["Capa Domain (Kotlin puro - Sin android.* ni firebase.*)"]
         UC["UseCases<br/>(Auth, Grupos, Sesiones, QR, Asistencia, Reportes)"]
-        VAL["Validators & Parsers<br/>(FormValidator, QrPayloadParser)"]
+        VAL["Validators & Parsers<br/>(FormValidator, SessionStateMachine, QrPayloadParser)"]
         ENT["Entidades & DomainResult / AppError"]
         IF["Contratos de Repositorios (Interfaces)"]
         UC --> VAL
@@ -33,8 +33,8 @@ flowchart TB
     subgraph DATA["Capa Data (Implementación Firebase & QR)"]
         REPO["Repositories Impl"]
         DS["Remote DataSources (Firebase Auth / Firestore)"]
-        MAP["Mappers (DTO ↔ Domain)"]
-        QR["QR Util (CameraX + ML Kit / ZXing Core)"]
+        MAP["Mappers (DocumentSnapshot ↔ Domain)"]
+        QR["QR Engine (CameraX + ML Kit / ZXing Core)"]
         REPO --> DS
         REPO --> MAP
     end
@@ -42,8 +42,8 @@ flowchart TB
     subgraph FB["Firebase BaaS (Google Cloud)"]
         AUTH["Firebase Authentication"]
         FS["Cloud Firestore + Security Rules"]
-        CF["Cloud Functions (Evaluada en ADR-002)"]
-        AC["App Check (Evaluado en ADR-002)"]
+        CF["Cloud Functions (Evaluada en DP-01/DP-02)"]
+        AC["App Check (Evaluado en DP-03)"]
     end
 
     VM --> UC
@@ -56,19 +56,37 @@ flowchart TB
 
 ---
 
-## 2. Responsabilidades por Capa
+## 2. Responsabilidades y Comunicación entre Capas
 
 ### 2.1. Capa de Presentación (`presentation/`)
-- Contiene pantallas Jetpack Compose organizadas por rol (`auth`, `admin`, `instructor`, `learner`), componentes reutilizables, `NavGraph` tipado con guardia de rol y `ViewModels`.
-- Expone estados inmutables mediante `StateFlow<UiState>` (`Loading`, `Success`, `Error`, `Empty`) y eventos únicos de navegación/mensajes.
-- **Restricción estricta:** No importa `FirebaseAuth` ni `FirebaseFirestore` ni implementa reglas de negocio.
+- Contiene pantallas Jetpack Compose organizadas por módulo (`auth`, `profile`, `admin`, `instructor`, `learner`), componentes reutilizables (`components/`), `NavGraph` tipado con `RoleGuard` y `ViewModels`.
+- Expone estados inmutables mediante `StateFlow<UiState>` (`Loading`, `Success`, `Empty`, `Error`) y `SharedFlow` para eventos únicos (navegación, Snackbar).
+- **`RoleGuard` y cierre de sesión:** Al autenticar o reabrir la app, consulta el perfil `users/{uid}` antes de habilitar rutas protegidas. Al cerrar sesión (`RF-03`), cancela todos los `Flow`/listeners activos de Firestore, llama a `FirebaseAuth.signOut()` y limpia completamente el *back stack* (`popUpTo(0) { inclusive = true }`).
+- **Restricción estricta:** No importa `com.google.firebase.*` ni implementa reglas de negocio.
 
 ### 2.2. Capa de Dominio (`domain/`)
-- Contiene entidades puras (`Usuario`, `Grupo`, `Inscripcion`, `SesionFormacion`, `Asistencia`, `QrPayload`, `ReporteAsistencia`), enumeraciones (`RolUsuario`, `EstadoSesion`, `EstadoGrupo`), contratos de repositorios, validadores (`FormValidator`, `QrPayloadParser`) y casos de uso (`RegisterAttendanceUseCase`, `CalculateAttendanceStatsUseCase`, etc.).
-- **Restricción estricta:** Módulo o paquete Kotlin puro sin dependencias de Android ni Firebase SDK; 100% verificable en pruebas unitarias JVM.
+- Contiene entidades puras (`Usuario`, `Grupo`, `Inscripcion`, `SesionFormacion`, `Asistencia`, `QrPayload`, `ReporteAsistencia`), enumeraciones (`RolUsuario`, `EstadoGrupo`, `EstadoInscripcion`, `EstadoSesion`), contratos de repositorios, validadores (`FormValidator`, `SessionStateMachine`, `QrPayloadParser`) y casos de uso (`RegisterAttendanceUseCase`, `CalculateAttendanceStatsUseCase`, etc.).
+- **Restricción estricta:** Sin dependencias de `android.*` ni de Firebase SDK (`RNF-11`), permitiendo pruebas unitarias JVM puras con cobertura >= 80% (`RNF-21`).
 
 ### 2.3. Capa de Datos (`data/`)
-- Implementa las interfaces de `Domain` conectándose a Firebase Authentication y Cloud Firestore (`RemoteDataSource`), mapeando documentos hacia modelos de dominio y traduciendo excepciones técnicas (`FirebaseFirestoreException`, `FirebaseAuthException`, errores de red) hacia `AppError` tipado (`NetworkUnavailable`, `PermissionDenied`, `SessionClosed`, `QrExpired`, `DuplicateAttendance`, `NotEnrolled`).
+- Implementa las interfaces de `Domain` conectándose a Firebase Authentication y Cloud Firestore (`RemoteDataSource`), mapeando documentos hacia modelos de dominio y traduciendo excepciones técnicas (`FirebaseFirestoreException`, `FirebaseAuthException`, `IOException`) hacia `AppError` tipado:
+  - `AppError.NetworkUnavailable`
+  - `AppError.AccountDisabled`
+  - `AppError.PermissionDenied`
+  - `AppError.InvalidQrPayload`
+  - `AppError.QrExpiredOrReplaced`
+  - `AppError.SessionNotActive`
+  - `AppError.NotEnrolled`
+  - `AppError.DuplicateAttendance`
+  - `AppError.ConflictUniqueField` (`documento` o `codigoFicha` duplicado)
+
+### 2.4. Flujo Extremo a Extremo (Ejemplo: Registro de Asistencia QR)
+1. **UI (`QrScannerScreen`):** CameraX + `MlKitAnalyzer` (`FORMAT_QR_CODE`) captura el texto QR y pausa lecturas adicionales.
+2. **ViewModel (`QrScannerViewModel`):** Pasa el texto crudo a `RegisterAttendanceUseCase` y emite `UiState.Loading`.
+3. **Domain (`QrPayloadParser` + `RegisterAttendanceUseCase`):** Valida el esquema JSON v1 localmente; si falla, retorna `AppError.InvalidQrPayload` sin consumir red. Si es válido, invoca `AttendanceRepository.registerAttendance(payload)`.
+4. **Data (`AttendanceRepositoryImpl`):** Verifica sesión/estado actual y ejecuta escritura directa contra servidor (`attendances/{sessionId}_{uid}` con `FieldValue.serverTimestamp()`), sin confiar en caché offline (`RNF-24`).
+5. **Firebase Security Rules:** Evalúa `auth.uid`, `activo == true`, `rol == "APRENDIZ"`, `session.estado == "ACTIVA"`, `qrTokenUsado == session.qrToken`, `request.time <= session.qrExpiresAt`, `enrollment.estado == "ACTIVA"` y `!exists(...)`.
+6. **Retorno a UI:** Traduce éxito a pantalla verde `#258d19` o `PERMISSION_DENIED`/código específico a mensaje comprensible en español.
 
 ---
 
@@ -80,44 +98,59 @@ com.asistenciaqr.app/
 ├── MainActivity.kt                  # Host Compose + Navigation
 ├── di/                              # Módulos Hilt (Firebase, Repositories, Dispatchers)
 ├── presentation/
-│   ├── theme/                       # Material 3 (paletas Admin, Instructor, Aprendiz #258d19)
+│   ├── theme/                       # Material 3 (Admin #1E3A8A, Instructor #1D4ED8, Aprendiz #258d19)
 │   ├── navigation/                  # Rutas tipadas y RoleGuard
-│   ├── components/                  # TopBars, Cards, ErrorBanners, ConfirmDialogs
+│   ├── components/                  # TopBars, StatusBadges, Empty/Error/LoadingStates, ConfirmDialogs
 │   ├── auth/                        # LoginScreen, ForgotPasswordScreen, AuthViewModel
-│   ├── profile/                     # ProfileScreen, ProfileViewModel
-│   ├── admin/                       # Dashboard, Users, Instructors, Learners, Groups, Audit
+│   ├── profile/                     # ProfileScreen (P-14), ProfileViewModel
+│   ├── admin/                       # Dashboard, Users, Instructors, Learners, Groups, Records & Audit
 │   ├── instructor/                  # InstructorHome, Sessions, QrDisplayScreen, Reports
 │   └── learner/                     # LearnerHome, QrScannerScreen, AttendanceResult, History
 ├── domain/
 │   ├── model/                       # Entidades de dominio puras
 │   ├── repository/                  # Interfaces de repositorio
 │   ├── usecase/                     # Casos de uso por módulo
-│   ├── validator/                   # Validadores de formularios y parser QR v1
+│   ├── validator/                   # Validadores de formularios, SessionStateMachine y QrPayloadParser
 │   └── result/                      # DomainResult<T> y AppError
 └── data/
     ├── remote/                      # FirebaseAuthDataSource, FirestoreDataSource
     ├── mapper/                      # Conversores DocumentSnapshot <-> Domain
-    ├── repository/                  # Implementaciones concretas
+    ├── repository/                  # Implementaciones concretas (con batching whereIn <= 30)
     └── qr/                          # QrGenerator (ZXing Core) y QrAnalyzer (CameraX + ML Kit)
 ```
 
 ---
 
-## 4. Aplicación de Principios Arquitectónicos
+## 4. Seguridad de la Arquitectura y Reglas Conceptuales en Firestore
 
-- **SRP (Responsabilidad Única):** Cada ViewModel coordina una pantalla o flujo; cada caso de uso ejecuta una regla de negocio concreta.
-- **DIP (Inversión de Dependencias):** `Presentation` y `Domain` dependen de interfaces de repositorio, jamás de implementaciones de Firebase.
-- **OCP / LSP:** Manejo uniforme de resultados con `sealed interface DomainResult<out T>` y `sealed interface AppError`.
-- **Inyección de Dependencias (Hilt):** Facilita sustituir repositorios reales por *fakes* en pruebas de integración y UI (ver [`ADR-005`](ADR/ADR-005-inyeccion-dependencias-hilt.md)).
-- **Manejo centralizado de errores:** Un *mapper* único de errores traduce fallos de red, timeouts, permisos y validaciones en mensajes claros para la UI.
+### 4.1. Matriz Conceptual de Seguridad por Colección (Implementación Semana 2)
+
+| Colección | Lectura (`read`) | Creación (`create`) | Actualización (`update`) | Eliminación (`delete`) |
+| :--- | :--- | :--- | :--- | :--- |
+| `users/{uid}` | Propia (`auth.uid == uid`), `ADMINISTRADOR`, o `INSTRUCTOR` sobre aprendices de sus grupos | `ADMINISTRADOR` activo (o flujo controlado `DP-01`) | `ADMINISTRADOR` (sin auto-desactivarse `RN-16`) o dueño solo de `nombreCompleto` (nunca `rol` ni `activo`) | `false` (`RN-17` desactivación lógica) |
+| `unique_documents/{doc}` | Autenticados (existencia) / Admin | `ADMINISTRADOR` cuando `!exists(...)` | `false` (o solo Admin al cambiar documento en batch) | Solo Admin al liberar documento en batch |
+| `groups/{groupId}` | `ADMINISTRADOR`; `INSTRUCTOR` si `uid in instructorUids`; `APRENDIZ` si inscrito activo | `ADMINISTRADOR` activo | `ADMINISTRADOR` activo | `false` (`RN-06` inactivación lógica) |
+| `group_codes/{codigo}` | Autenticados / Admin | `ADMINISTRADOR` cuando `!exists(...)` | `false` | Solo Admin al renombrar código en batch |
+| `enrollments/{g}_{u}` | `ADMINISTRADOR`, `INSTRUCTOR` del grupo `g`, o `APRENDIZ` si `aprendizUid == auth.uid` | `ADMINISTRADOR` activo | `ADMINISTRADOR` activo (`ACTIVA` ↔ `INACTIVA`) | `false` |
+| `sessions/{sessionId}` | `ADMINISTRADOR`, `INSTRUCTOR` del grupo, o `APRENDIZ` inscrito activo | `ADMINISTRADOR` o `INSTRUCTOR` en `group.instructorUids` con grupo `ACTIVO` | `ADMINISTRADOR` o `INSTRUCTOR` del grupo respetando transiciones `RN-07` | `false` |
+| `attendances/{s}_{u}` | `ADMINISTRADOR`, `INSTRUCTOR` del grupo `groupId`, o `APRENDIZ` solo si `aprendizUid == auth.uid` (`RNF-18`) | `APRENDIZ` activo si `aprendizUid == auth.uid`, sesión `ACTIVA`, token exacto, `request.time <= qrExpiresAt`, inscripción `ACTIVA` y `!exists` | `false` (`RN-12` inmutable para aprendices) | `false` |
+| `audit_logs/{logId}` | Solo `ADMINISTRADOR` activo | `ADMINISTRADOR` o `INSTRUCTOR` activo con `actorUid == auth.uid` y `creadoEn == request.time` | `false` (`RN-12`) | `false` (`RN-12`) |
+
+### 4.2. Limitación inherente del QR ante suplantación
+Un código QR proyectado puede ser fotografiado y enviado a distancia dentro de la ventana de vigencia. **AsistenciaQR** no afirma que el QR pruebe presencia física por sí solo; mitiga el riesgo mediante: TTL corto (defecto `5` min, mínimo `1` min), rotación manual instantánea de `qrToken`, clave única `{sessionId}_{aprendizUid}` vinculada a `request.auth.uid`, conteo nominal en vivo para el instructor en aula y evaluación de Firebase App Check (`DP-03`, `ADR-004`).
 
 ---
 
-## 5. Seguridad de la Arquitectura y Limitaciones del QR
+## 5. Compatibilidad Técnica de Dependencias (Verificada para Semanas 2–3)
 
-1. **Autorización en servidor (*Never Trust the Client*):** Todo control de rol (`ADMINISTRADOR`, `INSTRUCTOR`, `APRENDIZ`), estado `activo`, pertenencia al grupo, vigencia temporal (`request.time <= qrExpiresAt`) y unicidad (`!exists`) se aplica en **Firestore Security Rules** (y en Cloud Functions cuando aplique).
-2. **Presupuesto de consultas en Security Rules:** La escritura de asistencia consume **4 lecturas** (`users`, `sessions`, `enrollments`, `!exists(attendances)`), bien por debajo del límite oficial de Cloud Firestore de **10 llamadas `get()`/`exists()`** por petición.
-3. **Limitación inherente del QR ante suplantación:** Un QR visible puede ser fotografiado y compartido a distancia dentro de la ventana de vigencia. Se mitiga mediante TTL corto (defecto 5 min, mínimo 1 min), regeneración instantánea del `qrToken`, restricción por cuenta autenticada única en el grupo, monitoreo en vivo en el aula por el instructor y evaluación de Firebase App Check (ver [`ADR-004`](ADR/ADR-004-modelo-tres-roles-y-limites-anti-suplantacion-qr.md)).
+| Componente | Versión de Referencia | Requisitos de Compatibilidad Verificados |
+| :--- | :--- | :--- |
+| **Android SDK / Gradle** | `minSdk = 24`, `targetSdk = 35`, `jvmTarget = 11` | Requerido por CameraX (`1.7.0` apunta a Java 11) y ML Kit (`minSdk >= 23`). |
+| **Firebase Android BoM** | `35.2.0` (`firebase-auth`, `firebase-firestore`) | Desde BoM `34.0.0+` no existen artefactos `-ktx`; las extensiones Kotlin vienen integradas en los módulos base. |
+| **AndroidX CameraX** | `1.7.0` (`camera-core`, `camera2`, `lifecycle`, `view`, `mlkit-vision`) | Integración oficial de ciclo de vida y `MlKitAnalyzer`; requiere `jvmTarget = 11`. |
+| **Google ML Kit Barcode** | `17.3.0` (`com.google.mlkit:barcode-scanning`) | Modelo *bundled* para funcionamiento inmediato en aula sin descarga tardía; restringido a `FORMAT_QR_CODE`. |
+| **ZXing Core** | `3.5.3` (`com.google.zxing:core`) | Motor Java puro liviano para generación determinista de QR sin depender de `zxing-android-embedded`. |
+| **Dagger Hilt** | Hilt Android + `hilt-navigation-compose` | Compatible con Jetpack Compose Navigation y reemplazo por *fakes* en pruebas instrumentadas (`ADR-005`). |
 
 ---
 

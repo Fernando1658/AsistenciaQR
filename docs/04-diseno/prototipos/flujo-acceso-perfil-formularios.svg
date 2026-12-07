@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1280" height="560" fill="#F4F6F9" />
+  <text x="40" y="38" font-size="20" font-weight="700" fill="#1E293B">Prototipos Wireframe — Recuperación, Perfil, Formulario Sesión y Estados UI</text>
+
+  <!-- P-02 RECUPERAR ACCESO -->
+  <g transform="translate(40,65)">
+    <rect width="270" height="465" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <rect x="0" y="0" width="270" height="52" rx="20" fill="#1E3A8A" />
+    <rect x="0" y="28" width="270" height="24" fill="#1E3A8A" />
+    <text x="16" y="23" font-size="11.5" font-weight="700" fill="#FFFFFF">P-02 · Recuperar Acceso</text>
+    <text x="16" y="41" font-size="10" fill="#DBEAFE">Restablecimiento vía Firebase Auth</text>
+
+    <text x="20" y="88" font-size="11" font-weight="600" fill="#334155">Ingresa tu correo registrado</text>
+    <text x="20" y="106" font-size="9.5" fill="#64748B">Enviaremos un enlace seguro si existe la cuenta.</text>
+
+    <text x="20" y="138" font-size="10.5" font-weight="600" fill="#334155">Correo electrónico</text>
+    <rect x="20" y="146" width="230" height="36" rx="8" fill="#F8FAFC" stroke="#94A3B8" />
+    <text x="30" y="168" font-size="10" fill="#64748B">usuario@institucion.edu.co</text>
+
+    <rect x="20" y="200" width="230" height="40" rx="10" fill="#1E3A8A" />
+    <text x="135" y="225" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Enviar enlace de recuperación</text>
+
+    <rect x="20" y="262" width="230" height="74" rx="10" fill="#EEF8EC" stroke="#258d19" />
+    <text x="32" y="284" font-size="10.5" font-weight="700" fill="#1B6912">Confirmación neutra (RF-02)</text>
+    <text x="32" y="302" font-size="9.5" fill="#1B6912">Si el correo está registrado, recibirás</text>
+    <text x="32" y="318" font-size="9.5" fill="#1B6912">instrucciones en pocos minutos.</text>
+
+    <text x="135" y="425" text-anchor="middle" font-size="11" font-weight="600" fill="#1D4ED8">← Volver a Iniciar Sesión (P-01)</text>
+  </g>
+
+  <!-- P-14 MI PERFIL Y SEGURIDAD -->
+  <g transform="translate(345,65)">
+    <rect width="270" height="465" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <rect x="0" y="0" width="270" height="52" rx="20" fill="#1D4ED8" />
+    <rect x="0" y="28" width="270" height="24" fill="#1D4ED8" />
+    <text x="16" y="23" font-size="11.5" font-weight="700" fill="#FFFFFF">P-14 · Mi Perfil y Seguridad</text>
+    <text x="16" y="41" font-size="10" fill="#DBEAFE">RF-03 · RF-04 (Todos los roles)</text>
+
+    <circle cx="135" cy="94" r="26" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2" />
+    <text x="135" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8">CM</text>
+
+    <rect x="82" y="128" width="106" height="20" rx="10" fill="#DBEAFE" />
+    <text x="135" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">ROL: INSTRUCTOR</text>
+
+    <text x="20" y="174" font-size="10" font-weight="600" fill="#334155">Nombre completo (editable)</text>
+    <rect x="20" y="180" width="230" height="34" rx="8" fill="#FFFFFF" stroke="#1D4ED8" />
+    <text x="30" y="201" font-size="10.5" fill="#0F172A">Carlos Méndez Rojas</text>
+
+    <text x="20" y="234" font-size="10" font-weight="600" fill="#64748B">Documento (solo lectura)</text>
+    <rect x="20" y="240" width="230" height="32" rx="8" fill="#F1F5F9" stroke="#CBD5E1" />
+    <text x="30" y="260" font-size="10" fill="#64748B">CC 79412890</text>
+
+    <text x="20" y="292" font-size="10" font-weight="600" fill="#64748B">Correo (solo lectura)</text>
+    <rect x="20" y="298" width="230" height="32" rx="8" fill="#F1F5F9" stroke="#CBD5E1" />
+    <text x="30" y="318" font-size="10" fill="#64748B">cmendez@institucion.edu.co</text>
+
+    <rect x="20" y="346" width="230" height="36" rx="10" fill="#1D4ED8" />
+    <text x="135" y="369" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Guardar Cambios</text>
+
+    <rect x="20" y="396" width="230" height="36" rx="10" fill="#FEF2F2" stroke="#DC2626" />
+    <text x="135" y="419" text-anchor="middle" font-size="11.5" font-weight="700" fill="#DC2626">Cerrar Sesión (Confirmación)</text>
+  </g>
+
+  <!-- P-08 FORMULARIO CREAR / PROGRAMAR SESION -->
+  <g transform="translate(650,65)">
+    <rect width="270" height="465" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <rect x="0" y="0" width="270" height="52" rx="20" fill="#1D4ED8" />
+    <rect x="0" y="28" width="270" height="24" fill="#1D4ED8" />
+    <text x="16" y="23" font-size="11.5" font-weight="700" fill="#FFFFFF">P-08 · Nueva Sesión de Clase</text>
+    <text x="16" y="41" font-size="10" fill="#DBEAFE">RF-15 · ADSO-3407799</text>
+
+    <text x="20" y="78" font-size="10" font-weight="600" fill="#334155">Grupo asignado</text>
+    <rect x="20" y="84" width="230" height="32" rx="8" fill="#F8FAFC" stroke="#94A3B8" />
+    <text x="30" y="104" font-size="10" fill="#0F172A">ADSO-3407799 (ACTIVO) ▾</text>
+
+    <text x="20" y="136" font-size="10" font-weight="600" fill="#334155">Tema / Título de sesión *</text>
+    <rect x="20" y="142" width="230" height="32" rx="8" fill="#FFFFFF" stroke="#94A3B8" />
+    <text x="30" y="162" font-size="10" fill="#0F172A">Clase #6 · Arquitectura MVVM</text>
+
+    <text x="20" y="194" font-size="10" font-weight="600" fill="#334155">Fecha y Horario (inicio &lt; fin)</text>
+    <rect x="20" y="200" width="110" height="32" rx="8" fill="#F8FAFC" stroke="#94A3B8" />
+    <text x="30" y="220" font-size="9.5" fill="#0F172A">08/12/2026</text>
+    <rect x="140" y="200" width="110" height="32" rx="8" fill="#F8FAFC" stroke="#94A3B8" />
+    <text x="150" y="220" font-size="9.5" fill="#0F172A">14:00 - 17:00</text>
+
+    <text x="20" y="254" font-size="10" font-weight="600" fill="#334155">Vigencia del QR (1–60 min)</text>
+    <rect x="20" y="262" width="52" height="28" rx="8" fill="#E2E8F0" />
+    <text x="46" y="280" text-anchor="middle" font-size="9.5" fill="#334155">2 min</text>
+    <rect x="80" y="262" width="52" height="28" rx="8" fill="#1D4ED8" />
+    <text x="106" y="280" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">5 min</text>
+    <rect x="140" y="262" width="52" height="28" rx="8" fill="#E2E8F0" />
+    <text x="166" y="280" text-anchor="middle" font-size="9.5" fill="#334155">10 min</text>
+    <rect x="200" y="262" width="50" height="28" rx="8" fill="#E2E8F0" />
+    <text x="225" y="280" text-anchor="middle" font-size="9.5" fill="#334155">Otro</text>
+
+    <rect x="20" y="324" width="230" height="38" rx="10" fill="#258d19" />
+    <text x="135" y="348" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Iniciar Ahora y Generar QR</text>
+
+    <rect x="20" y="374" width="230" height="38" rx="10" fill="#EFF6FF" stroke="#1D4ED8" />
+    <text x="135" y="398" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">Guardar como Programada</text>
+  </g>
+
+  <!-- ESTADOS UI ESTANDAR -->
+  <g transform="translate(955,65)">
+    <rect width="270" height="465" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <rect x="0" y="0" width="270" height="52" rx="20" fill="#0F172A" />
+    <rect x="0" y="28" width="270" height="24" fill="#0F172A" />
+    <text x="16" y="23" font-size="11.5" font-weight="700" fill="#FFFFFF">Estados Transversales UI</text>
+    <text x="16" y="41" font-size="10" fill="#CBD5E1">Cargando · Vacío · Error · Permiso</text>
+
+    <rect x="16" y="68" width="238" height="72" rx="10" fill="#F8FAFC" stroke="#CBD5E1" />
+    <circle cx="42" cy="104" r="14" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-dasharray="60 24" />
+    <text x="68" y="100" font-size="10.5" font-weight="700" fill="#0F172A">Estado Cargando (Loading)</text>
+    <text x="68" y="116" font-size="9.5" fill="#64748B">Botones bloqueados contra doble envío</text>
+
+    <rect x="16" y="152" width="238" height="82" rx="10" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="30" y="176" font-size="10.5" font-weight="700" fill="#0F172A">Estado Vacío (Empty)</text>
+    <text x="30" y="194" font-size="9.5" fill="#64748B">Aún no existen sesiones en este grupo.</text>
+    <text x="30" y="212" font-size="9.5" font-weight="600" fill="#1D4ED8">Acción sugerida → Crear sesión</text>
+
+    <rect x="16" y="246" width="238" height="96" rx="10" fill="#FEF2F2" stroke="#DC2626" />
+    <text x="30" y="268" font-size="10.5" font-weight="700" fill="#991B1B">Error de Conexión (Recuperable)</text>
+    <text x="30" y="286" font-size="9.5" fill="#7F1D1D">Sin conexión a internet. No se guardó</text>
+    <text x="30" y="300" font-size="9.5" fill="#7F1D1D">asistencia falsa (RN-14 / RN-18).</text>
+    <rect x="30" y="310" width="90" height="22" rx="6" fill="#DC2626" />
+    <text x="75" y="325" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">Reintentar</text>
+
+    <rect x="16" y="354" width="238" height="92" rx="10" fill="#FFFBEB" stroke="#B45309" />
+    <text x="30" y="376" font-size="10.5" font-weight="700" fill="#92400E">Permiso Cámara Denegado</text>
+    <text x="30" y="394" font-size="9.5" fill="#92400E">Se requiere cámara para leer el QR.</text>
+    <rect x="30" y="408" width="120" height="24" rx="6" fill="#B45309" />
+    <text x="90" y="424" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">Abrir Ajustes App</text>
+  </g>
+</svg>
