@@ -14,7 +14,7 @@
         <mxCell id="u_1" value="    nombreCompleto : string" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="tbl_u"><mxGeometry y="52" width="270" height="24" as="geometry" /></mxCell>
         <mxCell id="u_2" value="UK  email : string" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="tbl_u"><mxGeometry y="76" width="270" height="24" as="geometry" /></mxCell>
         <mxCell id="u_3" value="UK  documento : string" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="tbl_u"><mxGeometry y="100" width="270" height="24" as="geometry" /></mxCell>
-        <mxCell id="u_4" value="    rol : ADMIN | INSTRUCTOR | APRENDIZ" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="tbl_u"><mxGeometry y="124" width="270" height="24" as="geometry" /></mxCell>
+        <mxCell id="u_4" value="    rol : ADMINISTRADOR | INSTRUCTOR | APRENDIZ" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="tbl_u"><mxGeometry y="124" width="270" height="24" as="geometry" /></mxCell>
         <mxCell id="u_5" value="    especialidad : string" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="tbl_u"><mxGeometry y="148" width="270" height="24" as="geometry" /></mxCell>
         <mxCell id="u_6" value="    activo : boolean" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="tbl_u"><mxGeometry y="172" width="270" height="24" as="geometry" /></mxCell>
         <mxCell id="u_7" value="    creadoEn / actualizadoEn : timestamp" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="tbl_u"><mxGeometry y="196" width="270" height="24" as="geometry" /></mxCell>
@@ -30,7 +30,7 @@
         <mxCell id="g_3" value="    descripcion : string" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="tbl_g"><mxGeometry y="100" width="270" height="24" as="geometry" /></mxCell>
         <mxCell id="g_4" value="    estado : ACTIVO | INACTIVO" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="tbl_g"><mxGeometry y="124" width="270" height="24" as="geometry" /></mxCell>
         <mxCell id="g_5" value="FK  instructorUids : string[]" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;fontStyle=2;" vertex="1" parent="tbl_g"><mxGeometry y="148" width="270" height="24" as="geometry" /></mxCell>
-        <mxCell id="g_6" value="    creadoEn : timestamp" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="tbl_g"><mxGeometry y="172" width="270" height="24" as="geometry" /></mxCell>
+        <mxCell id="g_6" value="    creadoEn / actualizadoEn : timestamp" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="tbl_g"><mxGeometry y="172" width="270" height="24" as="geometry" /></mxCell>
 
         <!-- SESION_FORMACION -->
         <mxCell id="tbl_s" value="SESION_FORMACION (sessions)" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
@@ -47,7 +47,7 @@
         <mxCell id="s_8" value="    qrToken : string" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="tbl_s"><mxGeometry y="220" width="310" height="24" as="geometry" /></mxCell>
         <mxCell id="s_9" value="    duracionMinutos : int" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="tbl_s"><mxGeometry y="244" width="310" height="24" as="geometry" /></mxCell>
         <mxCell id="s_10" value="    qrExpiresAt : timestamp" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="tbl_s"><mxGeometry y="268" width="310" height="24" as="geometry" /></mxCell>
-        <mxCell id="s_11" value="    creadaEn / cerradaEn : timestamp" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="tbl_s"><mxGeometry y="292" width="310" height="24" as="geometry" /></mxCell>
+        <mxCell id="s_11" value="    creadaEn / actualizadoEn / cerradaEn : timestamp" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=8;" vertex="1" parent="tbl_s"><mxGeometry y="292" width="310" height="24" as="geometry" /></mxCell>
 
         <!-- INSCRIPCION -->
         <mxCell id="tbl_i" value="INSCRIPCION (enrollments)" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
