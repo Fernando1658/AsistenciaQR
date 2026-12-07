@@ -1,7 +1,7 @@
 # Especificación de Requisitos de Software (SRS) — AsistenciaQR
 
 > **Archivo:** `docs/01-analisis/requisitos/SRS.md`  
-> **Versión:** `1.0` (Correspondiente al hito `0.1.0` — Semana 1)  
+> **Versión:** `1.1` (Correspondiente al hito `0.1.2` — Semana 1 Auditada y Reconstruida)  
 > **Nota metodológica:** Este documento adopta como referencia las buenas prácticas de estructuración de **ISO/IEC/IEEE 29148** para la especificación de requisitos; no constituye ni afirma una certificación formal ni el cumplimiento de una auditoría externa de dicha norma.
 
 ---
@@ -32,7 +32,12 @@ Definir de forma clara, completa, consistente y verificable los requisitos funci
 - [Reglas de Negocio](../reglas-negocio.md)
 - [Historias de Usuario](../historias-usuario.md)
 - [Catálogo de Casos de Uso](../../02-modelado/casos-uso/catalogo-casos-uso.md)
+- [Modelo de Datos](../../02-modelado/modelo-datos/modelo-datos.md)
+- [Diccionario de Datos](../../02-modelado/diccionario-datos.md)
+- [Matriz Maestra de Trazabilidad](../../02-modelado/trazabilidad.md)
 - [Arquitectura de Software](../../03-arquitectura/arquitectura-software.md)
+- [Diseño de Interfaz de Usuario](../../04-diseno/interfaz-usuario.md) y [Guía Visual](../../04-diseno/guia-visual.md)
+- [Plan de Pruebas](../../05-pruebas/plan-pruebas.md)
 
 ### 1.5. Descripción general del documento
 La Sección 2 describe el contexto operativo y los usuarios; la Sección 3 especifica los 28 requisitos funcionales con todos sus flujos y criterios de aceptación; la Sección 4 define los requisitos no funcionales en 10 atributos de calidad; las Secciones 5 a 9 detallan interfaces, datos, reglas de negocio, casos de uso, restricciones y supuestos; y las Secciones 10 a 12 consolidan trazabilidad, glosario y control de cambios.
@@ -132,7 +137,7 @@ Sistema distribuido cliente-BaaS compuesto por una aplicación Android nativa es
 | :--- | :--- |
 | **Identificador único** | `RF-04` |
 | **Nombre** | Autorización por rol, verificación de estado y edición de perfil propio |
-| **Descripción** | El sistema debe validar el rol (`ADMINISTRADOR`, `INSTRUCTOR`, `APRENDIZ`) y estado `activo == true` al autenticar y en cada operación, permitiendo al usuario consultar y editar sus datos básicos permitidos (nombre y teléfono opcional). |
+| **Descripción** | El sistema debe permitir validar el rol (`ADMINISTRADOR`, `INSTRUCTOR`, `APRENDIZ`) y estado `activo == true` al autenticar y en cada operación, permitiendo al usuario consultar y editar sus datos básicos permitidos (nombre completo) en `P-14 · Mi Perfil`. |
 | **Actor relacionado** | Usuario Autenticado |
 | **Prioridad** | Alta (`Must`) |
 | **Precondiciones** | Usuario autenticado en Firebase Auth con documento `users/{uid}`. |
@@ -147,14 +152,14 @@ Sistema distribuido cliente-BaaS compuesto por una aplicación Android nativa es
 | :--- | :--- |
 | **Identificador único** | `RF-05` |
 | **Nombre** | Registro y administración de usuarios y asignación de roles |
-| **Descripción** | El Administrador debe poder registrar nuevos usuarios, listar/filtrar usuarios, cambiar su rol (`ADMINISTRADOR`, `INSTRUCTOR`, `APRENDIZ`) y habilitar o deshabilitar cuentas (`activo`). |
+| **Descripción** | El Administrador debe poder registrar nuevos usuarios, listar/filtrar usuarios, cambiar su rol (`ADMINISTRADOR`, `INSTRUCTOR`, `APRENDIZ`) y habilitar o deshabilitar cuentas (`activo`), respetando el mecanismo de provisión Auth definido en `DP-01` (Cloud Function / instancia secundaria Auth o pre-registro controlado). |
 | **Actor relacionado** | `ADMINISTRADOR` |
 | **Prioridad** | Alta (`Must`) |
 | **Precondiciones** | Usuario autenticado con rol `ADMINISTRADOR` activo. |
-| **Postcondiciones** | Usuario registrado o actualizado en `users/{uid}` respetando `RN-03` (correo y documento únicos). |
-| **Flujo principal** | 1. Admin abre *"Gestión de Usuarios"*.<br/>2. Crea o selecciona un usuario.<br/>3. Define nombre, correo, documento, rol y estado activo.<br/>4. Valida unicidad y guarda cambios. |
+| **Postcondiciones** | Usuario registrado o actualizado en `users/{uid}` (y en Firebase Auth según `DP-01`) respetando `RN-03` (correo y documento únicos). |
+| **Flujo principal** | 1. Admin abre *"Gestión de Usuarios"*.<br/>2. Crea o selecciona un usuario.<br/>3. Define nombre, correo, documento, rol y estado activo.<br/>4. Valida unicidad (`unique_documents/{documento}`) y guarda cambios registrando auditoría si cambia rol o estado. |
 | **Flujos alternativos** | **FA-01:** Filtra listado de usuarios por rol, nombre o documento. |
-| **Excepciones** | **EX-01:** Documento o correo duplicado → rechaza operación.<br/>**EX-02:** Admin intenta desactivar su propia cuenta activa → bloqueado para evitar bloqueo total del sistema. |
+| **Excepciones** | **EX-01:** Documento o correo duplicado → rechaza operación.<br/>**EX-02:** Admin intenta desactivar su propia cuenta activa o degradar su propio rol (`RN-16`) → bloqueado para evitar bloqueo total del sistema. |
 | **Criterios de aceptación** | Al desactivar un usuario (`activo = false`), este pierde acceso inmediato y no puede volver a iniciar sesión ni registrar asistencias. |
 
 ---
@@ -170,7 +175,7 @@ Sistema distribuido cliente-BaaS compuesto por una aplicación Android nativa es
 | **Actor relacionado** | `ADMINISTRADOR` |
 | **Prioridad** | Alta (`Must`) |
 | **Precondiciones** | Rol `ADMINISTRADOR` activo. |
-| **Postcondiciones** | Usuario creado con `rol = INSTRUCTOR` y metadatos profesionales registrados. |
+| **Postcondiciones** | Usuario creado en `users` (con provisión Auth según `DP-01`) con `rol = INSTRUCTOR`, `activo = true` y metadatos profesionales registrados. |
 | **Flujo principal** | 1. Admin abre *"Instructores → Nuevo"*.<br/>2. Ingresa datos obligatorios y especialidad.<br/>3. Sistema valida formato y unicidad.<br/>4. Guarda perfil de instructor. |
 | **Flujos alternativos** | **FA-01:** Promueve un usuario existente asignándole rol `INSTRUCTOR` desde `RF-05`. |
 | **Excepciones** | **EX-01:** Campos vacíos o correo/documento duplicado → error de validación específico. |
@@ -219,7 +224,7 @@ Sistema distribuido cliente-BaaS compuesto por una aplicación Android nativa es
 | **Actor relacionado** | `ADMINISTRADOR` |
 | **Prioridad** | Alta (`Must`) |
 | **Precondiciones** | Rol `ADMINISTRADOR` activo. |
-| **Postcondiciones** | Usuario registrado con `rol = APRENDIZ` y `activo = true`. |
+| **Postcondiciones** | Usuario registrado en `users` (con provisión Auth según `DP-01`) con `rol = APRENDIZ` y `activo = true`. |
 | **Flujo principal** | 1. Admin abre *"Aprendices → Nuevo"*.<br/>2. Diligencia nombre, documento y correo.<br/>3. Sistema valida campos y unicidad.<br/>4. Guarda en Firestore (y opcionalmente matricula en un grupo). |
 | **Flujos alternativos** | **FA-01:** Registro directo desde la vista de integrantes de un grupo. |
 | **Excepciones** | **EX-01:** Documento duplicado o correo inválido → error claro en formulario. |
@@ -298,7 +303,7 @@ Sistema distribuido cliente-BaaS compuesto por una aplicación Android nativa es
 | **Actor relacionado** | `ADMINISTRADOR` |
 | **Prioridad** | Media (`Should`) |
 | **Precondiciones** | Grupo existente. |
-| **Postcondiciones** | Datos actualizados; si pasa a `INACTIVO`, no permite crear nuevas sesiones (`RN-06`). |
+| **Postcondiciones** | Datos actualizados en `groups/{groupId}` con `actualizadoEn = serverTimestamp()`; si pasa a `INACTIVO`, no permite crear nuevas sesiones (`RN-06`). |
 | **Flujo principal** | 1. Admin selecciona *"Editar"* o *"Cambiar estado"* en un grupo.<br/>2. Modifica campos o confirma desactivación.<br/>3. Sistema guarda cambios en `groups/{groupId}`. |
 | **Flujos alternativos** | **FA-01:** Reactivar un grupo previamente `INACTIVO`. |
 | **Excepciones** | **EX-01:** Nuevo `codigoFicha` ya asignado a otro grupo → rechazo de validación. |
@@ -347,7 +352,7 @@ Sistema distribuido cliente-BaaS compuesto por una aplicación Android nativa es
 | **Actor relacionado** | `INSTRUCTOR`, `ADMINISTRADOR` |
 | **Prioridad** | Alta (`Must`) |
 | **Precondiciones** | Sesión existente perteneciente al grupo del instructor (o Administrador). |
-| **Postcondiciones** | Estado actualizado en Firestore cumpliendo `RN-07`; si pasa a `CERRADA` o `CANCELADA`, se bloquea todo nuevo escaneo. |
+| **Postcondiciones** | Estado actualizado en Firestore (`actualizadoEn = serverTimestamp()`) cumpliendo `RN-07`; si pasa a `CERRADA` o `CANCELADA`, guarda `cerradaEn` y se bloquea todo nuevo escaneo. |
 | **Flujo principal** | 1. Actor selecciona sesión.<br/>2. Pulsa *"Iniciar"*, *"Editar"*, *"Cerrar sesión"* o *"Cancelar"*.<br/>3. Confirma acción crítica.<br/>4. Sistema actualiza estado y marca temporal (`cerradaEn`). |
 | **Flujos alternativos** | **FA-01:** Al cerrar sesión, habilita el enlace directo al resumen de presentes y ausentes. |
 | **Excepciones** | **EX-01:** Intento de reabrir sesión `CERRADA` o `CANCELADA` → rechazado por `Domain` y Security Rules. |
@@ -536,7 +541,7 @@ Sistema distribuido cliente-BaaS compuesto por una aplicación Android nativa es
 
 ---
 
-## 4. Requisitos No Funcionales (`RNF-01` a `RNF-20`)
+## 4. Requisitos No Funcionales (`RNF-01` a `RNF-24`)
 
 | Categoría | ID | Requisito medible / verificable |
 | :--- | :--- | :--- |
@@ -560,13 +565,17 @@ Sistema distribuido cliente-BaaS compuesto por una aplicación Android nativa es
 | **Privacidad** | `RNF-18` | Un aprendiz únicamente puede consultar sus propios datos personales y sus propios registros de asistencia; nunca tendrá acceso de lectura a documentos o listados de asistencia de otros aprendices. |
 | **Verificabilidad** | `RNF-19` | Todos los validadores, casos de uso críticos de asistencia y reglas de seguridad deben contar con pruebas automatizadas ejecutables antes de promover código a `QA` y `main`. |
 | **Portabilidad** | `RNF-20` | La configuración del proyecto Android debe aislar `google-services.json` y usar Gradle Version Catalogs (`libs.versions.toml`) para facilitar compilación reproducible en distintos equipos. |
+| **Verificabilidad** | `RNF-21` | Los validadores, máquinas de estado y casos de uso críticos de la capa `Domain` deben alcanzar una cobertura de pruebas unitarias JVM **>= 80%** antes de cerrar la Semana 4. |
+| **Escalabilidad** | `RNF-22` | Las consultas a Firestore que utilicen operadores `whereIn` deben particionarse automáticamente en lotes de **<= 30 elementos** (límite oficial de Firestore) y las listas extensas emplearán carga controlada o paginación. |
+| **Compatibilidad** | `RNF-23` | Todas las pantallas Compose deberán adaptarse sin solapamiento ni recorte de texto a tamaños compactos y medianos, soportando desplazamiento vertical en formularios con teclado visible (`imePadding`) y escalado de fuente del sistema hasta `1.3x`. |
+| **Confiabilidad** | `RNF-24` | El registro y validación de asistencia QR requerirá confirmación directa contra el servidor Firestore (`RN-18`), deshabilitando confirmaciones optimistas o encolamientos offline que pudieran validar códigos ya expirados. |
 
 ---
 
 ## 5. Interfaces Externas
 
 ### 5.1. Interfaces de Usuario (UI)
-Aplicación Android nativa con Jetpack Compose y Material 3. Paleta diferenciada por rol: Administrador (`#0F172A` / `#1E40AF`), Instructor (`#1D4ED8`) y Aprendiz (`#258d19`), detallada en [docs/04-diseno/guia-visual.md](../../04-diseno/guia-visual.md).
+Aplicación Android nativa con Jetpack Compose y Material 3. Paleta primaria diferenciada por rol: Administrador (`#1E3A8A`, con texto neutro oscuro `#0F172A`), Instructor (`#1D4ED8`) y Aprendiz (`#258d19`), detallada en [docs/04-diseno/guia-visual.md](../../04-diseno/guia-visual.md).
 
 ### 5.2. Interfaces de Hardware
 - **Cámara trasera del dispositivo Android:** Accedida mediante `CameraX` (`camera-camera2`, `camera-lifecycle`, `camera-view`) con control de enfoque automático y linterna/flash para lectura QR.
@@ -586,24 +595,25 @@ Todas las interacciones cliente–servidor operan sobre **HTTPS / TLS 1.2+** med
 ## 6. Requisitos de Datos
 
 ### 6.1. Información almacenada y entidades principales
-`USUARIO` (con especializaciones lógicas de Administrador, Instructor y Aprendiz), `GRUPO`, `INSCRIPCION` (aprendices por grupo), `SESION_FORMACION` (incluyendo atributos de QR y vigencia), `ASISTENCIA` y `AUDITORIA` (`audit_logs`).
+`USUARIO` (`users`), `GRUPO` (`groups`), `INSCRIPCION` (`enrollments`), `SESION_FORMACION` (`sessions`), `ASISTENCIA` (`attendances`), `AUDITORIA` (`audit_logs`) y colecciones auxiliares de unicidad (`unique_documents`, `group_codes`).
 
 ### 6.2. Relaciones, restricciones y validaciones
-- Un `GRUPO` tiene 1 o más `INSTRUCTOR` responsables y 0..N `APRENDIZ` inscritos mediante `INSCRIPCION` (`{groupId}_{aprendizUid}`).
+- Un `GRUPO` tiene 1 o más `INSTRUCTOR` responsables (`instructorUids`) y 0..N `APRENDIZ` inscritos mediante `INSCRIPCION` (`{groupId}_{aprendizUid}`).
 - Un `GRUPO` programa 0..N `SESION_FORMACION`.
 - Cada `SESION_FORMACION` registra 0..N `ASISTENCIA`, con unicidad estricta `(sessionId, aprendizUid)` implementada mediante ID determinista `{sessionId}_{aprendizUid}`.
+- `GRUPO` y `SESION_FORMACION` mantienen marca temporal `actualizadoEn` ante ediciones o cambios de estado.
 - Validaciones previas en `Domain` (correos RFC, documentos no vacíos, `duracionMinutos` en `[1..60]`, fechas coherentes) y en Security Rules de servidor.
 
 *(Detalle completo en [Modelo de Datos](../../02-modelado/modelo-datos/modelo-datos.md) y [Diccionario de Datos](../../02-modelado/diccionario-datos.md)).*
 
 ### 6.3. Políticas de conservación
-- **Grupos y usuarios:** Se aplica desactivación lógica (`activo = false` / `estado = INACTIVO`) cuando existan sesiones o asistencias asociadas, conservando integridad referencial para auditoría y reportes históricos.
-- **Asistencias y auditoría:** Registros históricos inmutables durante el ciclo formativo; solo el Administrador puede gestionar políticas de depuración o archivo al finalizar periodos académicos.
+- **Usuarios y grupos con historial:** Se aplica desactivación lógica (`activo = false` en `users` / `estado = INACTIVO` en `groups`) cuando existan sesiones o asistencias asociadas (`RN-06`, `RN-17`), conservando integridad referencial para auditoría y reportes históricos.
+- **Asistencias y auditoría:** Registros históricos inmutables durante el ciclo formativo (`RN-12`); solo el Administrador puede gestionar políticas de depuración o archivo al finalizar periodos académicos.
 
 ---
 
 ## 7. Reglas de Negocio
-Las 15 reglas de negocio (`RN-01` a `RN-15`) que rigen permisos, estados, tiempos de QR, cálculo de ausencias, prevención de duplicados y limitaciones anti-suplantación se detallan en [reglas-negocio.md](../reglas-negocio.md).
+Las 18 reglas de negocio (`RN-01` a `RN-18`) que rigen permisos, estados, unicidad, tiempos de QR, cálculo de ausencias, prevención de duplicados y limitaciones anti-suplantación se detallan en [reglas-negocio.md](../reglas-negocio.md).
 
 ---
 
@@ -636,10 +646,21 @@ Consolidados en las secciones `2.5` y `2.6` de este SRS y en las decisiones pend
 ---
 
 ## 11. Glosario
-- **Asistencia válida:** Registro creado en `attendances/{sessionId}_{aprendizUid}` cumpliendo autenticación, rol `APRENDIZ`, inscripción activa, sesión `ACTIVA`, token vigente y tiempo límite en servidor.
+- **Administrador (`ADMINISTRADOR`):** Rol con autoridad global sobre usuarios, roles, instructores, aprendices, grupos, supervisión y auditoría.
+- **Aprendiz (`APRENDIZ`):** Rol estudiantil autorizado para escanear códigos QR de sus grupos con inscripción activa y consultar su propio historial.
+- **Asistencia válida:** Registro creado en `attendances/{sessionId}_{aprendizUid}` cumpliendo autenticación, rol `APRENDIZ` activo, inscripción activa, sesión `ACTIVA`, token vigente y tiempo límite en servidor (`request.time <= qrExpiresAt`).
 - **Ausencia:** Inasistencia detectada al finalizar una sesión (`CERRADA`) para todo aprendiz con inscripción `ACTIVA` en el grupo que no figure en `attendances` de dicha sesión.
+- **Clave determinista:** Identificador de documento en Firestore construido concatenando claves primarias (ej. `{sessionId}_{aprendizUid}`) para garantizar unicidad e idempotencia sin condiciones de carrera.
+- **Código QR v1:** Código QR cuyo contenido es un objeto JSON versionado (`v: 1`, `sessionId`, `groupId`, `qrToken`) generado por ZXing Core y decodificado por ML Kit.
+- **Firebase App Check:** Servicio de seguridad que valida que las solicitudes a Firebase provienen de la aplicación legítima instalada (Play Integrity / Debug Provider).
 - **Grupo de formación:** Cohorte, ficha o curso académico que agrupa instructores responsables, aprendices matriculados y sesiones de clase.
-- **Token QR (`qrToken`):** Cadena aleatoria única por emisión que vincula un código QR impreso en pantalla con el estado vigente en Firestore.
+- **Inscripción (`INSCRIPCION`):** Relación de matrícula entre un aprendiz y un grupo (`ACTIVA` o `INACTIVA`).
+- **Instructor (`INSTRUCTOR`):** Rol docente asignado a uno o más grupos para programar/activar sesiones, proyectar QR y consultar reportes de sus grupos.
+- **RBAC (*Role-Based Access Control*):** Control de acceso que restringe lectura y escritura según el rol verificado en servidor.
+- **Security Rules:** Reglas declarativas ejecutadas en los servidores de Cloud Firestore para autorizar o denegar peticiones independientemente del cliente Android.
+- **Sesión de formación:** Encuentro académico asociado a un grupo e instructor responsable, con ciclo de vida controlado (`PROGRAMADA`, `ACTIVA`, `CERRADA`, `CANCELADA`).
+- **Token QR (`qrToken`):** Cadena aleatoria única por emisión (UUID) que vincula un código QR impreso en pantalla con el estado vigente en Firestore.
+- **TTL (*Time To Live*):** Periodo de validez temporal del QR (`1..60` minutos, por defecto `5` min) contado hasta `qrExpiresAt`.
 
 ---
 
@@ -648,3 +669,4 @@ Consolidados en las secciones `2.5` y `2.6` de este SRS y en las decisiones pend
 | Versión | Fecha | Autor | Descripción del cambio |
 | :---: | :---: | :--- | :--- |
 | `1.0` | `2026-12-03` | Equipo AsistenciaQR | Redacción inicial completa del SRS desde cero para el proyecto reconstruido (3 roles, 28 RF, 20 RNF, trazabilidad y 12 secciones). |
+| `1.1` | `2026-12-07` | Equipo AsistenciaQR (Auditoría) | Alineación de paleta Admin (`#1E3A8A`), detalle de provisión Auth (`DP-01`), unicidad en Firestore (`RN-03`), `actualizadoEn` en grupos/sesiones, incorporación de `RNF-21`–`RNF-24`, `RN-16`–`RN-18`, referencias completas y ampliación del glosario. |
