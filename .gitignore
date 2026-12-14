@@ -60,6 +60,15 @@ ui-debug.log
 *.pem
 *.p12
 
+# Backend Node.js & Firebase Emulator
+node_modules/
+**/node_modules/
+backend/functions/lib/
+backend/.firebaserc
+firebase-export-*/
+firestore-debug.log*
+ui-debug.log*
+
 # OS-specific files
 .DS_Store
 Thumbs.db
