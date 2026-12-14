@@ -1,7 +1,7 @@
 # Diccionario de Datos — AsistenciaQR
 
 > **Archivo:** `docs/02-modelado/diccionario-datos.md`  
-> **Versión:** `0.1.2` (Semana 1 — Modelado Auditado y Reconstruido)  
+> **Versión:** `0.2.0` (Semana 2 — Diccionario Sincronizado con `firestore.rules` y `firestore.indexes.json`)  
 > **Modelo asociado:** [`modelo-datos/modelo-datos.md`](modelo-datos/modelo-datos.md)
 
 ---
@@ -121,7 +121,7 @@ Bitácora inmutable de eventos sensibles (`RF-28`, `RN-12`).
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- | :--- |
 | `logId` | Identificador único del evento | `String` | Sí | PK (ID autogenerado) | Inmutable | N/A | `"log_992103ab"` |
 | `actorUid` | UID del usuario que ejecutó la acción | `String` | Sí | Not Null | Igual a `request.auth.uid` en Rules | FK → `users.uid` | `"uAdmin01"` |
-| `accion` | Código estándar del evento | `String` | Sí | Enum controlado (`USER_CREATED`, `ROLE_CHANGED`, `USER_STATUS_CHANGED`, `GROUP_STATUS_CHANGED`, `SESSION_CLOSED`, `SESSION_CANCELLED`) | Lista blanca en `Domain` y Rules | N/A | `"ROLE_CHANGED"` |
+| `accion` | Código estándar del evento | `String` | Sí | Enum controlado (`USER_CREATED`, `USER_UPDATED`, `ROLE_CHANGED`, `USER_STATUS_CHANGED`, `GROUP_CREATED`, `GROUP_UPDATED`, `GROUP_STATUS_CHANGED`, `INSTRUCTOR_ASSIGNED`, `ENROLLMENT_CHANGED`, `SESSION_CREATED`, `SESSION_ACTIVATED`, `SESSION_QR_REGENERATED`, `SESSION_CLOSED`, `SESSION_CANCELLED`) | Lista blanca en `Domain`, `services.ts` y `firestore.rules` | N/A | `"ROLE_CHANGED"` |
 | `entidadTipo` | Categoría de recurso afectado | `String` | Sí | `USER \| GROUP \| SESSION \| ENROLLMENT` | Enum válido | N/A | `"USER"` |
 | `entidadId` | Identificador del documento afectado | `String` | Sí | Not Null | No vacío | Referencia polimórfica | `"uIns01"` |
 | `detalle` | Resumen descriptivo legible sin secretos | `String` | No | `0..300` chars | Sin correos sensibles completos/contraseñas | N/A | `"Cambio de rol APRENDIZ -> INSTRUCTOR"` |
@@ -140,8 +140,9 @@ Bitácora inmutable de eventos sensibles (`RF-28`, `RN-12`).
 
 ---
 
-## 10. Índices Compuestos Planificados (Cloud Firestore)
-1. **`sessions`:** `(groupId ASC, inicioProgramado DESC)` y `(instructorUid ASC, inicioProgramado DESC)`.
-2. **`attendances`:** `(aprendizUid ASC, registradoEn DESC)`, `(groupId ASC, registradoEn DESC)` y `(sessionId ASC, registradoEn ASC)`.
-3. **`enrollments`:** `(aprendizUid ASC, estado ASC)` y `(groupId ASC, estado ASC)`.
-4. **`audit_logs`:** `(entidadTipo ASC, creadoEn DESC)` y `(creadoEn DESC)`.
+## 10. Índices Compuestos Implementados (`backend/firestore.indexes.json`)
+1. **`users`:** `(rol ASC, activo ASC)`.
+2. **`sessions`:** `(groupId ASC, inicioProgramado DESC)`, `(groupId ASC, estado ASC, inicioProgramado DESC)` y `(instructorUid ASC, inicioProgramado DESC)`.
+3. **`attendances`:** `(aprendizUid ASC, registradoEn DESC)`, `(aprendizUid ASC, groupId ASC, registradoEn DESC)`, `(groupId ASC, registradoEn DESC)` y `(sessionId ASC, registradoEn ASC)`.
+4. **`enrollments`:** `(aprendizUid ASC, estado ASC)` y `(groupId ASC, estado ASC)`.
+5. **`audit_logs`:** `(entidadTipo ASC, creadoEn DESC)` y `(accion ASC, creadoEn DESC)`.

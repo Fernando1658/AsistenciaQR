@@ -1,0 +1,17 @@
+{
+  "name": "asistenciaqr-backend-tests",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:unit": "node --test validators.unit.test.mjs",
+    "test:rules": "firebase emulators:exec --project asistenciaqr-rules-test --config ../firebase.json --only firestore \"node --test firestore.rules.test.mjs\"",
+    "test:services": "firebase emulators:exec --project asistenciaqr-rules-test --config ../firebase.json --only auth,firestore \"node --test backend.services.test.mjs\"",
+    "test": "npm run test:unit && firebase emulators:exec --project asistenciaqr-rules-test --config ../firebase.json --only auth,firestore \"node --test --test-concurrency=1 firestore.rules.test.mjs backend.services.test.mjs\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.0.0",
+    "firebase-tools": "^15.0.0"
+  }
+}
