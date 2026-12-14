@@ -1,7 +1,7 @@
 # Política de Control de Versiones y Ramas — AsistenciaQR
 
 > **Archivo:** `docs/06-gestion/control-versiones.md`  
-> **Versión:** `0.1.2`
+> **Versión:** `0.2.0`
 
 ---
 
@@ -30,7 +30,7 @@ Formato: `<tipo>(<alcance opcional>): <descripción imperativa en español>`
 - **`v0.1.0`** *(Semana 1 inicial)*: Línea base documental completa.
 - **`v0.1.1`** *(Histórico `7bb7fe3`)*: Exportación de documentación a `documentacion/` (`md`, `word`, `pdf`).
 - **`v0.1.2`** *(Cierre Semana 1 Auditada)*: Auditoría, reconstrucción documental, alineación UML/datos/arquitectura/UI/QA y sincronización de `CHANGELOG.md` y etiquetas.
-- **`v0.2.0`** *(Semana 2)*: Implementación y validación del Backend Firebase + Security Rules.
+- **`v0.2.0`** *(Cierre Semana 2 — Actual)*: Implementación, pruebas automatizadas (`21/21` en Firebase Emulator) y documentación técnica del Backend Firebase (`Auth`, `Cloud Firestore`, `Security Rules`, `12` índices compuestos y `12` servicios `Cloud Functions v2`).
 - **`v0.3.0`** *(Semana 3)*: Implementación de la aplicación Android nativa integrada con Firebase y lector/generador QR.
 - **`v0.3.x`** *(Semana 4)*: Parches y correcciones durante ciclo de pruebas y regresión.
 - **`v1.0.0`** *(Cierre Semana 4)*: Versión estable MVP validada, documentada y empaquetada para entrega.

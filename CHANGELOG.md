@@ -4,6 +4,17 @@ Todas las modificaciones relevantes de **AsistenciaQR** se documentan siguiendo 
 
 ---
 
+## [0.2.0] - 2026-12-14 — Semana 2: Configuración e Implementación del Backend Firebase
+
+### Agregado
+- **Configuración del Proyecto Firebase (`backend/firebase.json`, `backend/.firebaserc.example`, `backend/README.md`):** Configuración de Cloud Firestore, Cloud Functions v2 (Node.js 20 + TypeScript) y Firebase Local Emulator Suite (Auth `:9099`, Firestore `:8080`, Functions `:5001`, UI `:4000`), excluyendo secretos y artefactos compilados en `.gitignore`.
+- **Reglas de Seguridad e Índices Compuestos (`backend/firestore.rules`, `backend/firestore.indexes.json`):** Implementación declarativa RBAC para los 3 roles (`ADMINISTRADOR`, `INSTRUCTOR`, `APRENDIZ`) sobre las 8 colecciones (`users`, `unique_documents`, `groups`, `group_codes`, `enrollments`, `sessions`, `attendances`, `audit_logs`), optimizando el presupuesto de registro de asistencia QR a `<= 4` lecturas cacheadas (`RNF-12`, `CP-PERF-03`) y definiendo `12` índices compuestos.
+- **Servicios Transaccionales y Cloud Functions v2 (`backend/functions/src/`):** Módulos tipados (`types.ts`, `validators.ts`, `services.ts`, `index.ts`) con 12 endpoints `onCall` y App Check configurable (`DP-01`, `DP-02`, `DP-03`): gestión de usuarios/roles/estados sincronizada con Firebase Auth (`RN-16`, `RN-17`), grupos con código único e inactivación lógica (`RN-03`, `RN-06`), asignación de instructores (`RN-04`), matrícula determinista de aprendices (`RN-05`), sesiones y rotación/expiración de tokens QR (`RN-07`–`RN-09`), registro atómico anti-duplicados (`RN-10`), reporte nominal de presentes/ausentes/porcentaje con particionamiento `whereIn <= 30` (`RN-11`, `RNF-22`), estadísticas globales (`RF-27`) y semilla `backend/scripts/seed-emulator.mjs`.
+- **Suites de Pruebas Automatizadas y Evidencias (`backend/tests/`, `docs/05-pruebas/resultados/resultados-semana-2-backend.md`):** `21` pruebas automatizadas ejecutadas y aprobadas al `100%` (`7` unitarias de validadores, `12` de Firestore Security Rules y `2` flujos integrales E2E sobre emuladores de Auth y Firestore).
+- **Documentación Técnica y Sincronización Multi-Formato (`docs/03-arquitectura/servicios-backend.md`, `documentacion/`):** Contratos completos de colecciones, reglas, endpoints y códigos `HttpsError`, actualización de `ADR-002`, `arquitectura-software.md`, `diagrama-despliegue.drawio`, `diccionario-datos.md`, `trazabilidad.md`, `matriz-pruebas.md`, `matriz-riesgos.md`, `cronograma.md`, `control-cambios.md` y regeneración en `documentacion/{md,word,pdf}`.
+
+---
+
 ## [0.1.2] - 2026-12-07 — Semana 1: Auditoría, Validación y Reconstrucción Integral
 
 ### Corregido
