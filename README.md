@@ -2,7 +2,7 @@
 
 Aplicación móvil **Android nativa en Kotlin** con **Jetpack Compose** y **Firebase** para el control integral de asistencia educativa mediante **códigos QR temporales**.
 
-> **Estado actual:** `v0.1.2` — **Semana 1: Análisis, Requisitos y Diseño del Proyecto** (auditada, validada y reconstruida integralmente con trazabilidad completa).
+> **Estado actual:** `v0.2.0` — **Semana 2: Configuración e Implementación del Backend Firebase** (completada y verificada al 100% con `21/21` pruebas automatizadas en Firebase Local Emulator Suite; en espera de autorización para Semana 3).
 
 ---
 
@@ -14,59 +14,50 @@ Construir desde cero una solución móvil nativa en Android que permita administ
 
 ## 2. Perfiles del Sistema
 
-- **Administrador (`ADMINISTRADOR`):** Gestiona usuarios y roles, registra instructores y aprendices, administra grupos de formación, consulta estadísticas globales, reportes generales y supervisa el sistema.
+- **Administrador (`ADMINISTRADOR`):** Gestiona usuarios y roles, registra instructores y aprendices, administra grupos de formación, consulta estadísticas globales, reportes generales y supervisa la bitácora de auditoría.
 - **Instructor (`INSTRUCTOR`):** Consulta sus grupos asignados, crea/administra sesiones de formación, genera y renueva códigos QR temporales, supervisa asistencia en vivo y consulta reportes e inasistencias de sus grupos.
 - **Aprendiz (`APRENDIZ`):** Consulta sus grupos inscritos y sesiones programadas, escanea códigos QR con la cámara del dispositivo, recibe confirmación o rechazo detallado y consulta su historial y porcentaje personal de asistencia.
 
 ---
 
-## 3. Stack Tecnológico Planificado
+## 3. Stack Tecnológico
 
 | Capa / Área | Tecnología | Propósito |
 | :--- | :--- | :--- |
-| **Lenguaje** | Kotlin | Desarrollo nativo Android tipado seguro y corrutinas |
-| **UI / UX** | Jetpack Compose + Material Design 3 | Interfaces declarativas, accesibles y reactivas |
+| **Lenguaje Móvil** | Kotlin | Desarrollo nativo Android tipado seguro y corrutinas |
+| **UI / UX** | Jetpack Compose + Material Design 3 | Interfaces declarativas, accesibles y reactivas (Semana 3) |
 | **Arquitectura** | MVVM + Clean Architecture (`Presentation` / `Domain` / `Data`) | Separación estricta de responsabilidades, SOLID y testabilidad |
-| **Navegación** | Navigation Compose | Enrutamiento tipado con guardias de rol |
-| **Inyección de Dependencias** | Hilt (evaluado en `ADR-005`) | Desacoplamiento entre ViewModels, casos de uso y repositorios |
-| **Escaneo QR** | CameraX (`1.7.0`) + Google ML Kit Barcode Scanning (`17.3.0`) | Lectura rápida y eficiente vinculada al ciclo de vida (`FORMAT_QR_CODE`) |
-| **Generación QR** | ZXing Core (`3.5.3`, `QRCodeWriter`) | Generación determinista de bitmaps QR de alto contraste |
-| **Backend / BaaS** | Firebase BoM `35.2.0` (Auth + Cloud Firestore + Security Rules) | Autenticación, persistencia en tiempo real y autorización en servidor |
-| **Lógica confiable / Protección** | Cloud Functions + Firebase App Check (evaluados en `ADR-002`) | Operaciones privilegiadas (gestión de usuarios/roles) y mitigación de abuso |
+| **Navegación e Inyección** | Navigation Compose + Hilt (`ADR-005`) | Enrutamiento con `RoleGuard` y desacoplamiento de dependencias |
+| **Escaneo / Generación QR** | CameraX (`1.7.0`) + ML Kit (`17.3.0`) / ZXing Core (`3.5.3`) | Lectura rápida `FORMAT_QR_CODE` y generación de bitmaps alto contraste |
+| **Backend BaaS (Implementado)** | Firebase Auth + Cloud Firestore + Security Rules v2 (`12` índices) | Autenticación JWT, persistencia en tiempo real y autorización RBAC en servidor |
+| **Servicios Servidor (Implementado)** | Cloud Functions v2 (Node.js 20 / TypeScript) + App Check configurable | `12` servicios `onCall` transaccionales con soporte dual Spark / Blaze (`ADR-002`) |
 
 ---
 
-## 4. Estructura Documental y del Repositorio
+## 4. Estructura del Repositorio
 
 ```text
 AsistenciaQR/
+├── backend/                               # Backend Firebase implementado y probado (Semana 2)
+│   ├── firebase.json                      # Configuración de Firestore, Functions v2 y Emuladores
+│   ├── .firebaserc.example                # Plantilla de alias de proyecto sin credenciales sensibles
+│   ├── firestore.rules                    # Reglas RBAC, validación QR, unicidad e inmutabilidad
+│   ├── firestore.indexes.json             # 12 índices compuestos de Cloud Firestore
+│   ├── README.md                          # Guía de instalación, pruebas y despliegue del backend
+│   ├── functions/                         # 12 Cloud Functions v2 en TypeScript (types, validators, services)
+│   ├── scripts/seed-emulator.mjs          # Script de carga inicial para emuladores locales
+│   └── tests/                             # 21 pruebas automatizadas (Unitarias + Rules + Integración)
 ├── config/
-│   └── google-services.example.json       # Plantilla de configuración sin credenciales reales
+│   └── google-services.example.json       # Plantilla Android sin claves reales
 ├── docs/                                  # Fuente documental y diagramas editables (.md, .drawio, .svg)
 │   ├── 01-analisis/                       # Visión, alcance, actores, SRS, HU y reglas de negocio
-│   │   ├── requisitos/SRS.md
-│   │   ├── vision-alcance.md
-│   │   ├── identificacion-actores.md
-│   │   ├── historias-usuario.md
-│   │   └── reglas-negocio.md
-│   ├── 02-modelado/                       # Casos de uso, diagramas UML, modelo/diccionario de datos
-│   │   ├── casos-uso/
-│   │   ├── diagramas-uml/
-│   │   ├── modelo-datos/
-│   │   ├── diccionario-datos.md
-│   │   └── trazabilidad.md
-│   ├── 03-arquitectura/                   # Arquitectura de software, diagramas y ADRs
-│   │   ├── arquitectura-software.md
-│   │   ├── diagramas/
-│   │   └── ADR/
-│   ├── 04-diseno/                         # Prototipos SVG, interfaz de usuario y guía visual
-│   │   ├── prototipos/
-│   │   ├── interfaz-usuario.md
-│   │   └── guia-visual.md
-│   ├── 05-pruebas/                        # Plan de pruebas, casos críticos, matriz y resultados
-│   ├── 06-gestion/                        # Cronograma, matriz de riesgos, control de cambios y versiones
-│   └── 07-manuales/                       # Preparado para manuales de Semana 4
-├── documentacion/                         # Documentación organizada por formato para lectura
+│   ├── 02-modelado/                       # Casos de uso, diagramas UML, modelo/diccionario y trazabilidad
+│   ├── 03-arquitectura/                   # Arquitectura, servicios-backend.md, diagramas y 5 ADRs
+│   ├── 04-diseno/                         # Prototipos SVG, interfaz de usuario y guía visual (#258d19 Aprendiz)
+│   ├── 05-pruebas/                        # Plan, casos críticos, matriz y resultados Semana 2
+│   ├── 06-gestion/                        # Cronograma, riesgos, control de cambios y versiones
+│   └── 07-manuales/                       # Preparado para manuales finales de Semana 4
+├── documentacion/                         # Espejo documental completo en 3 formatos
 │   ├── md/                                # Copias Markdown
 │   ├── pdf/                               # Documentos exportados en PDF
 │   └── word/                              # Documentos editables en Word (.docx)
@@ -78,28 +69,34 @@ AsistenciaQR/
 
 ---
 
-## 5. Flujo de Ramas y Versionamiento
+## 5. Ejecución y Verificación del Backend (Semana 2)
 
-Se mantienen obligatoriamente tres ramas principales sincronizadas bajo el flujo **`desarrollo → dev → QA → main`**:
+```powershell
+# 1. Compilar servicios TypeScript
+Set-Location backend/functions
+npm install
+npm run build
 
-- **`main`:** Versiones estables y verificadas (`v0.1.0`, etc.).
-- **`QA`:** Rama de validación y control de calidad previa a `main`.
-- **`dev`:** Rama principal de desarrollo e integración continua.
+# 2. Ejecutar las 21 pruebas automatizadas (Unitarias + Firestore Security Rules + Integración)
+Set-Location ../tests
+npm install
+npm test
+```
 
-Convenciones adoptadas:
-- **Commits:** Conventional Commits (`docs:`, `feat:`, `fix:`, `test:`, `refactor:`, `chore:`).
-- **Versionamiento:** Semantic Versioning (`MAJOR.MINOR.PATCH`), detallado en [docs/06-gestion/control-versiones.md](docs/06-gestion/control-versiones.md) y registrado en [CHANGELOG.md](CHANGELOG.md).
+Consulte el detalle completo de colecciones, reglas y endpoints en [`docs/03-arquitectura/servicios-backend.md`](docs/03-arquitectura/servicios-backend.md) y las evidencias de ejecución en [`docs/05-pruebas/resultados/resultados-semana-2-backend.md`](docs/05-pruebas/resultados/resultados-semana-2-backend.md).
 
 ---
 
-## 6. Cronograma de 4 Semanas
+## 6. Flujo de Ramas y Cronograma de 4 Semanas
+
+Se mantienen sincronizadas las tres ramas principales bajo el flujo **`desarrollo → dev → QA → main`**:
 
 | Semana | Etapa | Estado | Versión Hito |
 | :---: | :--- | :---: | :---: |
-| **1** | Análisis, Requisitos y Diseño del Proyecto | Completada y Auditada (`docs/`) | `0.1.2` |
-| **2** | Configuración e Implementación del Backend (Firebase) | Pendiente de autorización | `0.2.0` |
-| **3** | Desarrollo de la Aplicación Android (Kotlin + Compose) | Pendiente de autorización | `0.3.0` |
-| **4** | Pruebas, Validación y Entrega Estable | Pendiente de autorización | `1.0.0` |
+| **1** | Análisis, Requisitos y Diseño del Proyecto | Completada y Auditada | `v0.1.2` |
+| **2** | Configuración e Implementación del Backend (Firebase) | **Completada y Verificada (`backend/`)** | **`v0.2.0`** |
+| **3** | Desarrollo de la Aplicación Android (Kotlin + Compose) | Pendiente de autorización | `v0.3.0` |
+| **4** | Pruebas, Validación y Entrega Estable | Pendiente de autorización | `v1.0.0` |
 
 ---
 

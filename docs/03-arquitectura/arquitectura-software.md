@@ -1,8 +1,8 @@
 # Documento de Arquitectura de Software — AsistenciaQR
 
 > **Archivo:** `docs/03-arquitectura/arquitectura-software.md`  
-> **Versión:** `0.1.2` (Semana 1 — Arquitectura Auditada y Reconstruida)  
-> **Diagramas editables:** [`diagramas/arquitectura-componentes.drawio`](diagramas/arquitectura-componentes.drawio) · [`diagramas/diagrama-despliegue.drawio`](diagramas/diagrama-despliegue.drawio)
+> **Versión:** `0.2.0` (Semana 2 — Arquitectura Sincronizada con Implementación Backend)  
+> **Diagramas editables:** [`diagramas/arquitectura-componentes.drawio`](diagramas/arquitectura-componentes.drawio) · [`diagramas/diagrama-despliegue.drawio`](diagramas/diagrama-despliegue.drawio) · **Detalle Backend:** [`servicios-backend.md`](servicios-backend.md)
 
 ---
 
@@ -42,8 +42,8 @@ flowchart TB
     subgraph FB["Firebase BaaS (Google Cloud)"]
         AUTH["Firebase Authentication"]
         FS["Cloud Firestore + Security Rules"]
-        CF["Cloud Functions (Evaluada en DP-01/DP-02)"]
-        AC["App Check (Evaluado en DP-03)"]
+        CF["Cloud Functions v2 (12 Callable Services - DP-01/DP-02)"]
+        AC["App Check Configurable (Play Integrity / Debug - DP-03)"]
     end
 
     VM --> UC
@@ -159,7 +159,7 @@ Un código QR proyectado puede ser fotografiado y enviado a distancia dentro de 
 | ADR | Decisión | Estado |
 | :---: | :--- | :---: |
 | [`ADR-001`](ADR/ADR-001-arquitectura-mvvm-capas-compose.md) | Kotlin + Jetpack Compose + Clean MVVM (`Presentation / Domain / Data`) | Aceptada |
-| [`ADR-002`](ADR/ADR-002-firebase-auth-firestore-functions-appcheck.md) | Firebase Auth + Cloud Firestore + Rules + evaluación de Functions y App Check | Aceptada |
+| [`ADR-002`](ADR/ADR-002-firebase-auth-firestore-functions-appcheck.md) | Firebase Auth + Cloud Firestore + Rules + cierre dual Spark/Blaze de Functions y App Check | Aceptada e Implementada |
 | [`ADR-003`](ADR/ADR-003-lectura-qr-mlkit-camerax-y-generacion-zxing.md) | CameraX + ML Kit (`FORMAT_QR_CODE`) para lectura y ZXing Core para generación | Aceptada |
 | [`ADR-004`](ADR/ADR-004-modelo-tres-roles-y-limites-anti-suplantacion-qr.md) | Modelo RBAC de 3 roles y mitigaciones anti-suplantación QR | Aceptada |
 | [`ADR-005`](ADR/ADR-005-inyeccion-dependencias-hilt.md) | Inyección de dependencias con Hilt | Aceptada |

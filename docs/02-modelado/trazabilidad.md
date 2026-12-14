@@ -1,8 +1,8 @@
 # Matriz Maestra de Trazabilidad — AsistenciaQR
 
 > **Archivo:** `docs/02-modelado/trazabilidad.md`  
-> **Versión:** `0.1.2` (Semana 1 — Modelado y Trazabilidad Bidireccional Auditada)  
-> **Alcance Semana 1:** Requisito (`RF`/`RNF`) → Historia de Usuario (`HU`) → Caso de Uso (`CU`) → Reglas de Negocio (`RN`) → Diseño UI (`P-01`..`P-14`) → Componentes `Domain/Presentation/Data` planificados → Colecciones → Casos de Prueba (`CP-*`).
+> **Versión:** `0.2.0` (Semana 2 — Trazabilidad Actualizada con Reglas, Servicios y Pruebas Backend Ejecutadas)  
+> **Alcance Semana 2:** Requisito (`RF`/`RNF`) → Historia de Usuario (`HU`) → Caso de Uso (`CU`) → Reglas de Negocio (`RN`) → Diseño UI (`P-01`..`P-14`) → Backend implementado (`backend/`) y Componentes Android planificados → Colecciones → Casos de Prueba (`CP-*`).
 
 ---
 
@@ -56,13 +56,13 @@
 
 ---
 
-## 3. Verificación de Integridad de Cobertura (Semana 1)
+## 3. Verificación de Integridad de Cobertura (Semanas 1 y 2)
 
-| Criterio de Auditoría (Sección 11) | Resultado Verificado |
+| Criterio de Auditoría | Resultado Verificado |
 | :--- | :--- |
 | Requisitos funcionales sin Historia de Usuario | **0** (`RF-01`..`RF-28` ↔ `HU-01`..`HU-28`) |
 | Historias de Usuario sin Requisito asociado | **0** |
 | Casos de Uso sin Requisito relacionado | **0** (`CU-01`..`CU-28`, `CU-04b`, `CU-21b` trazados a `RF-*`) |
 | Pantallas UI sin respaldo funcional (`P-01`..`P-14`) | **0** (todas mapeadas en §1) |
-| Requisitos funcionales sin criterios de aceptación en SRS | **0** |
-| Requisitos funcionales sin caso de prueba planificado | **0** (100% cubiertos en `docs/05-pruebas/matriz-pruebas.md`) |
+| Colecciones de datos sin reglas de seguridad implementadas | **0** (`8/8` colecciones protegidas y probadas en `backend/firestore.rules`) |
+| Servicios backend y reglas sin pruebas automatizadas ejecutadas | **0** (`21/21` pruebas aprobadas en `docs/05-pruebas/resultados/resultados-semana-2-backend.md`) |
