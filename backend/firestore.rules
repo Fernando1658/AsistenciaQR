@@ -1,0 +1,386 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // Funciones auxiliares de identidad, estado y RBAC (RN-01, RN-02, RN-04, RN-05)
+    // Optimizadas con cache de get() por ruta para cumplir RNF-12 y CP-PERF-03 (<= 4 lecturas)
+    // =========================================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function currentUserDoc() {
+      return get(userPath(request.auth.uid));
+    }
+
+    function isActiveUser() {
+      return isSignedIn()
+        && currentUserDoc() != null
+        && currentUserDoc().data.activo == true;
+    }
+
+    function hasRole(role) {
+      return isActiveUser() && currentUserDoc().data.rol == role;
+    }
+
+    function isAdmin() {
+      return hasRole('ADMINISTRADOR');
+    }
+
+    function isInstructor() {
+      return hasRole('INSTRUCTOR');
+    }
+
+    function isLearner() {
+      return hasRole('APRENDIZ');
+    }
+
+    function groupPath(groupId) {
+      return /databases/$(database)/documents/groups/$(groupId);
+    }
+
+    function groupDoc(groupId) {
+      return get(groupPath(groupId));
+    }
+
+    function isInstructorOfGroup(groupId) {
+      return isInstructor()
+        && groupDoc(groupId) != null
+        && (request.auth.uid in groupDoc(groupId).data.instructorUids);
+    }
+
+    function enrollmentPath(groupId, uid) {
+      return /databases/$(database)/documents/enrollments/$(groupId + '_' + uid);
+    }
+
+    function enrollmentDoc(groupId, uid) {
+      return get(enrollmentPath(groupId, uid));
+    }
+
+    function isEnrolledActive(groupId) {
+      return isActiveUser()
+        && enrollmentDoc(groupId, request.auth.uid) != null
+        && enrollmentDoc(groupId, request.auth.uid).data.estado == 'ACTIVA';
+    }
+
+    function sessionPath(sessionId) {
+      return /databases/$(database)/documents/sessions/$(sessionId);
+    }
+
+    function sessionDoc(sessionId) {
+      return get(sessionPath(sessionId));
+    }
+
+    function validRoleValue(role) {
+      return role in ['ADMINISTRADOR', 'INSTRUCTOR', 'APRENDIZ'];
+    }
+
+    function validOptionalText(data, field, maxLen) {
+      return !(field in data)
+        || data[field] == null
+        || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    // =========================================================================
+    // 1. USUARIOS (users/{uid}) - RN-01, RN-02, RN-16, RN-17, RNF-18
+    // =========================================================================
+    match /users/{uid} {
+      // Un usuario autenticado puede leer su propio perfil (incluso para verificar si activo == false);
+      // un Aprendiz nunca puede listar ni leer datos personales de otros aprendices (RNF-18).
+      allow get: if isSignedIn() && (
+        request.auth.uid == uid
+        || isAdmin()
+        || isInstructor()
+        || (isLearner() && resource != null && resource.data.rol == 'INSTRUCTOR')
+      );
+
+      allow list: if isAdmin() || isInstructor();
+
+      allow create: if isAdmin()
+        && request.resource.data.uid == uid
+        && validRoleValue(request.resource.data.rol)
+        && request.resource.data.nombreCompleto is string
+        && request.resource.data.nombreCompleto.size() >= 3
+        && request.resource.data.nombreCompleto.size() <= 120
+        && request.resource.data.email is string
+        && request.resource.data.email.size() >= 5
+        && request.resource.data.email.size() <= 150
+        && request.resource.data.documento is string
+        && request.resource.data.documento.size() >= 5
+        && request.resource.data.documento.size() <= 20
+        && request.resource.data.documento.matches('^[A-Za-z0-9-]+$')
+        && validOptionalText(request.resource.data, 'especialidad', 100)
+        && request.resource.data.activo is bool;
+
+      allow update: if (
+        // El Administrador gestiona perfiles, roles y estados, pero no puede auto-bloquearse (RN-16)
+        isAdmin()
+        && validRoleValue(request.resource.data.rol)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.nombreCompleto is string
+        && request.resource.data.nombreCompleto.size() >= 3
+        && request.resource.data.nombreCompleto.size() <= 120
+        && request.resource.data.documento is string
+        && request.resource.data.documento.size() >= 5
+        && request.resource.data.documento.size() <= 20
+        && request.resource.data.documento.matches('^[A-Za-z0-9-]+$')
+        && validOptionalText(request.resource.data, 'especialidad', 100)
+        && request.resource.data.activo is bool
+        && (
+          request.auth.uid != uid
+          || (request.resource.data.activo == true && request.resource.data.rol == 'ADMINISTRADOR')
+        )
+      ) || (
+        // El propio usuario activo solo puede actualizar su nombreCompleto (y especialidad si es Instructor/Admin)
+        isActiveUser()
+        && request.auth.uid == uid
+        && (
+          (resource.data.rol in ['INSTRUCTOR', 'ADMINISTRADOR']
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nombreCompleto', 'especialidad', 'actualizadoEn']))
+          || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nombreCompleto', 'actualizadoEn'])
+        )
+        && request.resource.data.nombreCompleto is string
+        && request.resource.data.nombreCompleto.size() >= 3
+        && request.resource.data.nombreCompleto.size() <= 120
+        && validOptionalText(request.resource.data, 'especialidad', 100)
+      );
+
+      // Conservacion logica de usuarios con historial (RN-17)
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // 2. INDICES DETERMINISTAS DE UNICIDAD (RN-03)
+    // =========================================================================
+    match /unique_documents/{documento} {
+      allow get: if isAdmin();
+      allow list: if false;
+      allow create: if isAdmin()
+        && documento.matches('^[A-Za-z0-9-]+$')
+        && !exists(/databases/$(database)/documents/unique_documents/$(documento))
+        && request.resource.data.documento == documento
+        && request.resource.data.uid is string
+        && request.resource.data.uid.size() >= 1;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    match /group_codes/{codigoFicha} {
+      allow get: if isAdmin();
+      allow list: if false;
+      allow create: if isAdmin()
+        && codigoFicha.matches('^[A-Z0-9-]+$')
+        && !exists(/databases/$(database)/documents/group_codes/$(codigoFicha))
+        && request.resource.data.codigoFicha == codigoFicha
+        && request.resource.data.groupId is string
+        && request.resource.data.groupId.size() >= 1;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // =========================================================================
+    // 3. GRUPOS DE FORMACION (groups/{groupId}) - RN-04, RN-06
+    // =========================================================================
+    match /groups/{groupId} {
+      allow read: if isAdmin()
+        || (isInstructor() && request.auth.uid in resource.data.instructorUids)
+        || isEnrolledActive(groupId);
+
+      allow create: if isAdmin()
+        && request.resource.data.groupId == groupId
+        && request.resource.data.codigoFicha is string
+        && request.resource.data.codigoFicha.size() >= 3
+        && request.resource.data.codigoFicha.size() <= 30
+        && request.resource.data.codigoFicha.matches('^[A-Z0-9-]+$')
+        && request.resource.data.nombre is string
+        && request.resource.data.nombre.size() >= 3
+        && request.resource.data.nombre.size() <= 120
+        && validOptionalText(request.resource.data, 'descripcion', 300)
+        && request.resource.data.estado in ['ACTIVO', 'INACTIVO']
+        && request.resource.data.instructorUids is list;
+
+      allow update: if isAdmin()
+        && request.resource.data.groupId == resource.data.groupId
+        && request.resource.data.codigoFicha is string
+        && request.resource.data.codigoFicha.size() >= 3
+        && request.resource.data.codigoFicha.size() <= 30
+        && request.resource.data.codigoFicha.matches('^[A-Z0-9-]+$')
+        && request.resource.data.nombre is string
+        && request.resource.data.nombre.size() >= 3
+        && request.resource.data.nombre.size() <= 120
+        && validOptionalText(request.resource.data, 'descripcion', 300)
+        && request.resource.data.estado in ['ACTIVO', 'INACTIVO']
+        && request.resource.data.instructorUids is list;
+
+      // Integridad referencial: inactivacion logica en lugar de borrado fisico (RN-06)
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // 4. INSCRIPCIONES (enrollments/{groupId}_{aprendizUid}) - RN-05
+    // =========================================================================
+    match /enrollments/{enrollmentId} {
+      allow read: if isAdmin()
+        || (isActiveUser() && resource.data.aprendizUid == request.auth.uid)
+        || isInstructorOfGroup(resource.data.groupId);
+
+      allow create: if isAdmin()
+        && enrollmentId == (request.resource.data.groupId + '_' + request.resource.data.aprendizUid)
+        && request.resource.data.enrollmentId == enrollmentId
+        && request.resource.data.estado in ['ACTIVA', 'INACTIVA']
+        && groupDoc(request.resource.data.groupId) != null
+        && get(userPath(request.resource.data.aprendizUid)) != null
+        && get(userPath(request.resource.data.aprendizUid)).data.rol == 'APRENDIZ';
+
+      allow update: if isAdmin()
+        && request.resource.data.enrollmentId == resource.data.enrollmentId
+        && request.resource.data.groupId == resource.data.groupId
+        && request.resource.data.aprendizUid == resource.data.aprendizUid
+        && request.resource.data.estado in ['ACTIVA', 'INACTIVA'];
+
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // 5. SESIONES DE FORMACION (sessions/{sessionId}) - RN-04, RN-06, RN-07, RN-08, RN-09
+    // =========================================================================
+    function validSessionState(s) {
+      return s in ['PROGRAMADA', 'ACTIVA', 'CERRADA', 'CANCELADA'];
+    }
+
+    function validSessionTransition(prev, next) {
+      return (prev == 'PROGRAMADA' && next in ['PROGRAMADA', 'ACTIVA', 'CANCELADA'])
+        || (prev == 'ACTIVA' && next in ['ACTIVA', 'CERRADA', 'CANCELADA']);
+    }
+
+    match /sessions/{sessionId} {
+      allow read: if isAdmin()
+        || isInstructorOfGroup(resource.data.groupId)
+        || isEnrolledActive(resource.data.groupId);
+
+      allow create: if (isAdmin() || isInstructorOfGroup(request.resource.data.groupId))
+        && groupDoc(request.resource.data.groupId) != null
+        && groupDoc(request.resource.data.groupId).data.estado == 'ACTIVO'
+        && request.resource.data.instructorUid in groupDoc(request.resource.data.groupId).data.instructorUids
+        && request.resource.data.sessionId == sessionId
+        && request.resource.data.titulo is string
+        && request.resource.data.titulo.size() >= 3
+        && request.resource.data.titulo.size() <= 120
+        && validOptionalText(request.resource.data, 'descripcion', 300)
+        && request.resource.data.duracionMinutos is int
+        && request.resource.data.duracionMinutos >= 1
+        && request.resource.data.duracionMinutos <= 60
+        && request.resource.data.estado in ['PROGRAMADA', 'ACTIVA']
+        && request.resource.data.finProgramado > request.resource.data.inicioProgramado
+        && (
+          request.resource.data.estado != 'ACTIVA'
+          || (
+            request.resource.data.qrToken is string
+            && request.resource.data.qrToken.size() >= 16
+            && request.resource.data.qrExpiresAt is timestamp
+            && request.resource.data.qrExpiresAt > request.time
+          )
+        );
+
+      allow update: if (isAdmin() || isInstructorOfGroup(resource.data.groupId))
+        && request.resource.data.sessionId == resource.data.sessionId
+        && request.resource.data.groupId == resource.data.groupId
+        && validSessionState(request.resource.data.estado)
+        && validSessionTransition(resource.data.estado, request.resource.data.estado)
+        && request.resource.data.titulo is string
+        && request.resource.data.titulo.size() >= 3
+        && request.resource.data.titulo.size() <= 120
+        && validOptionalText(request.resource.data, 'descripcion', 300)
+        && request.resource.data.duracionMinutos is int
+        && request.resource.data.duracionMinutos >= 1
+        && request.resource.data.duracionMinutos <= 60
+        && request.resource.data.finProgramado > request.resource.data.inicioProgramado
+        && (
+          request.resource.data.estado != 'ACTIVA'
+          || (
+            request.resource.data.qrToken is string
+            && request.resource.data.qrToken.size() >= 16
+            && request.resource.data.qrExpiresAt is timestamp
+          )
+        )
+        && (
+          !(request.resource.data.estado in ['CERRADA', 'CANCELADA'])
+          || request.resource.data.cerradaEn is timestamp
+        );
+
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // 6. ASISTENCIAS (attendances/{sessionId}_{aprendizUid}) - RN-05..RN-12, RNF-12, RNF-18
+    // Presupuesto exacto al crear: 4 lecturas cacheadas (users, !exists, enrollments, sessions) <= 4 (CP-PERF-03)
+    // =========================================================================
+    match /attendances/{attendanceId} {
+      allow read: if isAdmin()
+        || isInstructorOfGroup(resource.data.groupId)
+        || (isActiveUser() && resource.data.aprendizUid == request.auth.uid);
+
+      allow create: if isLearner()
+        && request.resource.data.aprendizUid == request.auth.uid
+        && attendanceId == (request.resource.data.sessionId + '_' + request.auth.uid)
+        && request.resource.data.attendanceId == attendanceId
+        && request.resource.data.aprendizNombre is string
+        && request.resource.data.aprendizNombre.size() >= 3
+        && request.resource.data.aprendizNombre.size() <= 120
+        && request.resource.data.aprendizDocumento is string
+        && request.resource.data.aprendizDocumento.size() >= 5
+        && request.resource.data.aprendizDocumento.size() <= 20
+        && request.resource.data.estado == 'PRESENTE'
+        && request.resource.data.registradoEn == request.time
+        && !exists(/databases/$(database)/documents/attendances/$(attendanceId))
+        && isEnrolledActive(request.resource.data.groupId)
+        && sessionDoc(request.resource.data.sessionId) != null
+        && sessionDoc(request.resource.data.sessionId).data.estado == 'ACTIVA'
+        && sessionDoc(request.resource.data.sessionId).data.groupId == request.resource.data.groupId
+        && sessionDoc(request.resource.data.sessionId).data.qrToken == request.resource.data.qrTokenUsado
+        && request.time <= sessionDoc(request.resource.data.sessionId).data.qrExpiresAt;
+
+      // Inmutabilidad de registros de asistencia (RN-12)
+      allow update, delete: if false;
+    }
+
+    // =========================================================================
+    // 7. AUDITORIA (audit_logs/{logId}) - RF-28, RN-12
+    // =========================================================================
+    match /audit_logs/{logId} {
+      allow read: if isAdmin();
+
+      allow create: if (isAdmin() || isInstructor())
+        && request.resource.data.logId == logId
+        && request.resource.data.actorUid == request.auth.uid
+        && request.resource.data.accion in [
+          'USER_CREATED',
+          'USER_UPDATED',
+          'ROLE_CHANGED',
+          'USER_STATUS_CHANGED',
+          'GROUP_CREATED',
+          'GROUP_UPDATED',
+          'GROUP_STATUS_CHANGED',
+          'INSTRUCTOR_ASSIGNED',
+          'ENROLLMENT_CHANGED',
+          'SESSION_CREATED',
+          'SESSION_ACTIVATED',
+          'SESSION_QR_REGENERATED',
+          'SESSION_CLOSED',
+          'SESSION_CANCELLED'
+        ]
+        && request.resource.data.entidadTipo in ['USER', 'GROUP', 'SESSION', 'ENROLLMENT']
+        && request.resource.data.entidadId is string
+        && request.resource.data.entidadId.size() >= 1
+        && validOptionalText(request.resource.data, 'detalle', 300)
+        && request.resource.data.creadoEn == request.time;
+
+      allow update, delete: if false;
+    }
+  }
+}
