@@ -1,8 +1,8 @@
 # Matriz Maestra de Trazabilidad — AsistenciaQR
 
 > **Archivo:** `docs/02-modelado/trazabilidad.md`  
-> **Versión:** `0.2.0` (Semana 2 — Trazabilidad Actualizada con Reglas, Servicios y Pruebas Backend Ejecutadas)  
-> **Alcance Semana 2:** Requisito (`RF`/`RNF`) → Historia de Usuario (`HU`) → Caso de Uso (`CU`) → Reglas de Negocio (`RN`) → Diseño UI (`P-01`..`P-14`) → Backend implementado (`backend/`) y Componentes Android planificados → Colecciones → Casos de Prueba (`CP-*`).
+> **Versión:** `0.3.0` (Semana 3 — Implementación Android Clean MVVM Integrada con Backend Firebase)  
+> **Alcance Semana 3:** Requisito (`RF`/`RNF`) → Historia de Usuario (`HU`) → Caso de Uso (`CU`) → Reglas de Negocio (`RN`) → Diseño UI (`P-01`..`P-14`) → Backend (`backend/`) e Implementación Android (`app/`) → Colecciones → Casos de Prueba (`CP-*`).
 
 ---
 
@@ -56,13 +56,14 @@
 
 ---
 
-## 3. Verificación de Integridad de Cobertura (Semanas 1 y 2)
+## 3. Verificación de Integridad de Cobertura (Semanas 1, 2 y 3)
 
 | Criterio de Auditoría | Resultado Verificado |
 | :--- | :--- |
 | Requisitos funcionales sin Historia de Usuario | **0** (`RF-01`..`RF-28` ↔ `HU-01`..`HU-28`) |
 | Historias de Usuario sin Requisito asociado | **0** |
 | Casos de Uso sin Requisito relacionado | **0** (`CU-01`..`CU-28`, `CU-04b`, `CU-21b` trazados a `RF-*`) |
-| Pantallas UI sin respaldo funcional (`P-01`..`P-14`) | **0** (todas mapeadas en §1) |
+| Pantallas UI implementadas vs diseño (`P-01`..`P-14`) | **14/14** pantallas implementadas en Compose (`app/src/main/java/com/asistenciaqr/app/presentation/`) |
+| Imports prohibidos en `Domain` (`android.*` / `firebase.*`, `RNF-11`) | **0** (verificado en análisis estático previo a `v0.3.0`) |
 | Colecciones de datos sin reglas de seguridad implementadas | **0** (`8/8` colecciones protegidas y probadas en `backend/firestore.rules`) |
-| Servicios backend y reglas sin pruebas automatizadas ejecutadas | **0** (`21/21` pruebas aprobadas en `docs/05-pruebas/resultados/resultados-semana-2-backend.md`) |
+| Suites automatizadas aprobadas | `21/21` Backend (Semana 2) + `13/13` Android JVM + `assembleDebug` (`app-debug.apk`, Semana 3) |

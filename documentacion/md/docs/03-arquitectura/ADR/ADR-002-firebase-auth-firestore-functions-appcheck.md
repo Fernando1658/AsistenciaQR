@@ -1,7 +1,7 @@
 # ADR-002: Firebase Auth, Cloud Firestore, Security Rules, Cloud Functions y App Check
 
-- **Estado:** Aceptada e Implementada *(cierre operativo de `DP-01`, `DP-02`, `DP-03` completado en Semana 2 — `v0.2.0`)*
-- **Fecha:** `2026-12-03` *(Revisado `2026-12-07`; Implementado `2026-12-14`)*
+- **Estado:** Aceptada e Implementada *(Integración Android completada en Semana 3 — `v0.3.0`)*
+- **Fecha:** `2026-12-03` *(Revisado `2026-12-07`; Backend `2026-12-14`; Android `2026-12-21`)*
 - **Alcance:** Backend BaaS, autorización RBAC, consistencia temporal y seguridad en servidor
 
 ## 1. Contexto
@@ -16,7 +16,7 @@ El proyecto requiere autenticación segura, almacenamiento en tiempo real de usu
 | **C) Realtime Database en lugar de Firestore** | Baja latencia básica. | Consultas compuestas e indexadas mucho más limitadas para filtros por grupo, instructor, aprendiz y rangos de fechas. |
 
 ## 3. Decisión Consolidada en Semana 2
-1. Adoptar **Firebase Android BoM (`35.2.0`)** con los módulos principales **`firebase-auth`** y **`firebase-firestore`** (sin sufijo `-ktx`, eliminado oficialmente desde BoM `34.0.0+`).
+1. Adoptar **Firebase Android BoM (`34.12.0`)** *(ajustado desde `35.2.0` tras verificar incompatibilidad de metadatos Kotlin `2.4.0` en `firebase-auth 25.0.0` con Kotlin `2.1.0` + KSP)* con los módulos principales **`firebase-auth`** (`24.0.1`) y **`firebase-firestore`** (`26.2.0`, sin sufijo `-ktx`, eliminado desde BoM `34.0.0+`).
 2. Imponer la barra de seguridad obligatoria en **Firestore Security Rules (`backend/firestore.rules`)**:
    - Verificación RBAC (`ADMINISTRADOR`, `INSTRUCTOR`, `APRENDIZ`) y `activo == true`.
    - Validación de sesión `ACTIVA`, `qrTokenUsado == session.qrToken`, `request.time <= session.qrExpiresAt`, matrícula `ACTIVA` y `!exists(attendances/{sessionId}_{uid})`.
