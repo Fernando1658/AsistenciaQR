@@ -1,7 +1,7 @@
 # Matriz de Riesgos — AsistenciaQR
 
 > **Archivo:** `docs/06-gestion/matriz-riesgos.md`  
-> **Versión:** `0.2.0` (Semana 2 — Riesgos Backend Evaluados y Mitigados)
+> **Versión:** `0.3.0` (Semana 3 — Riesgos Android Evaluados y Mitigados)
 
 ---
 
@@ -24,6 +24,6 @@
 | **R-05** | Exposición accidental de `google-services.json`, API keys o keystores en GitHub. | Seguridad | Baja | Crítico | **Alto** | `.gitignore` estricto desde Semana 1, plantilla `config/google-services.example.json` y revisión `git diff` antes de cada commit (`RN-15`). *Contingencia:* revocar credenciales en Firebase Console y rotar claves. | Config. y Versiones | Mitigado (preventivo) |
 | **R-06** | Eliminación accidental o pérdida de historial de asistencias al inactivar grupos o usuarios. | Pérdida de Información | Media | Crítico | **Alto** | Desactivación lógica obligatoria (`activo = false`, `estado = INACTIVO`) y prohibición `allow delete: if false` verificadas con pruebas automatizadas en `backend/firestore.rules` (`RN-06`, `RN-12`, `RN-17`). | Arquitecto / Backend | Mitigado y verificado (`v0.2.0`) |
 | **R-07** | Condición de carrera o límites de Firestore (`whereIn > 30` o duplicidad en `documento`/`codigoFicha`). | Integración | Media | Alto | **Alto** | Colecciones índice deterministas (`unique_documents`, `group_codes`) con transacción/batch (`RN-03`) y función `chunkForWhereIn(..., 30)` verificadas con pruebas en Semana 2 (`RNF-22`). | Desarrollador Backend/Android | Mitigado y verificado (`v0.2.0`) |
-| **R-08** | Incompatibilidad de versión entre CameraX (`1.7.0`), ML Kit (`17.3.0`), Firebase BoM (`35.2.0`) y `minSdk 24`. | Integración / Técnico | Baja | Alto | **Medio** | Compatibilidad verificada desde Semana 1 (`jvmTarget = 11`, `minSdk 24 >= 23` requerido por ML Kit, sin artefactos `-ktx`). *Contingencia:* fijar catálogo en `libs.versions.toml`. | Desarrollador Android | Mitigado en diseño |
+| **R-08** | Incompatibilidad de versión entre CameraX, ML Kit, Firebase BoM y `compileSdk 35` / `Kotlin 2.1.0`. | Integración / Técnico | Baja | Alto | **Medio** | Ajustado y verificado en compilación real Gradle (`v0.3.0`): CameraX `1.4.2`, Firebase BoM `34.12.0`, ML Kit `17.3.0`, ZXing `3.5.3` y `guava:33.3.1-android` (`assembleDebug` OK). | Desarrollador Android | Mitigado y compilado (`v0.3.0`) |
 | **R-09** | Falla de lectura QR en dispositivos de gama baja o aulas con poca iluminación / reflejo de proyector. | Operativo | Media | Medio | **Medio** | QR de alto contraste `#000000` sobre `#FFFFFF` (`RNF-16`), control de linterna en `P-12`, modelo ML Kit *bundled* (`ADR-003`) y pruebas obligatorias en dispositivo físico. | QA / Android | Abierto (Semana 3–4) |
 | **R-10** | Divergencia entre documentación de Semana 1 y código implementado en Semanas 2–4. | Operativo / Calidad | Media | Medio | **Medio** | Sincronización obligatoria de `trazabilidad.md`, `CHANGELOG.md` y `control-cambios.md` como criterio de entrada en `QA` (`R-06` de calidad). | QA / Documentador | En monitoreo |

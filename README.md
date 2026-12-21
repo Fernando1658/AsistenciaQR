@@ -2,7 +2,7 @@
 
 Aplicación móvil **Android nativa en Kotlin** con **Jetpack Compose** y **Firebase** para el control integral de asistencia educativa mediante **códigos QR temporales**.
 
-> **Estado actual:** `v0.2.0` — **Semana 2: Configuración e Implementación del Backend Firebase** (completada y verificada al 100% con `21/21` pruebas automatizadas en Firebase Local Emulator Suite; en espera de autorización para Semana 3).
+> **Estado actual:** `v0.3.0` — **Semana 3: Desarrollo de la Aplicación Android (Kotlin + Jetpack Compose)** (completada y compilada; `13/13` pruebas unitarias JVM aprobadas y `app-debug.apk` generado; en espera de autorización para Semana 4).
 
 ---
 
@@ -25,11 +25,11 @@ Construir desde cero una solución móvil nativa en Android que permita administ
 | Capa / Área | Tecnología | Propósito |
 | :--- | :--- | :--- |
 | **Lenguaje Móvil** | Kotlin | Desarrollo nativo Android tipado seguro y corrutinas |
-| **UI / UX** | Jetpack Compose + Material Design 3 | Interfaces declarativas, accesibles y reactivas (Semana 3) |
-| **Arquitectura** | MVVM + Clean Architecture (`Presentation` / `Domain` / `Data`) | Separación estricta de responsabilidades, SOLID y testabilidad |
+| **UI / UX** | Jetpack Compose + Material Design 3 | Interfaces declarativas para `P-01`–`P-14` (`#1E3A8A` Admin, `#1D4ED8` Instructor, `#258d19` Aprendiz) |
+| **Arquitectura** | MVVM + Clean Architecture (`Presentation` / `Domain` / `Data`) | Separación estricta de responsabilidades (`0` dependencias Android/Firebase en `Domain`) |
 | **Navegación e Inyección** | Navigation Compose + Hilt (`ADR-005`) | Enrutamiento con `RoleGuard` y desacoplamiento de dependencias |
-| **Escaneo / Generación QR** | CameraX (`1.7.0`) + ML Kit (`17.3.0`) / ZXing Core (`3.5.3`) | Lectura rápida `FORMAT_QR_CODE` y generación de bitmaps alto contraste |
-| **Backend BaaS (Implementado)** | Firebase Auth + Cloud Firestore + Security Rules v2 (`12` índices) | Autenticación JWT, persistencia en tiempo real y autorización RBAC en servidor |
+| **Escaneo / Generación QR** | CameraX (`1.4.2`) + ML Kit (`17.3.0`) / ZXing Core (`3.5.3`) | Lectura rápida `FORMAT_QR_CODE` y generación de bitmaps alto contraste |
+| **Backend BaaS (Implementado)** | Firebase BoM `34.12.0` (Auth + Cloud Firestore + Rules + `12` índices) | Autenticación JWT, persistencia en tiempo real y autorización RBAC en servidor |
 | **Servicios Servidor (Implementado)** | Cloud Functions v2 (Node.js 20 / TypeScript) + App Check configurable | `12` servicios `onCall` transaccionales con soporte dual Spark / Blaze (`ADR-002`) |
 
 ---
@@ -38,6 +38,15 @@ Construir desde cero una solución móvil nativa en Android que permita administ
 
 ```text
 AsistenciaQR/
+├── app/                                   # Aplicación Android Kotlin + Compose + Hilt (Semana 3)
+│   └── src/
+│       ├── main/java/com/asistenciaqr/app/
+│       │   ├── di/                        # Módulos Dagger Hilt (Firebase, Repositorios, UseCases)
+│       │   ├── domain/                    # Entidades, validadores, contratos y UseCases puros
+│       │   ├── data/                      # Repositorios Firebase, mappers y motor QR (ML Kit/ZXing)
+│       │   └── presentation/              # Tema M3, componentes, NavGraph y módulos por rol (P-01..P-14)
+│       └── test/                          # Pruebas unitarias JVM (13/13 aprobadas)
+├── gradle/                                # Gradle Wrapper 8.11.1 + libs.versions.toml
 ├── backend/                               # Backend Firebase implementado y probado (Semana 2)
 │   ├── firebase.json                      # Configuración de Firestore, Functions v2 y Emuladores
 │   ├── .firebaserc.example                # Plantilla de alias de proyecto sin credenciales sensibles
@@ -69,7 +78,18 @@ AsistenciaQR/
 
 ---
 
-## 5. Ejecución y Verificación del Backend (Semana 2)
+## 5. Compilación y Verificación (Semanas 2 y 3)
+
+### 5.1. Aplicación Android (Semana 3)
+
+```powershell
+# Opcional: copiar app/google-services.json desde Firebase Console para conectar un proyecto real
+# (el proyecto compila sin credenciales comprometidas en Git)
+
+.\gradlew.bat testDebugUnitTest assembleDebug
+```
+
+### 5.2. Backend Firebase (Semana 2)
 
 ```powershell
 # 1. Compilar servicios TypeScript
@@ -83,7 +103,7 @@ npm install
 npm test
 ```
 
-Consulte el detalle completo de colecciones, reglas y endpoints en [`docs/03-arquitectura/servicios-backend.md`](docs/03-arquitectura/servicios-backend.md) y las evidencias de ejecución en [`docs/05-pruebas/resultados/resultados-semana-2-backend.md`](docs/05-pruebas/resultados/resultados-semana-2-backend.md).
+Consulte el detalle del backend en [`docs/03-arquitectura/servicios-backend.md`](docs/03-arquitectura/servicios-backend.md) y los reportes de pruebas en [`docs/05-pruebas/resultados/`](docs/05-pruebas/resultados/resultados-semana-3-android.md).
 
 ---
 
@@ -94,8 +114,8 @@ Se mantienen sincronizadas las tres ramas principales bajo el flujo **`desarroll
 | Semana | Etapa | Estado | Versión Hito |
 | :---: | :--- | :---: | :---: |
 | **1** | Análisis, Requisitos y Diseño del Proyecto | Completada y Auditada | `v0.1.2` |
-| **2** | Configuración e Implementación del Backend (Firebase) | **Completada y Verificada (`backend/`)** | **`v0.2.0`** |
-| **3** | Desarrollo de la Aplicación Android (Kotlin + Compose) | Pendiente de autorización | `v0.3.0` |
+| **2** | Configuración e Implementación del Backend (Firebase) | Completada y Verificada (`backend/`) | `v0.2.0` |
+| **3** | Desarrollo de la Aplicación Android (Kotlin + Compose) | **Completada y Compilada (`app/`)** | **`v0.3.0`** |
 | **4** | Pruebas, Validación y Entrega Estable | Pendiente de autorización | `v1.0.0` |
 
 ---

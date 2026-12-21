@@ -1,7 +1,7 @@
 # Documento de Arquitectura de Software — AsistenciaQR
 
 > **Archivo:** `docs/03-arquitectura/arquitectura-software.md`  
-> **Versión:** `0.2.0` (Semana 2 — Arquitectura Sincronizada con Implementación Backend)  
+> **Versión:** `0.3.0` (Semana 3 — Implementación Android Clean MVVM + Compose + Firebase Integrados)  
 > **Diagramas editables:** [`diagramas/arquitectura-componentes.drawio`](diagramas/arquitectura-componentes.drawio) · [`diagramas/diagrama-despliegue.drawio`](diagramas/diagrama-despliegue.drawio) · **Detalle Backend:** [`servicios-backend.md`](servicios-backend.md)
 
 ---
@@ -145,9 +145,9 @@ Un código QR proyectado puede ser fotografiado y enviado a distancia dentro de 
 
 | Componente | Versión de Referencia | Requisitos de Compatibilidad Verificados |
 | :--- | :--- | :--- |
-| **Android SDK / Gradle** | `minSdk = 24`, `targetSdk = 35`, `jvmTarget = 11` | Requerido por CameraX (`1.7.0` apunta a Java 11) y ML Kit (`minSdk >= 23`). |
-| **Firebase Android BoM** | `35.2.0` (`firebase-auth`, `firebase-firestore`) | Desde BoM `34.0.0+` no existen artefactos `-ktx`; las extensiones Kotlin vienen integradas en los módulos base. |
-| **AndroidX CameraX** | `1.7.0` (`camera-core`, `camera2`, `lifecycle`, `view`, `mlkit-vision`) | Integración oficial de ciclo de vida y `MlKitAnalyzer`; requiere `jvmTarget = 11`. |
+| **Android SDK / Gradle** | `minSdk = 24`, `targetSdk = 35`, `compileSdk = 35`, `jvmTarget = 11` | Compilado y verificado con Gradle Wrapper `8.11.1`, AGP `8.8.2` y Kotlin `2.1.0`. |
+| **Firebase Android BoM** | `34.12.0` (`firebase-auth 24.0.1`, `firebase-firestore 26.2.0`, `appcheck`) | Ajustado desde `35.2.0` por compatibilidad de metadatos Kotlin (`2.1.0` + KSP); sin artefactos `-ktx`. |
+| **AndroidX CameraX** | `1.4.2` (`camera-core`, `camera2`, `lifecycle`, `view`, `mlkit-vision`) | Ajustado desde `1.7.0` al verificar que `1.7.0` exige `compileSdk 36` y `AGP 8.9.1+`; requiere `guava:33.3.1-android` para `ListenableFuture`. |
 | **Google ML Kit Barcode** | `17.3.0` (`com.google.mlkit:barcode-scanning`) | Modelo *bundled* para funcionamiento inmediato en aula sin descarga tardía; restringido a `FORMAT_QR_CODE`. |
 | **ZXing Core** | `3.5.3` (`com.google.zxing:core`) | Motor Java puro liviano para generación determinista de QR sin depender de `zxing-android-embedded`. |
 | **Dagger Hilt** | Hilt Android + `hilt-navigation-compose` | Compatible con Jetpack Compose Navigation y reemplazo por *fakes* en pruebas instrumentadas (`ADR-005`). |
