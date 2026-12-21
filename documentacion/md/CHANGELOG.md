@@ -4,6 +4,23 @@ Todas las modificaciones relevantes de **AsistenciaQR** se documentan siguiendo 
 
 ---
 
+## [0.3.0] - 2026-12-21 — Semana 3: Desarrollo de la Aplicación Android (Kotlin + Compose)
+
+### Agregado
+- **Proyecto Android Gradle + Hilt + Clean MVVM (`app/`, `gradle/`):** Configuración completa de compilación reproducible con Gradle Wrapper `8.11.1`, AGP `8.8.2`, Kotlin `2.1.0`, KSP `2.1.0-1.0.29`, Jetpack Compose Material 3, Navigation Compose y Dagger Hilt (`AppModules.kt`, `AsistenciaQrApp.kt`, `MainActivity.kt`, `AsistenciaQrNavGraph`).
+- **Capas `Domain` pura y `Data` Firebase (`domain/`, `data/`):** Entidades de dominio (`EstadisticasAprendiz` añadida), validadores de formularios (`FormValidator`, `SessionStateMachine`, `QrPayloadParser`), casos de uso (`AuthUseCases`, `UserAndGroupUseCases`, `SessionAndQrUseCases`, `AttendanceAndStatsUseCases`), mapeadores (`FirebaseErrorMapper`, `FirestoreMappers`) y repositorios conectados a Firebase Auth + Cloud Firestore con provisión secundaria Spark (`secondary-provisioning-*`), lotes `whereIn <= 30`, bitácora `audit_logs` y Firebase App Check configurable (`DP-03`).
+- **Motor QR e Interfaces por Rol (`P-01`–`P-14` en `presentation/`):**
+  - **Acceso y Perfil (`P-01`, `P-02`, `P-14`):** Inicio de sesión con validación local, recuperación neutra de contraseña y edición segura de perfil con cierre de sesión protegido (`RoleGuard` y limpieza de *back stack*).
+  - **Administrador (`P-03`–`P-06`, `#1E3A8A`):** Tablero con *pull-to-refresh*, gestión CRUD de usuarios/instructores/aprendices, grupos/matrículas, exportación CSV (`DP-04`) y bitácora de auditoría.
+  - **Instructor (`P-07`–`P-10`, `#1D4ED8`):** Panel de grupos asignados, sesiones programadas/activas/pasadas, generador QR `ZXing Core` `#000000/#FFFFFF` con temporizador y conteo en vivo, y reportes de presentes/ausentes/porcentajes.
+  - **Aprendiz (`P-11`–`P-13`, `#258d19`):** Panel verde institucional con acceso directo en 1 toque al escáner, visor `CameraX + ML Kit` (`FORMAT_QR_CODE`) con solicitud `CAMERA` just-in-time, control de linterna, pantallas de éxito/rechazo e historial personal con ausencias y porcentaje.
+- **Pruebas unitarias JVM y evidencia (`app/src/test/`, `resultados-semana-3-android.md`):** `13/13` pruebas unitarias aprobadas (`ValidatorsAndQrParserTest`, `UseCasesTest`, `ViewModelsTest`), `0` violaciones `RNF-11` en `Domain` y compilación exitosa `app-debug.apk`.
+
+### Cambiado (Compatibilidad Verificada en Compilación Real)
+- **`gradle/libs.versions.toml` y `settings.gradle.kts`:** Ajuste de CameraX `1.7.0 → 1.4.2` (compatibilidad con `compileSdk = 35` y `AGP 8.8.2`), Firebase BoM `35.2.0 → 34.12.0` (compatibilidad de metadatos Kotlin `2.1.0` + KSP), incorporación de `guava:33.3.1-android` para `ListenableFuture` y espejos oficiales Maven Central en `settings.gradle.kts`.
+
+---
+
 ## [0.2.0] - 2026-12-14 — Semana 2: Configuración e Implementación del Backend Firebase
 
 ### Agregado
