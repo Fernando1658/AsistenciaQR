@@ -2,7 +2,7 @@
 
 Aplicación móvil **Android nativa en Kotlin** con **Jetpack Compose** y **Firebase** para el control integral de asistencia educativa mediante **códigos QR temporales**.
 
-> **Estado actual:** `v0.3.0` — **Semana 3: Desarrollo de la Aplicación Android (Kotlin + Jetpack Compose)** (completada y compilada; `13/13` pruebas unitarias JVM aprobadas y `app-debug.apk` generado; en espera de autorización para Semana 4).
+> **Estado actual:** `v1.0.0` — **Semana 4: Pruebas, Validación, Manuales y Entrega Estable (MVP Completado)** (`21/21` pruebas Backend + `15/15` pruebas Android JVM + `87.48%` cobertura JaCoCo en `Domain` + `0` errores Lint + `app-debug.apk` y `app-release-unsigned.apk` compilados).
 
 ---
 
@@ -45,7 +45,9 @@ AsistenciaQR/
 │       │   ├── domain/                    # Entidades, validadores, contratos y UseCases puros
 │       │   ├── data/                      # Repositorios Firebase, mappers y motor QR (ML Kit/ZXing)
 │       │   └── presentation/              # Tema M3, componentes, NavGraph y módulos por rol (P-01..P-14)
-│       └── test/                          # Pruebas unitarias JVM (13/13 aprobadas)
+│       ├── debug/java/.../                 # AppCheckInstaller Debug (DebugAppCheckProviderFactory)
+│       ├── release/java/.../               # AppCheckInstaller Release (PlayIntegrityAppCheckProviderFactory)
+│       └── test/                          # Pruebas unitarias JVM (15/15 aprobadas) + JaCoCo Domain (87.48%)
 ├── gradle/                                # Gradle Wrapper 8.11.1 + libs.versions.toml
 ├── backend/                               # Backend Firebase implementado y probado (Semana 2)
 │   ├── firebase.json                      # Configuración de Firestore, Functions v2 y Emuladores
@@ -63,9 +65,9 @@ AsistenciaQR/
 │   ├── 02-modelado/                       # Casos de uso, diagramas UML, modelo/diccionario y trazabilidad
 │   ├── 03-arquitectura/                   # Arquitectura, servicios-backend.md, diagramas y 5 ADRs
 │   ├── 04-diseno/                         # Prototipos SVG, interfaz de usuario y guía visual (#258d19 Aprendiz)
-│   ├── 05-pruebas/                        # Plan, casos críticos, matriz y resultados Semana 2
+│   ├── 05-pruebas/                        # Plan, casos críticos, matriz y resultados Semanas 2–4
 │   ├── 06-gestion/                        # Cronograma, riesgos, control de cambios y versiones
-│   └── 07-manuales/                       # Preparado para manuales finales de Semana 4
+│   └── 07-manuales/                       # Manual de usuario, técnico, instalación y sustentación (`v1.0.0`)
 ├── documentacion/                         # Espejo documental completo en 3 formatos
 │   ├── md/                                # Copias Markdown
 │   ├── pdf/                               # Documentos exportados en PDF
@@ -78,18 +80,18 @@ AsistenciaQR/
 
 ---
 
-## 5. Compilación y Verificación (Semanas 2 y 3)
+## 5. Compilación, Pruebas y Despliegue (`v1.0.0`)
 
-### 5.1. Aplicación Android (Semana 3)
+### 5.1. Aplicación Android (Semanas 3–4)
 
 ```powershell
 # Opcional: copiar app/google-services.json desde Firebase Console para conectar un proyecto real
 # (el proyecto compila sin credenciales comprometidas en Git)
 
-.\gradlew.bat testDebugUnitTest assembleDebug
+.\gradlew.bat testDebugUnitTest jacocoDomainReport lintDebug assembleDebug assembleRelease
 ```
 
-### 5.2. Backend Firebase (Semana 2)
+### 5.2. Backend Firebase (Semanas 2 y 4)
 
 ```powershell
 # 1. Compilar servicios TypeScript
@@ -103,7 +105,7 @@ npm install
 npm test
 ```
 
-Consulte el detalle del backend en [`docs/03-arquitectura/servicios-backend.md`](docs/03-arquitectura/servicios-backend.md) y los reportes de pruebas en [`docs/05-pruebas/resultados/`](docs/05-pruebas/resultados/resultados-semana-3-android.md).
+Consulta los manuales finales en [`docs/07-manuales/README.md`](docs/07-manuales/README.md), la referencia de servicios en [`docs/03-arquitectura/servicios-backend.md`](docs/03-arquitectura/servicios-backend.md) y el informe final QA en [`docs/05-pruebas/resultados/resultados-semana-4-entrega.md`](docs/05-pruebas/resultados/resultados-semana-4-entrega.md).
 
 ---
 
@@ -115,8 +117,8 @@ Se mantienen sincronizadas las tres ramas principales bajo el flujo **`desarroll
 | :---: | :--- | :---: | :---: |
 | **1** | Análisis, Requisitos y Diseño del Proyecto | Completada y Auditada | `v0.1.2` |
 | **2** | Configuración e Implementación del Backend (Firebase) | Completada y Verificada (`backend/`) | `v0.2.0` |
-| **3** | Desarrollo de la Aplicación Android (Kotlin + Compose) | **Completada y Compilada (`app/`)** | **`v0.3.0`** |
-| **4** | Pruebas, Validación y Entrega Estable | Pendiente de autorización | `v1.0.0` |
+| **3** | Desarrollo de la Aplicación Android (Kotlin + Compose) | Completada y Compilada (`app/`) | `v0.3.0` |
+| **4** | Pruebas, Validación, Manuales y Entrega Estable | **Completada y Entregada (`MVP`)** | **`v1.0.0`** |
 
 ---
 

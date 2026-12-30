@@ -1,14 +1,14 @@
 # Matriz Maestra de Trazabilidad — AsistenciaQR
 
 > **Archivo:** `docs/02-modelado/trazabilidad.md`  
-> **Versión:** `0.3.0` (Semana 3 — Implementación Android Clean MVVM Integrada con Backend Firebase)  
-> **Alcance Semana 3:** Requisito (`RF`/`RNF`) → Historia de Usuario (`HU`) → Caso de Uso (`CU`) → Reglas de Negocio (`RN`) → Diseño UI (`P-01`..`P-14`) → Backend (`backend/`) e Implementación Android (`app/`) → Colecciones → Casos de Prueba (`CP-*`).
+> **Versión:** `1.0.0` (Semana 4 — Trazabilidad Integral Verificada de Requisitos, Implementación, Pruebas y Manuales)  
+> **Alcance `v1.0.0`:** Requisito (`RF`/`RNF`) → Historia de Usuario (`HU`) → Caso de Uso (`CU`) → Reglas de Negocio (`RN`) → Diseño UI (`P-01`..`P-14`) → Implementación Real (`backend/` + `app/`) → Colecciones → Casos de Prueba (`CP-*`).
 
 ---
 
 ## 1. Trazabilidad Funcional Completa (`RF-01` a `RF-28`)
 
-| Bloque | RF | HU | CU | Reglas | Diseño UI | Implementación Futura Planificada | Colecciones | Casos de Prueba |
+| Bloque | RF | HU | CU | Reglas | Diseño UI | Implementación Verificada (`backend/` y `app/`) | Colecciones | Casos de Prueba |
 | :---: | :---: | :---: | :---: | :--- | :---: | :--- | :--- | :--- |
 | **4.1** | `RF-01` | `HU-01` | `CU-01` | `RN-14`, `RN-15` | `P-01` | `LoginScreen` → `AuthViewModel` → `SignInUseCase` → `AuthRepository` | `users` | `CP-AUTH-01`, `CP-AUTH-02` |
 | **4.1** | `RF-02` | `HU-02` | `CU-02` | `RN-14` | `P-02` | `ForgotPasswordScreen` → `AuthViewModel` → `SendPasswordResetUseCase` | `Firebase Auth` | `CP-AUTH-03` |
@@ -56,7 +56,7 @@
 
 ---
 
-## 3. Verificación de Integridad de Cobertura (Semanas 1, 2 y 3)
+## 3. Verificación de Integridad de Cobertura (Cierre Semana 4 — `v1.0.0`)
 
 | Criterio de Auditoría | Resultado Verificado |
 | :--- | :--- |
@@ -64,6 +64,8 @@
 | Historias de Usuario sin Requisito asociado | **0** |
 | Casos de Uso sin Requisito relacionado | **0** (`CU-01`..`CU-28`, `CU-04b`, `CU-21b` trazados a `RF-*`) |
 | Pantallas UI implementadas vs diseño (`P-01`..`P-14`) | **14/14** pantallas implementadas en Compose (`app/src/main/java/com/asistenciaqr/app/presentation/`) |
-| Imports prohibidos en `Domain` (`android.*` / `firebase.*`, `RNF-11`) | **0** (verificado en análisis estático previo a `v0.3.0`) |
+| Imports prohibidos en `Domain` (`android.*` / `firebase.*`, `RNF-11`) | **0** (verificado mediante análisis estático `git grep` sobre `domain/`) |
 | Colecciones de datos sin reglas de seguridad implementadas | **0** (`8/8` colecciones protegidas y probadas en `backend/firestore.rules`) |
-| Suites automatizadas aprobadas | `21/21` Backend (Semana 2) + `13/13` Android JVM + `assembleDebug` (`app-debug.apk`, Semana 3) |
+| Cobertura JaCoCo de la capa `Domain` | **87.48%** instrucciones (`2607/2980`) · **95.9%** líneas (`351/366`) · **81.63%** clases (`40/49`) |
+| Regresión automatizada aprobada (`v1.0.0`) | **`21/21`** Backend (Firebase Emulator) + **`15/15`** Android JVM (`0` fallos) + `lintDebug` (`0` errores) |
+| Manuales y material de entrega (`docs/07-manuales/`) | **4/4** generados (`manual-usuario.md`, `manual-tecnico.md`, `instalacion-despliegue.md`, `material-sustentacion.md`) |
