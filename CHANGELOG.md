@@ -4,6 +4,13 @@ Todas las modificaciones relevantes de **AsistenciaQR** se documentan siguiendo 
 
 ---
 
+## [1.0.1] - 2026-12-29 — Parche de Empaquetado Release en Git
+
+### Corregido
+- **Regla `.gitignore` y variante `release` (`app/src/release/java/com/asistenciaqr/app/AppCheckInstaller.kt`):** Se acotó la regla `release/` en `.gitignore` a `/release/` y `app/release/` para incluir en control de versiones el código fuente de `AppCheckInstaller` para producción (`PlayIntegrityAppCheckProviderFactory`), garantizando compilación `assembleRelease` limpia tras clonar el repositorio.
+
+---
+
 ## [1.0.0] - 2026-12-29 — Semana 4: Pruebas Finales, Seguridad, Manuales y Entrega Estable
 
 ### Agregado
