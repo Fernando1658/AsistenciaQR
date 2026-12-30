@@ -4,6 +4,19 @@ Todas las modificaciones relevantes de **AsistenciaQR** se documentan siguiendo 
 
 ---
 
+## [1.0.0] - 2026-12-29 — Semana 4: Pruebas Finales, Seguridad, Manuales y Entrega Estable
+
+### Agregado
+- **Cobertura de Pruebas y JaCoCo (`app/build.gradle.kts`, `app/src/test/`):** Configuración de JaCoCo `0.8.12` con tarea `jacocoDomainReport` (`87.48%` instrucciones, `95.90%` líneas, `81.63%` clases en `Domain`) y ampliación de pruebas unitarias Android JVM a **`15/15` aprobadas** (`ValidatorsAndQrParserTest`, `UseCasesTest`, `ViewModelsTest`).
+- **Informe Final QA, Auditoría de Seguridad y Trazabilidad (`docs/05-pruebas/resultados/resultados-semana-4-entrega.md`, `matriz-pruebas.md`, `trazabilidad.md`):** Regresión completa verificada (`21/21` Backend + `15/15` Android JVM + `0` errores `lintDebug` + `0` imports prohibidos `RNF-11` + `0` credenciales filtradas en Git), junto con checklist honesto de campo para pruebas dependientes de cámara física.
+- **Manuales Finales y Material de Sustentación (`docs/07-manuales/`):** `manual-usuario.md`, `manual-tecnico.md`, `instalacion-despliegue.md`, `material-sustentacion.md` e índice actualizado en `docs/07-manuales/README.md`, exportados también a `documentacion/{md,word,pdf}`.
+- **Artefactos Android Compilados (`v1.0.0`, `versionCode = 1`):** Generación verificada de `app-debug.apk` (`47,437,560` bytes) y `app-release-unsigned.apk` (`39,663,355` bytes).
+
+### Corregido
+- **Separación de App Check `debug`/`release` (`AppCheckInstaller.kt`, `AsistenciaQrApp.kt`):** Se aisló la inicialización de Firebase App Check en fuentes por variante (`src/debug/.../AppCheckInstaller.kt` con `DebugAppCheckProviderFactory` y `src/release/.../AppCheckInstaller.kt` con `PlayIntegrityAppCheckProviderFactory`), corrigiendo el fallo de compilación `assembleRelease` sin introducir dependencias de depuración en producción (`DEF-S4-01`).
+
+---
+
 ## [0.3.0] - 2026-12-21 — Semana 3: Desarrollo de la Aplicación Android (Kotlin + Compose)
 
 ### Agregado
