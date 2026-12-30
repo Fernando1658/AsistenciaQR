@@ -2,7 +2,7 @@
 
 Aplicación móvil **Android nativa en Kotlin** con **Jetpack Compose** y **Firebase** para el control integral de asistencia educativa mediante **códigos QR temporales**.
 
-> **Estado actual:** `v1.0.0` — **Semana 4: Pruebas, Validación, Manuales y Entrega Estable (MVP Completado)** (`21/21` pruebas Backend + `15/15` pruebas Android JVM + `87.48%` cobertura JaCoCo en `Domain` + `0` errores Lint + `app-debug.apk` y `app-release-unsigned.apk` compilados).
+> **Estado actual:** `v1.0.1` — **Semana 4: Pruebas, Validación, Manuales y Entrega Estable (MVP Completado)** (`21/21` pruebas Backend + `15/15` pruebas Android JVM + `87.48%` cobertura JaCoCo en `Domain` + `0` errores Lint + `app-debug.apk` y `app-release-unsigned.apk` compilados).
 
 ---
 
